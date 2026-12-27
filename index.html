@@ -49,23 +49,35 @@ svg.bars{width:100%;height:130px}svg.bars rect{fill:var(--acc)}svg.bars text{fil
 .anim>*{animation:up .5s both}.anim>*:nth-child(2){animation-delay:.07s}.anim>*:nth-child(3){animation-delay:.14s}.anim>*:nth-child(4){animation-delay:.21s}.anim>*:nth-child(n+5){animation-delay:.28s}
 .anim .track i{animation:grow .9s .25s both}.anim svg.bars rect{transform-origin:bottom;transform-box:fill-box;animation:rise .7s .3s both}.anim .ring,.anim .pie{animation:pop .6s .25s both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-90deg)}}
+#welcome{position:fixed;inset:0;z-index:45;background:var(--g);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;opacity:0;visibility:hidden;transition:.45s}#welcome.on{opacity:1;visibility:visible}
+#welcome h1,#welcome p{margin:6px}#welcome .av{width:120px;height:120px;font-size:52px;border:4px solid #fff}#welcome.on .av{animation:pop .7s both}#welcome.on h1{animation:up .6s .3s both}#welcome.on p{animation:up .6s .45s both}
+#pop{position:fixed;inset:0;z-index:35;background:#0008;display:none;place-items:center;padding:16px}#pop.on{display:grid}#pop .card{width:min(380px,100%);max-height:90vh;overflow:auto;animation:up .35s both}#pop img{width:100%;border-radius:12px;max-height:45vh;object-fit:contain}
+.mem .row{margin-top:8px;flex-wrap:wrap}.mem .row button{padding:8px;font-size:13px}.top .lo{padding:8px 12px}details>*{margin-top:8px}
+@media(min-width:900px){
+#drawer{transform:none;width:250px;border-right:1px solid var(--line)}#shade,#menu{display:none}#app{margin-left:250px}
+#app main,#admin main{max-width:1100px;padding:20px 24px 90px}#gate{margin-top:6vh}.top{padding:12px 24px}
+[data-p="dash"],[data-p="entry"],[data-p="profile"],[data-p="targets"],[data-p="feedback"],#abody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+[data-p="dash"]>.seg,[data-p="dash"]>.hero,#abody>.hero,#abody>input,#abody>button,#abody>div:not([class]),[data-p="dash"]>.hero+.card{grid-column:1/-1}
+#abody>div:not([class]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+[data-p="report"],[data-p="team"],[data-p="alerts"]{max-width:620px;margin:auto}#mbar{max-width:420px}#toast{left:calc(50% + 125px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="splash"><div class="logo"><i></i><i></i><i></i></div><h1>Sales Diary</h1><p>Load ho raha hai…</p></div>
 
 <div id="gate" hidden><div class="hero"><div class="big">📊 Sales Diary</div><small id="gm"></small></div>
-<form id="lf" class="card" hidden><h2>Login / Naya account</h2><input id="em" type="email" placeholder="Email" autocomplete="email" required><input id="pw" type="password" placeholder="Password (kam se kam 6)" autocomplete="current-password" minlength="6" required>
+<form id="lf" class="card" hidden><h2>Login / Naya account</h2><input id="em" type="text" inputmode="email" placeholder="Email" autocomplete="username" autocapitalize="none" required><input id="pw" type="password" placeholder="Password (kam se kam 6)" autocomplete="current-password" minlength="6" required>
 <button class="p full" name="in">Login</button><button class="full" name="up">Naya account banayein</button><button type="button" class="full" id="fp">Password bhool gaye?</button></form>
-<form id="pf" class="card" hidden><h2>Registration</h2><input id="rn" placeholder="Aapka naam" maxlength="60" required><input id="rm" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="10 digit mobile number" required>
+<form id="pf" class="card" hidden><h2>Registration</h2><input id="rn" placeholder="Aapka naam" maxlength="60" required><input id="rm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
 <select id="rr" aria-label="Role"><option value="BP">BP (Brand Promoter)</option><option value="TECH">Technician</option><option value="SM">SM (Store Manager)</option></select>
-<select id="rs" aria-label="Store"></select><input id="ns" placeholder="Naye store ka naam" maxlength="60" hidden><button class="p full">Register karein</button><button type="button" class="full lo">Logout</button></form>
-<div id="wait" class="card" hidden><h2 id="wh"></h2><p id="wp"></p><button type="button" class="full" id="again">Dobara register karein</button><button type="button" class="full lo">Logout</button></div></div>
+<select id="rs" aria-label="Store"></select><input id="ns" placeholder="NAYE STORE KA NAAM" maxlength="60" style="text-transform:uppercase" hidden><button class="p full">Register karein</button><button type="button" class="full lo">Logout</button></form>
+<div id="wait" class="card" hidden><h2 id="wh"></h2><p id="wp"></p><button type="button" class="full" id="again">Dobara register karein</button><button type="button" class="p full" id="vdone" hidden>Maine verify kar liya</button><button type="button" class="full" id="vsend" hidden>Link dobara bhejein</button><button type="button" class="full lo">Logout</button></div></div>
 
 <div id="app" hidden>
 <header class="top"><button class="ib" id="menu" aria-label="Menu">☰</button><h1 id="title">Dashboard</h1><button class="ib" id="bell" aria-label="Reminders">🔔<span id="cnt" hidden></span></button></header>
 <div id="shade"></div>
 <aside id="drawer"><div class="hero row"><div class="av" id="dav" style="flex:0 0 54px"></div><div><b id="dname"></b><br><small id="drole"></small></div></div>
-<nav><button data-go="dash">📊 Dashboard</button><button data-go="entry">✏️ Daily Entry</button><button data-go="report">📤 Report</button><button data-go="targets" id="ntg">🎯 Targets</button><button data-go="team">👥 Team</button><button data-go="profile">👤 Profile</button><button class="lo">🚪 Logout</button></nav></aside>
+<nav><button data-go="dash">📊 Dashboard</button><button data-go="entry">✏️ Daily Entry</button><button data-go="report">📤 Report</button><button data-go="targets" id="ntg">🎯 Targets</button><button data-go="team">👥 Team</button><button data-go="profile">👤 Profile</button><button data-go="feedback">💬 Feedback</button><button class="lo">🚪 Logout</button></nav></aside>
 <main>
 <div id="adm" hidden><select id="as" aria-label="Admin: store chunein"></select></div>
 <div class="month" id="mbar"><button id="prev" aria-label="Pichla mahina">‹</button><b id="mon"></b><button id="next" aria-label="Agla mahina">›</button></div>
@@ -82,17 +94,25 @@ svg.bars{width:100%;height:130px}svg.bars rect{fill:var(--acc)}svg.bars text{fil
 <div data-p="team" hidden></div>
 
 <div data-p="profile" hidden><form class="card" id="prf"><div class="row" style="margin-bottom:12px"><div class="av s" id="pav" style="flex:0 0 72px;height:72px;width:72px"></div><label class="mut">Profile photo<input type="file" id="ph" accept="image/*"></label></div>
-<label class="mut">Naam<input id="pn" maxlength="60" required></label><label class="mut">Mobile<input id="pm" type="tel" pattern="[0-9]{10}" required></label><p class="mut" id="pinfo"></p><button class="p full">Save karein</button></form>
+<label class="mut">Naam<input id="pn" maxlength="60" required></label><label class="mut">Mobile<input id="pm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><p class="mut" id="pinfo"></p><button class="p full">Save karein</button></form>
+<form class="card" id="emf"><h2>Email badlein</h2><input id="ne" type="email" placeholder="Naya email" required><input id="ep" type="password" placeholder="Abhi ka password" autocomplete="current-password" required><button class="p full">Verify link bhejein</button></form>
 <form class="card" id="pwf"><h2>Password badlein</h2><input id="op" type="password" placeholder="Purana password" autocomplete="current-password" required><input id="np" type="password" placeholder="Naya password (kam se kam 6)" autocomplete="new-password" minlength="6" required><button class="p full">Password badlein</button></form><button class="full lo">Logout</button></div>
 
 <div data-p="alerts" hidden></div>
+<div data-p="feedback" hidden><form class="card" id="fbf"><h2>Feedback / Problem batayein</h2><textarea id="fbt" rows="4" maxlength="1000" placeholder="Kya problem hai ya kya badalna chahiye?" required></textarea>
+<label class="mut">Screenshot<input type="file" id="fbi" accept="image/*"></label><label class="mut">Video<input type="file" id="fbv" accept="video/*"></label><p class="mut">Video app mein save nahi hota. Bhejne ke baad use WhatsApp par share karne ka button aayega.</p>
+<button class="p full">Feedback bhejein</button><button type="button" class="full" id="fbsv" hidden>🎥 Video WhatsApp par bhejein</button></form><div id="fbl"></div></div>
 </main><button class="p" id="fab" aria-label="Sales bharein">+</button></div>
+<div id="admin" hidden><header class="top"><h1>🛡️ Super Admin</h1><button class="ib" id="areload" aria-label="Refresh">🔄</button><button class="lo">Logout</button></header>
+<main><label class="mut">Date (mahina bhi isi se)<input type="date" id="ad"></label><div class="seg" id="atabs"><button data-t="over">📊 Overview</button><button data-t="stores">🏬 Stores</button><button data-t="users">👥 Users</button><button data-t="fb">💬 Feedback</button></div><div id="abody"></div></main></div>
+<div id="welcome"><div class="av" id="wav"></div><p>Welcome 👋</p><h1 id="wname"></h1><p id="wsub"></p></div>
+<div id="pop"><div class="card" role="dialog" aria-label="Report share"><h2>✅ Save ho gaya!</h2><img id="mpic" alt="Report"><button class="p full" id="mshare">📤 Report share karein</button><button class="full" id="mlater">Baad mein</button></div></div>
 <div id="toast" role="status"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const fb=initializeApp({apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"});
 const auth=getAuth(fb),db=getFirestore(fb);
 
@@ -121,65 +141,79 @@ const avatar=(box,m)=>{if(m?.photo?.startsWith("data:image/")){const i=el("img")
 let uid,me,home,homeName,sid,storeName,isAdmin=false,page="dash",scope="store",alloc="";
 let myDays={},members={},tg={},sel=key(new Date()),view=new Date(new Date().getFullYear(),new Date().getMonth(),1),dirty=false,tdirty=false;
 let stopTeam,stopTg,subs={},started=false,blob;
+let from=key(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)),stopMine;
+const daysOf=id=>query(collection(db,"users",id,"data"),where(documentId(),">=",from));
+function watchMine(){stopMine?.();stopMine=onSnapshot(daysOf(uid),s=>{myDays=Object.fromEntries(s.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>[x.id,x.data()]));if(!dirty)fill();render()},say)}
+function need(date){const start=date.slice(0,7)+"-01";if(date&&start<from){from=start;watchMine();watchTeam()}}
 const mk=()=>key(view).slice(0,7),inMonth=days=>Object.keys(days).filter(d=>d.startsWith(mk()));
 const approved=()=>Object.entries(members).filter(([,m])=>m.status==="approved");
-const workers=()=>approved().filter(([,m])=>m.role!=="SM");
+const counts=(m,d)=>(!m.countFrom||d>=m.countFrom)&&(m.role!=="SM"||(!!m.smSince&&d<=m.smSince));
+const workers=()=>approved().filter(([,m])=>m.role!=="SM"||m.smSince).map(([i,m])=>[i,{...m,days:Object.fromEntries(Object.entries(m.days).filter(([d])=>counts(m,d)))}]);
 const merged=()=>{const out={};for(const [,m] of workers())for(const d in m.days){out[d]??={};for(const k of ids)out[d][k]=num(out[d],k)+num(m.days[d],k)}return out};
 const canEdit=()=>me.role==="SM"&&sid===home;
 
 // ---------- splash / auth ----------
 const hideSplash=()=>$("splash").classList.add("out");
+function welcome(who,sub){const w=$("welcome");avatar($("wav"),who);$("wname").textContent=who.name;$("wsub").textContent=sub;hideSplash();w.classList.add("on");setTimeout(()=>w.classList.remove("on"),2400)}
 const gate=(id,msg)=>{hideSplash();$("app").hidden=true;$("gate").hidden=false;for(const x of ["lf","pf","wait"])$(x).hidden=x!==id;$("gm").textContent=msg};
-$("lf").onsubmit=async ev=>{ev.preventDefault();const up=ev.submitter?.name==="up";try{await (up?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,$("em").value.trim(),$("pw").value)}catch(e){say(e)}};
+$("lf").onsubmit=async ev=>{ev.preventDefault();const up=ev.submitter?.name==="up";try{const typed=$("em").value.trim(),boss=typed.toUpperCase()==="SUPERADMIN";if(up&&boss){toast("SUPERADMIN account app se nahi banta.");return}
+  const c=await (up?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,boss?"superadmin@example.com":typed,$("pw").value);if(up)await sendEmailVerification(c.user)}catch(e){say(e)}};
 $("fp").onclick=async()=>{const m=$("em").value.trim();if(!m){toast("Pehle upar email likhein.");return}try{await sendPasswordResetEmail(auth,m);toast("Agar account hai to reset link email par gaya hai (spam bhi dekhein).")}catch(e){say(e)}};
 document.querySelectorAll(".lo").forEach(b=>b.onclick=async()=>{await signOut(auth);location.reload()});
+for(const i of ["rm","pm"])$(i).addEventListener("input",()=>$(i).value=$(i).value.replace(/\D/g,"").slice(0,10));
+const cleanName=s=>s.toUpperCase().replace(/[^A-Z0-9()& -]/g," ").trim().replace(/ +/g," "),slug=n=>n.toLowerCase().replace(/ /g,"-");
 const pick=()=>{const sm=$("rr").value==="SM";$("rs").hidden=sm;$("ns").hidden=!sm;$("rs").required=!sm;$("ns").required=sm};$("rr").onchange=pick;
-async function register(){gate("pf","Apni details bharein");pick();try{const s=await getDocs(collection(db,"stores"));$("rs").replaceChildren(new Option("Apna store chunein",""),...s.docs.map(d=>new Option(d.data().name+" (SM: "+d.data().smName+")",d.id)))}catch(e){say(e)}}
+async function register(){gate("pf","Apni details bharein");pick();try{const s=await getDocs(collection(db,"stores"));$("rs").replaceChildren(new Option("Apna store chunein",""),...s.docs.map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id)))}catch(e){say(e)}}
 $("pf").onsubmit=async ev=>{ev.preventDefault();const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim();
  try{let storeId=$("rs").value;
-  if(role==="SM"){const sn=$("ns").value.trim().replace(/\s+/g," ");if(!sn)return;storeId=sn.toLowerCase().replace(/[\/.#$\[\]]/g,"-").replace(/ /g,"-");
-   const ref=doc(db,"stores",storeId),old=await getDoc(ref);
-   if(old.exists()&&old.data().smUid!==id){toast("Is naam ka store pehle se hai. Uske SM "+old.data().smName+" hain.");return}
-   if(!old.exists())await setDoc(ref,{name:sn,smUid:id,smName:name})}
+  if(!/^[0-9]{10}$/.test(mobile)){toast("Mobile number 10 digit ka likhein.");return}
+  if(role==="SM"){const sn=cleanName($("ns").value);if(!sn)return;storeId=slug(sn);
+   const ref=doc(db,"stores",storeId);
+   if((await getDoc(ref)).exists()){toast("Ye store pehle se hai. Uske liye Super Admin se baat karein.");return}
+   const b=writeBatch(db);b.set(ref,{name:sn,smUid:id,smName:name});b.set(doc(db,"users",id),{name,mobile,role,storeId,status:"approved",since:key(new Date())});await b.commit();return}
   await setDoc(doc(db,"users",id),{name,mobile,role,storeId,status:role==="SM"?"approved":"pending",since:key(new Date())});
  }catch(e){say(e)}};
+$("vdone").onclick=async()=>{await auth.currentUser.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);location.reload()}else toast("Abhi verify nahi hua. Email ka link dabayein.")};
+$("vsend").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);toast("Link bhej diya. Spam bhi dekhein.")}catch(e){say(e)}};
 $("again").onclick=async()=>{try{await deleteDoc(doc(db,"users",auth.currentUser.uid))}catch(e){say(e)}};
 let off;
-onAuthStateChanged(auth,u=>{off?.();if(!u){gate("lf","Login karein");return}
+onAuthStateChanged(auth,async u=>{off?.();if(!u){gate("lf","Login karein");return}
+ try{if((await getDoc(doc(db,"admins",u.uid))).exists()){startAdmin();return}}catch{}
+ if(!u.emailVerified){gate("wait","");$("wh").textContent="📧 Email verify karein";$("wp").textContent=u.email+" par link bheja hai (spam bhi dekhein). Link dabakar yahan wapas aayein.";$("again").hidden=true;$("vdone").hidden=$("vsend").hidden=false;return}
  off=onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
   if(s.metadata.hasPendingWrites)return;
   if(!s.exists()){if(s.metadata.fromCache)return;if(started){location.reload();return}register();return}
   const data=s.data();
-  if(data.status==="approved"){me=data;if(started){profileUI();render()}else start(u.uid).catch(say);return}
+  if(data.status==="approved"){if(started){if(data.role!==me.role||data.storeId!==me.storeId){location.reload();return}me=data;profileUI();render()}else{me=data;start(u.uid).catch(say)}return}
   if(started){location.reload();return}
-  gate("wait","");const no=data.status==="rejected";$("wh").textContent=no?"Request manzoor nahi hui":"⏳ SM ke approval ka intezaar";
-  $("wp").textContent=no?"Sahi store chunkar dobara register karein.":"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi."},say)});
+  gate("wait","");const no=data.status==="rejected",hold=data.status==="waiting";
+  $("wh").textContent=hold?"⏳ Super Admin ke faisle ka intezaar":no?"Request manzoor nahi hui":"⏳ SM ke approval ka intezaar";
+  $("wp").textContent=hold?"Store transfer ho gaya hai. Super Admin aapko naya store denge ya hatayenge.":no?"Sahi store chunkar dobara register karein.":"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi.";
+  $("again").hidden=hold},say)});
 
 // ---------- start ----------
 async function start(id){
  started=true;uid=id;home=sid=me.storeId;
- storeName=homeName=(await getDoc(doc(db,"stores",home))).data().name;
- try{isAdmin=(await getDoc(doc(db,"admins",uid))).exists()}catch{}
- if(isAdmin){const s=await getDocs(collection(db,"stores"));$("as").replaceChildren(...s.docs.map(d=>new Option("Admin view: "+d.data().name,d.id)));$("as").value=home;$("adm").hidden=false;
-  $("as").onchange=()=>{sid=$("as").value;storeName=$("as").selectedOptions[0].text.slice(12);alloc="";tdirty=false;watchTeam();watchTargets();profileUI();go("dash")}}
- onSnapshot(collection(db,"users",uid,"data"),s=>{myDays=Object.fromEntries(s.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>[x.id,x.data()]));if(!dirty)fill();render()},say);
+ storeName=homeName=(await getDoc(doc(db,"stores",home))).data().name.toUpperCase();
+
+ watchMine();
  if(me.role==="TECH"){X.forEach(addRow);$("adldQ").parentElement.firstChild.firstChild.textContent="ADLD"}else addRow(X[3]);
  if(me.role==="SM"){document.querySelector('#drawer [data-go="entry"]').textContent="✏️ SM Report Entry";TITLES.entry="SM Report Entry"}
  watchTeam();watchTargets();profileUI(true);
- $("gate").hidden=true;$("app").hidden=false;go("dash");setTimeout(hideSplash,700);
+ $("gate").hidden=true;$("app").hidden=false;go("dash");welcome(me,ROLE[me.role]+" · "+homeName);
 }
 function watchTeam(){
  stopTeam?.();for(const i in subs)subs[i]();subs={};members={};
  stopTeam=onSnapshot(query(collection(db,"users"),where("storeId","==",sid)),s=>{
   const next={};s.docs.forEach(d=>next[d.id]={...d.data(),days:members[d.id]?.days||{}});members=next;
-  for(const [i] of approved())if(!subs[i])subs[i]=onSnapshot(collection(db,"users",i,"data"),x=>{if(members[i]){members[i].days=Object.fromEntries(x.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));render()}},say);
+  for(const [i] of approved())if(!subs[i])subs[i]=onSnapshot(daysOf(i),x=>{if(members[i]){members[i].days=Object.fromEntries(x.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));render()}},say);
   for(const i in subs)if(members[i]?.status!=="approved"){subs[i]();delete subs[i]}
   render()},say);
 }
 function watchTargets(){stopTg?.();tg={};stopTg=onSnapshot(doc(db,"stores",sid,"targets",mk()),s=>{tg=s.exists()?s.data():{};render()},say)}
 
 // ---------- navigation ----------
-const TITLES={dash:"Dashboard",entry:"Daily Entry",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders"};
+const TITLES={dash:"Dashboard",entry:"Daily Entry",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
 let animT;
 function go(p){page=p;tdirty=false;drawer(false);$("title").textContent=TITLES[p];
  document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==p);
@@ -191,18 +225,18 @@ $("menu").onclick=()=>drawer(true);$("shade").onclick=()=>drawer(false);
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 $("fab").onclick=()=>{sel=key(new Date());view=new Date(new Date().getFullYear(),new Date().getMonth(),1);dirty=false;watchTargets();fill();go("entry")};
 $("bell").onclick=()=>go("alerts");
-for(const [b,n] of [["prev",-1],["next",1]])$(b).onclick=()=>{view.setMonth(view.getMonth()+n);sel=key(view);dirty=false;tdirty=false;watchTargets();fill();render()};
+for(const [b,n] of [["prev",-1],["next",1]])$(b).onclick=()=>{view.setMonth(view.getMonth()+n);sel=key(view);need(sel);dirty=false;tdirty=false;watchTargets();fill();render()};
 
 function missing(){const out=[],today=new Date();if(me.role==="SM")return out;today.setHours(0,0,0,0);
  const first=me.since||Object.keys(myDays).sort()[0]||key(today);
  for(let i=30;i>=1;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=key(d);if(k>=first&&!myDays[k])out.push(k)}return out}
-const openDay=d=>{sel=d;view=new Date(+d.slice(0,4),+d.slice(5,7)-1,1);dirty=false;watchTargets();fill();go("entry")};
+const openDay=d=>{need(d);sel=d;view=new Date(+d.slice(0,4),+d.slice(5,7)-1,1);dirty=false;watchTargets();fill();go("entry")};
 
 // ---------- render ----------
 let raf;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!me)return;
  $("mon").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
  const n=missing().length;$("cnt").textContent=n;$("cnt").hidden=!n;
- ({dash,entry,targets,team,alerts})[page]?.()})}
+ ({dash,entry,targets,team,alerts,feedback})[page]?.()})}
 
 const daysLeft=hasToday=>{const now=new Date(),t=key(now),end=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();if(mk()<t.slice(0,7))return 0;if(mk()>t.slice(0,7))return end;return end-now.getDate()+(hasToday?0:1)};
 function card(title,...kids){return add(el("div",null,"card"),el("h2",title),...kids)}
@@ -263,7 +297,7 @@ function entry(){
 $("f").oninput=()=>{sync();dirty=true;$("save").textContent="Save karein"};
 $("zero").onclick=()=>{shown().forEach(i=>{if($(i).value==="")$(i).value="0"});sync();dirty=true};
 $("f").onsubmit=async ev=>{ev.preventDefault();const d={};shown().forEach(i=>d[i]=Number($(i).value)||0);$("save").disabled=true;
- try{await setDoc(doc(db,"users",uid,"data",sel),d);dirty=false;$("save").textContent="Save ho gaya ✓";toast("✅ "+nice(sel)+" ki sales save ho gayi")}catch(e){say(e)}$("save").disabled=false};
+ try{await setDoc(doc(db,"users",uid,"data",sel),d);dirty=false;$("save").textContent="Save ho gaya ✓";toast("✅ "+nice(sel)+" ki sales save ho gayi");myDays[sel]=d;askShare()}catch(e){say(e)}$("save").disabled=false};
 
 // ---------- report (target nahi aata) ----------
 const val=(t,c)=>{const q=iq(t,c[0]+"Q"),a=iq(t,c[0]+"A");return q&&a?q+"/"+a:String(a||q)};
@@ -276,14 +310,14 @@ function techReport(){
  show(["📅 Date : "+dd+"-"+m+"-"+y,"🏬 Store : "+homeName,"👨‍🔧 Technician : "+me.name,L,"🔹 TODAY'S PERFORMANCE",L,
   "👨‍🔧 Local Repair : "+pair(day,"lr"),"📲 Service Order : "+pair(day,"so"),"🚪 Doorstep Repair : "+pair(day,"dr"),"📦 Total BB : "+num(day,"bbQ"),"⭐ Google Review : "+num(day,"grQ"),L,
   "💰 *Total Sale* : "+tot(day,["lr","so","dr"]),L,"",
-  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})+"*",L,
-  "📱 Repair : "+pair(mtd,"lr"),"👨‍🔧 Doorstep Repair : "+pair(mtd,"dr"),"📲 Service Order : "+pair(mtd,"so"),"🎧 Accessories : "+pair(mtd,"acc"),"🛡️ ADLD : "+pair(mtd,"adld"),L,
+  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"})+"*",L,
+  "📱 Repair : "+pair(mtd,"lr"),"👨‍🔧 Doorstep Repair : "+pair(mtd,"dr"),"📲 Service Order : "+pair(mtd,"so"),"🎧 Accessories : "+pair(mtd,"acc"),"🛡️ ADLD : "+pair(mtd,"adld"),"⭐ Google Review : "+num(mtd,"grQ"),L,
   "💰 *MTD Total* : "+tot(mtd,["lr","dr","so","acc","adld"]),L].join("\n"),"Technician Report")}
 function report(days,label){
  const date=$("rd").value;if(!date)return;const month=date.slice(0,7),up=Object.keys(days).filter(d=>d.startsWith(month)&&d<=date);
  const day=sumDays(days,[date]),mtd=sumDays(days,up),L="━━━━━━━━━━━━━━━━━━",[y,m,dd]=date.split("-");
  const t=["📅 Date : "+dd+"-"+m+"-"+y,"🏬 "+ROLE[me.role]+" Name : "+me.name,"Store Name : "+label,L,"🔹 TODAY'S PERFORMANCE",L,...C.map(c=>c[3]+" : "+val(day,c)),"⭐ Google Review : "+num(day,"grQ"),L,"","💰 *Total Sale* : "+money(day),L,"",
-  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})+"*",L,...C.map(c=>c[3].replace("🟢 PP+Omni","🟡 PP Sale")+" : "+val(mtd,c)),"⭐ Google Review : "+num(mtd,"grQ"),L,"","💰 *MTD Total* : "+money(mtd),L].join("\n");
+  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"})+"*",L,...C.map(c=>c[3].replace("🟢 PP+Omni","🟡 PP Sale")+" : "+val(mtd,c)),"⭐ Google Review : "+num(mtd,"grQ"),L,"","💰 *MTD Total* : "+money(mtd),L].join("\n");
  show(t,"Sales Report")}
 function picture(t,title){
  const c=document.createElement("canvas"),g=c.getContext("2d"),W=720,lines=t.split("\n").filter(l=>!l.startsWith("━"));
@@ -294,13 +328,17 @@ function picture(t,title){
   g.fillStyle=r.head?"#fff":"#15201f";g.font=(big?"700 ":"400 ")+"28px system-ui,sans-serif";const ty=y+(big?39:32);
   if(r.i>0&&!r.head){g.fillText(r.x.slice(0,r.i).trim(),32,ty,420);g.textAlign="right";g.fillText(r.x.slice(r.i+3).trim(),W-32,ty,300);g.textAlign="left"}else g.fillText(r.x,32,ty,W-64);y+=H}
  $("pic").src=c.toDataURL("image/png");blob=null;c.toBlob(b=>blob=b,"image/png")}
-$("rd").value=sel;$("rd").onchange=()=>$("out").hidden=true;
+$("rd").value=sel;$("rd").onchange=()=>{$("out").hidden=true;need($("rd").value)};
 $("wd").onclick=()=>{if(!myDays[$("rd").value]){toast("Is date ki sales pehle Daily Entry mein Save karein.");return}me.role==="TECH"?techReport():report(myDays,homeName)};
 $("trep").onclick=()=>{const all=merged();if(!all[$("rd").value]){toast("Is date ki koi entry nahi hai.");return}report(all,storeName+" (Poori team)")};
 $("shi").onclick=async()=>{if(!blob)return;const name="sales-report-"+$("rd").value+".png",file=new File([blob],name,{type:"image/png"});
  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
  const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("txt").value);toast("Copy ho gaya")}catch{$("txt").select()}};
+
+function askShare(){$("rd").value=sel;$("wd").onclick();$("mpic").src=$("pic").src;$("pop").classList.add("on")}
+$("mshare").onclick=()=>$("shi").onclick();
+$("mlater").onclick=()=>$("pop").classList.remove("on");
 
 // ---------- targets ----------
 function tfields(values,disabled,prefix){return C.map(([k,l,hasA])=>{const r=add(el("div",null,"fr"),el("span",l));
@@ -324,15 +362,36 @@ function targets(){
 
 // ---------- team ----------
 function team(){
- const box=pg("team"),mayManage=canEdit()||isAdmin,list=Object.entries(members).filter(([,m])=>m.status!=="rejected").sort((a,b)=>(a[1].status==="pending"?0:1)-(b[1].status==="pending"?0:1));
+ const box=pg("team"),manage=canEdit(),list=Object.entries(members).filter(([,m])=>["approved","pending"].includes(m.status)).sort((a,b)=>(a[1].status==="pending"?0:1)-(b[1].status==="pending"?0:1));
  box.replaceChildren(card(storeName,...list.map(([i,m])=>{const av=el("div",null,"av s");avatar(av,m);
-  const row=add(el("div",null,"mem"),av,add(el("div"),el("b",m.name),el("div",ROLE[m.role]+" · "+m.mobile+(m.status==="pending"?" · 🕒 naya request":""),"mut")));
-  const btn=(t,status)=>{const b=el("button",t,status==="approved"?"p":"");b.onclick=async()=>{if(status==="rejected"&&b.textContent!=="Pakka?"){b.textContent="Pakka?";return}try{await updateDoc(doc(db,"users",i),{status})}catch(e){say(e)}};return b};
-  if(mayManage&&m.role!=="SM"){if(m.status==="pending")row.append(btn("Approve","approved"));row.append(btn("✕","rejected"))}return row})))}
+  const info=add(el("div"),el("b",m.name),el("div",ROLE[m.role]+" · "+m.mobile+(m.status==="pending"?" · 🕒 naya request":""),"mut"));
+  const btn=(t,fn,ask,cls="")=>{const b=el("button",t,cls);b.onclick=async()=>{if(ask&&b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=ask;return}try{await fn()}catch(e){say(e)}};return b};
+  if(manage&&m.role!=="SM"){const acts=el("div",null,"row");
+   if(m.status==="pending")acts.append(btn("Approve",()=>updateDoc(doc(db,"users",i),{status:"approved"}),"","p"));
+   acts.append(btn("🗑️ Delete",async()=>{await deleteDoc(doc(db,"users",i));toast("Team se delete ho gaya")},"Pakka delete?"));
+   if(m.status==="approved"&&m.role==="BP")acts.append(btn("⬆️ SM banayein",async()=>{const b=writeBatch(db);
+     b.update(doc(db,"stores",home),{smUid:i,smName:m.name});b.update(doc(db,"users",i),{role:"SM",smSince:key(new Date())});b.update(doc(db,"users",uid),{status:"waiting"});await b.commit()},"Pakka? Aapki SM power chali jayegi"));
+   info.append(acts)}
+  return add(el("div",null,"mem"),av,info)})))}
 
 // ---------- reminders ----------
 function alerts(){const list=missing().reverse();
  pg("alerts").replaceChildren(card("🔔 Report fill karo",...(list.length?list.map(d=>{const b=el("button",nice(d)+" ki report baaki hai →","full");b.onclick=()=>openDay(d);return b}):[el("p","Sab bhara hua hai 🎉 Koi reminder nahi.")])))}
+
+// ---------- feedback ----------
+let fbList=null,fbVideo;
+const when=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const shot=f=>new Promise((ok,no)=>{if(!f){ok("");return}const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.6))};img.onerror=no;img.src=url});
+function fbItem(f){const k=[el("div",when(f.at)+" · "+(f.status==="done"?"✅ Theek ho gaya":"🕒 Dekhna baaki"),"mut"),el("p",f.text)];
+ if(f.image?.startsWith("data:image/")){const i=el("img");i.src=f.image;i.alt="Screenshot";i.style.cssText="max-width:100%;border-radius:12px";k.push(add(el("details"),el("summary","Screenshot dekhein","mut"),i))}
+ if(f.video)k.push(el("div","🎥 Video WhatsApp par maangein/dekhein","mut"));return k}
+async function loadMine(){try{const s=await getDocs(query(collection(db,"feedback"),where("uid","==",uid)));fbList=s.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);feedback()}catch(e){say(e)}}
+function feedback(){if(!fbList){fbList=[];loadMine();return}$("fbl").replaceChildren(...fbList.map(f=>add(el("div",null,"card"),...fbItem(f))))}
+$("fbf").onsubmit=async ev=>{ev.preventDefault();const btn=ev.submitter;btn.disabled=true;
+ try{const image=await shot($("fbi").files[0]).catch(()=>{throw{code:"screenshot nahi khula"}});fbVideo=$("fbv").files[0];
+  await setDoc(doc(db,"feedback",Date.now().toString(36)+Math.random().toString(36).slice(2,8)),{uid,name:me.name,role:me.role,store:homeName,text:$("fbt").value.trim(),image,video:!!fbVideo,status:"open",at:Date.now()});
+  $("fbf").reset();$("fbsv").hidden=!fbVideo;toast("✅ Feedback bhej diya");loadMine()}catch(e){say(e)}btn.disabled=false};
+$("fbsv").onclick=async()=>{try{if(navigator.canShare?.({files:[fbVideo]})){await navigator.share({files:[fbVideo],text:"Sales Diary feedback video - "+me.name+", "+homeName});return}}catch(e){if(e.name==="AbortError")return}toast("WhatsApp kholkar video khud bhej dein.")};
 
 // ---------- profile ----------
 let photo;
@@ -344,5 +403,100 @@ $("ph").onchange=()=>{const f=$("ph").files[0];if(!f)return;const img=new Image(
  img.onerror=()=>toast("Ye photo nahi khuli, doosri chunein.");img.src=url};
 $("prf").onsubmit=async ev=>{ev.preventDefault();const d={name:$("pn").value.trim(),mobile:$("pm").value.trim()};if(photo)d.photo=photo;
  try{await updateDoc(doc(db,"users",uid),d);if(me.role==="SM")await updateDoc(doc(db,"stores",home),{smName:d.name});toast("✅ Profile save ho gayi")}catch(e){say(e)}};
+$("emf").onsubmit=async ev=>{ev.preventDefault();try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("ep").value));await verifyBeforeUpdateEmail(auth.currentUser,$("ne").value.trim());$("emf").reset();toast("Naye email par link gaya hai. Use dabakar naye email se login karein.")}catch(e){say(e)}};
 $("pwf").onsubmit=async ev=>{ev.preventDefault();try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("op").value));await updatePassword(auth.currentUser,$("np").value);$("pwf").reset();toast("✅ Password badal gaya")}catch(e){say(e)}};
+
+// ---------- Super Admin ----------
+const A={stores:{},users:{},targets:{},tab:"over",open:"",date:key(new Date()),q:""};
+async function startAdmin(){
+ gate("","");$("gate").hidden=true;$("admin").hidden=false;$("ad").value=A.date;
+ welcome({name:"Super Admin"},"Poora control");
+ $("ad").onchange=()=>{if($("ad").value){A.date=$("ad").value;loadAdmin()}};
+ $("areload").onclick=loadAdmin;
+ document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;A.open="";drawAdmin()});
+ await loadAdmin();
+}
+async function loadAdmin(){
+ $("abody").replaceChildren(el("p","Data load ho raha hai…","mut"));
+ try{const [s,u]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users"))]);
+  A.fb=(await getDocs(collection(db,"feedback"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);A.stores=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));A.users=Object.fromEntries(u.docs.map(d=>[d.id,d.data()]));
+  await Promise.all([...Object.entries(A.users).map(async([i,x])=>{const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",A.date.slice(0,7)+"-01"),where(documentId(),"<=",A.date.slice(0,7)+"-31")));x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]))}),
+   ...Object.keys(A.stores).map(async i=>{const t=await getDoc(doc(db,"stores",i,"targets",A.date.slice(0,7)));A.targets[i]=t.exists()?t.data():{}})]);
+  drawAdmin()}catch(e){say(e);$("abody").replaceChildren(el("p","Data load nahi hua. Rules Publish hue hain?","mut"))}
+}
+const upper=sid=>(A.stores[sid]?.name||sid).toUpperCase();
+const people=sid=>Object.entries(A.users).filter(([,x])=>x.storeId===sid&&x.status==="approved");
+const monthOf=x=>sumDays(x.days,Object.keys(x.days).filter(d=>d.startsWith(A.date.slice(0,7))&&counts(x,d)));
+const dayOf=x=>sumDays(x.days,counts(x,A.date)?[A.date]:[]);
+const total=list=>list.reduce((t,o)=>{for(const k of ids)t[k]=num(t,k)+num(o,k);return t},{});
+const line=(a,b)=>add(el("div",null,"line"),el("span",a),el("b",b));
+const sure=(text,fn,cls="")=>{const b=el("button",text,cls);b.type="button";b.onclick=async()=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Pakka?";return}b.disabled=true;try{await fn();toast("✅ Ho gaya");await loadAdmin()}catch(e){say(e);b.disabled=false}};return b};
+// client se asli storage nahi padhi ja sakti, isliye andaza
+const FREE=1024**3;
+const bytes=o=>new Blob([JSON.stringify(o)]).size;
+function storageCard(){
+ const fbB=A.fb.reduce((s,f)=>s+bytes(f),0)*1.2,userB=Object.values(A.users).reduce((s,x)=>s+bytes({...x,days:0}),0)*1.5;
+ const dayB=Object.values(A.users).reduce((s,x)=>s+Math.max(1,Math.ceil((Date.now()-new Date(x.since||"2026-12-01"))/864e5))*2000,0);
+ const used=fbB+userB+dayB,pc=used/FREE*100,mb=n=>(n/1048576).toFixed(1)+" MB";
+ const tr=el("div",null,"track"),i=el("i");i.style.width=Math.max(1,Math.min(100,pc))+"%";if(pc>=70)i.style.background="var(--bad)";tr.append(i);
+ const c=card("💾 Storage (andaza)",line(mb(used)+" / 1024 MB",pc.toFixed(1)+"%"),tr,line("Feedback + screenshot",mb(fbB)),line("Users + photo",mb(userB)),line("Sales data",mb(dayB)));
+ if(pc>=70)c.append(el("p","⚠️ Storage bharne wali hai! Theek ho chuke feedback delete karein.","need"));
+ c.append(el("p","Sahi number: Firebase console → Firestore → Usage.","mut"));return c}
+function drawAdmin(){
+ document.querySelectorAll("#atabs button").forEach(b=>b.className=b.dataset.t===A.tab?"on":"");
+ const box=$("abody"),out=[],sids=Object.keys(A.stores),users=Object.entries(A.users);
+ if(A.tab==="over"&&!A.open){
+  const rows=sids.map(s=>({s,m:total(people(s).map(([,x])=>monthOf(x))),d:total(people(s).map(([,x])=>dayOf(x))),t:A.targets[s].store||{}})).sort((a,b)=>money(b.m)-money(a.m));
+  const count=r=>users.filter(([,x])=>x.role===r&&x.status==="approved").length;
+  out.push(storageCard(),add(el("div",null,"hero"),el("small","Sabhi stores · "+A.date.slice(0,7)),el("div",rs(rows.reduce((s,r)=>s+money(r.m),0)),"big"),el("small",nice(A.date)+": "+rs(rows.reduce((s,r)=>s+money(r.d),0)))),
+   card("Users",line("Stores",sids.length),line("SM",count("SM")),line("BP",count("BP")),line("Technician",count("TECH")),line("Approval baaki",users.filter(([,x])=>x.status==="pending").length),line("Admin ka faisla baaki",users.filter(([,x])=>x.status==="waiting").length)),
+   card("Store wise",pie(rows.map((r,n)=>[upper(r.s),money(r.m),C[n%C.length][4]]),sids.length+" stores"),...rows.map(r=>{const tm=money(r.t),b=el("button","Detail dekhein","full");b.onclick=()=>{A.open=r.s;drawAdmin();scrollTo(0,0)};
+    return add(el("div",null,"tg"),add(el("div"),el("b",upper(r.s)),line("Us din",rs(money(r.d))),bar("Mahina",money(r.m),tm,rs),el("div",tm?Math.floor(money(r.m)/tm*100)+"% target":"Target set nahi","mut"),b))})));
+ }else if(A.tab==="over"){
+  const s=A.open,list=people(s),m=total(list.map(([,x])=>monthOf(x))),back=el("button","← Sabhi stores","full");back.onclick=()=>{A.open="";drawAdmin()};
+  const tf=el("form"),month=A.date.slice(0,7);
+  for(const [k,l,hasA] of C){const row=add(el("div",null,"fr"),el("span",l));for(const x of hasA?["Q","A"]:["Q"]){const i=el("input");i.type="number";i.min="0";i.step="any";i.placeholder=x==="Q"?"Pieces":"₹ Amount";i.setAttribute("aria-label",l+" "+i.placeholder);i.dataset.k=k+x;i.value=A.targets[s].store?.[k+x]||"";row.append(i)}tf.append(row)}
+  tf.append(el("button","Target save karein","p full"));tf.onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"stores",s,"targets",month),{store:read(tf),alloc:A.targets[s].alloc||{}});toast("✅ Target save ho gaya");await loadAdmin()}catch(x){say(x)}};
+  out.push(back,card(upper(s)+" · item wise target",...targetRows(m,A.targets[s].store||{},0)),card("Store target badlein ("+month+")",tf),
+   ...list.map(([i,x])=>{const mm=monthOf(x),d=dayOf(x),g=A.targets[s].alloc?.[i]||{};
+    return card(x.name+" · "+ROLE[x.role],line("Us din",rs(money(d))+" · "+pieces(d)+" pcs"),bar("Mahina",money(mm),money(g),rs),...C.map(c=>line(c[1],iq(mm,c[0]+"Q")+(num(g,c[0]+"Q")?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(mm,c[0]+"A"))+(num(g,c[0]+"A")?"/"+rs(num(g,c[0]+"A")):""):""))))}));
+ }else if(A.tab==="stores"){
+  const f=el("form",null,"card"),inp=el("input");inp.placeholder="NAYE STORE KA NAAM";inp.required=true;inp.maxLength=60;inp.oninput=()=>inp.value=inp.value.toUpperCase();
+  f.append(el("h2","Store banayein"),inp,el("button","Banayein","p full"));
+  f.onsubmit=async e=>{e.preventDefault();const n=cleanName(inp.value),id=slug(n);if(!n)return;if(A.stores[id]){toast("Ye store pehle se hai.");return}try{await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});await loadAdmin()}catch(x){say(x)}};
+  out.push(f,...sids.map(s=>{const sm=A.users[A.stores[s].smUid],all=users.filter(([,x])=>x.storeId===s);
+   return card(upper(s),line("SM",sm?.name||"Koi SM nahi"),line("Log",all.length),sure("🗑️ Store delete karein",async()=>{const b=writeBatch(db);all.forEach(([i])=>b.delete(doc(db,"users",i)));
+    (await getDocs(collection(db,"stores",s,"targets"))).docs.forEach(t=>b.delete(doc(db,"stores",s,"targets",t.id)));b.delete(doc(db,"stores",s));await b.commit()},"full"))}));
+ }else if(A.tab==="fb"){
+  const done=A.fb.filter(f=>f.status==="done");out.push(storageCard());
+  if(done.length)out.push(sure("🧹 Theek ho chuke "+done.length+" feedback delete karein",async()=>{for(const f of done)await deleteDoc(doc(db,"feedback",f.id))},"p full"));
+  out.push(...(A.fb.length?A.fb.map(f=>card(f.name+" · "+(ROLE[f.role]||f.role)+" · "+f.store,...fbItem(f),add(el("div",null,"row"),
+   sure(f.status==="done"?"Dobara kholein":"✅ Theek ho gaya",()=>updateDoc(doc(db,"feedback",f.id),{status:f.status==="done"?"open":"done"})),sure("🗑️ Delete",()=>deleteDoc(doc(db,"feedback",f.id)))))):[el("p","Abhi koi feedback nahi.","mut")]));
+ }else{
+  const search=el("input");search.placeholder="Naam, mobile ya store se dhoondein";search.value=A.q;const listBox=el("div");
+  const paint=()=>listBox.replaceChildren(...users.filter(([,x])=>(x.name+x.mobile+upper(x.storeId)).toLowerCase().includes(A.q.toLowerCase())).sort((a,b)=>(a[1].status==="waiting"?0:1)-(b[1].status==="waiting"?0:1)).map(([i,x])=>userCard(i,x)));
+  search.oninput=()=>{A.q=search.value;paint()};paint();out.push(search,listBox);
+ }
+ box.replaceChildren(...out);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
+}
+function userCard(i,x){
+ const status={approved:"Active",pending:"Approval baaki",waiting:"⚠️ Admin ka faisla baaki",rejected:"Mana kiya hua"}[x.status];
+ const sel2=el("select");sel2.setAttribute("aria-label","Naya store");sel2.replaceChildren(new Option("Store chunein",""),...Object.keys(A.stores).map(s=>new Option(upper(s),s)));
+ const role=el("select");role.setAttribute("aria-label","Naya role");role.replaceChildren(...Object.entries(ROLE).map(([v,l])=>new Option(l,v)));role.value=x.role;
+ const give=sure("Store / role dein",async()=>{const s=sel2.value,r=role.value;if(!s)throw{code:"store-chunein"};
+  const b=writeBatch(db),cur=A.stores[s].smUid;
+  if(r==="SM"&&cur&&cur!==i&&A.users[cur])throw{code:"is store mein pehle se SM hai"};
+  for(const [sid,st] of Object.entries(A.stores))if(st.smUid===i&&(sid!==s||r!=="SM"))b.update(doc(db,"stores",sid),{smUid:"",smName:""});
+  if(r==="SM")b.update(doc(db,"stores",s),{smUid:i,smName:x.name});
+  const d={storeId:s,role:r,status:"approved"};if(s!==x.storeId||r!==x.role){d.countFrom=key(new Date());d.smSince=""}
+  b.update(doc(db,"users",i),d);await b.commit()},"p full");
+ const del=sure("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),async()=>{const b=writeBatch(db);
+  for(const [sid,st] of Object.entries(A.stores))if(st.smUid===i)b.update(doc(db,"stores",sid),{smUid:"",smName:""});b.delete(doc(db,"users",i));await b.commit()},"full");
+ const sf=el("form"),cur=x.days[A.date]||{};
+ for(const k of ids.filter(k=>x.role==="TECH"||!/^(lr|dr|so)/.test(k))){const c=[...C,...X].find(c=>k.slice(0,-1)===c[0]),lab=el("label",c[1]+(k.endsWith("Q")?" (pcs)":" (₹)"),"mut"),i=el("input");i.type="number";i.min="0";i.step="any";i.dataset.k=k;i.value=num(cur,k);lab.append(i);sf.append(lab)}
+ sf.append(el("button","Sales save karein","p full"));sf.onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"users",i,"data",A.date),read(sf));toast("✅ Sales save ho gayi");await loadAdmin()}catch(z){say(z)}};
+ const fix=add(el("details"),el("summary",nice(A.date)+" ki sales theek karein","mut"),sf);
+ const d=add(el("details"),el("summary","Manage karein","mut"),sel2,role,give,del,fix);
+ return card(x.name+" · "+ROLE[x.role],line(upper(x.storeId),status),el("p",x.mobile,"mut"),d);
+}
 </script></body></html>

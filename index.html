@@ -1,131 +1,935 @@
 <!DOCTYPE html>
-<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sales Diary</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b5f55">
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sales Diary — Mobile retail daily sales entry, targets, team performance, and WhatsApp report sharing.">
+<meta name="theme-color" content="#0a7c66" id="metaTheme">
+<title>Sales Diary — Daily Sales &amp; Team Tracker</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f4;--card:#fff;--fg:#15201f;--mut:#66757a;--line:#e1e7ea;--acc:#0c8a6a;--acc2:#2563eb;--on:#fff;--bad:#d93636;--g:linear-gradient(135deg,#0c8a6a,#0b5f7a 60%,#283a8f)}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1214;--card:#171f22;--fg:#e8eff0;--mut:#93a4a8;--line:#28343a;--acc:#32c296;--acc2:#6ea0ff;--on:#05130e}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+:root{
+  --bg:#f2f6f7;
+  --bg-soft:#e8eef0;
+  --card:#ffffff;
+  --card-2:#f7fafb;
+  --fg:#0f2123;
+  --fg-2:#31484c;
+  --mut:#60747a;
+  --line:#dfe7ea;
+  --line-2:#cfdbe0;
+  --acc:#0a7c66;
+  --acc-h:#086653;
+  --acc-soft:#e3f5f0;
+  --acc2:#1d5fd1;
+  --acc2-soft:#e7f0fe;
+  --warn:#c47a07;
+  --warn-soft:#fef4e2;
+  --bad:#cf2e39;
+  --bad-soft:#fdebed;
+  --g:linear-gradient(135deg,#0ca07c 0%,#0a7c66 48%,#07474e 100%);
+  --g-soft:linear-gradient(135deg,#e5f7f2 0%,#eaf2fb 100%);
+  --shadow-sm:0 1px 2px rgba(10,33,36,.04),0 2px 8px rgba(10,33,36,.04);
+  --shadow:0 4px 18px rgba(10,33,36,.06),0 1px 3px rgba(10,33,36,.04);
+  --shadow-lg:0 14px 40px rgba(8,36,40,.14);
+  --r:20px;--r-sm:12px;--r-xs:10px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nav-h:66px;
+}
+[data-theme="dark"]{
+  --bg:#0b1315;
+  --bg-soft:#101c1f;
+  --card:#132024;
+  --card-2:#19292e;
+  --fg:#eaf2f3;
+  --fg-2:#c4d4d7;
+  --mut:#8da3a8;
+  --line:#23353b;
+  --line-2:#2e444b;
+  --acc:#28bf99;
+  --acc-h:#36cfa9;
+  --acc-soft:rgba(40,191,153,.13);
+  --acc2:#6aa5ff;
+  --acc2-soft:rgba(106,165,255,.14);
+  --warn:#f5b041;
+  --warn-soft:rgba(245,176,65,.14);
+  --bad:#ff6b74;
+  --bad-soft:rgba(255,107,116,.14);
+  --g:linear-gradient(135deg,#129577 0%,#0b6d5c 52%,#073e45 100%);
+  --g-soft:linear-gradient(135deg,rgba(40,191,153,.12) 0%,rgba(106,165,255,.08) 100%);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);
+  --shadow:0 8px 24px rgba(0,0,0,.32);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:14.5px/1.5 var(--font);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
 [hidden]{display:none!important}
-input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
-input,select,textarea{width:100%;margin-bottom:8px}button{cursor:pointer;transition:transform .12s,opacity .2s}button:active{transform:scale(.96)}button:disabled{opacity:.5}
-.p{background:var(--g);color:#fff;border:0;font-weight:700}.full{width:100%;margin-top:8px}
-main,#gate{max-width:520px;margin:auto;padding:12px 12px 90px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px #0b2a3a12}
-h2{font-size:16px;margin:0 0 10px}.mut{color:var(--mut);font-size:13px}em{color:var(--bad);font-style:normal;font-weight:700}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.hero{background:var(--g);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff14;right:-50px;top:-60px}
-.hero small{opacity:.85}.big{font-size:34px;font-weight:800}
-#splash{position:fixed;inset:0;z-index:50;background:var(--g);color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .45s,visibility .45s}
-#splash.out{opacity:0;visibility:hidden}.logo{display:flex;gap:8px;align-items:flex-end;height:60px}.logo i{width:14px;background:#fff;border-radius:6px;animation:jump .9s ease-in-out infinite}
-.logo i:nth-child(1){height:26px}.logo i:nth-child(2){height:42px;animation-delay:.15s}.logo i:nth-child(3){height:60px;animation-delay:.3s}
-@keyframes jump{50%{transform:scaleY(.45);opacity:.6}}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
-.top h1{flex:1;font-size:18px;margin:0}.ib{border:0;background:transparent;font-size:22px;padding:6px 10px;position:relative}
-#cnt{position:absolute;top:0;right:0;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;padding:0 5px}
-#shade{position:fixed;inset:0;background:#0007;z-index:20;opacity:0;visibility:hidden;transition:.25s}#shade.on{opacity:1;visibility:visible}
-#drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,82vw);background:var(--card);z-index:21;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow:auto}
-#drawer.on{transform:none}#drawer .hero{border-radius:0 0 22px 22px}
-#drawer nav button{display:block;width:calc(100% - 20px);margin:4px 10px;text-align:left;border:0;padding:13px}#drawer nav button.on{background:var(--g);color:#fff;font-weight:700}
-.av{width:54px;height:54px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:22px;font-weight:800;overflow:hidden;flex:0 0 auto}.av img{width:100%;height:100%;object-fit:cover}
-.av.s{width:38px;height:38px;font-size:16px;background:var(--line)}
-.month{display:flex;align-items:center;gap:8px;margin-bottom:10px}.month b{flex:1;text-align:center}.month button{width:46px}
-.seg{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:14px;margin-bottom:12px}.seg button{flex:1;border:0;background:transparent;padding:9px}.seg .on{background:var(--card);font-weight:700;box-shadow:0 2px 8px #0002}
-.tg{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tg:first-of-type{border:0}.tg>div:last-child{flex:1;min-width:0}
-.ring{--v:0;flex:0 0 66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--acc)) calc(var(--v)*1%),var(--line) 0)}
-.ring span{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px}
-.line{display:flex;justify-content:space-between;gap:8px;font-size:13px}.need{font-size:12px;color:var(--acc2);font-weight:700;margin-top:3px}
-.track{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:3px 0 6px}.track i{display:block;height:100%;border-radius:8px;background:var(--g)}
-.pie{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center}.pie span{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-svg.bars{width:100%;height:130px}svg.bars rect{fill:var(--acc)}svg.bars text{fill:var(--mut);font-size:9px}
-.mem{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mem>div:nth-child(2){flex:1;min-width:0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.cal b{font-size:11px;color:var(--mut)}
-.cal button{height:46px;padding:4px 0;font-size:13px;overflow:hidden}.cal button small{display:block;font-size:10px;color:var(--acc);font-weight:700}.cal .sel{border:2px solid var(--acc)}.cal .miss{border-color:var(--bad)}
-.fr{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:center;font-size:13px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:#10201f;color:#fff;padding:12px 18px;border-radius:14px;z-index:40;transition:transform .3s;max-width:92vw;text-align:center;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
-#fab{position:fixed;right:18px;bottom:22px;width:58px;height:58px;border-radius:50%;font-size:28px;box-shadow:0 8px 22px #0005;z-index:9}
-#pic{width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0}
-.anim>*{animation:up .5s both}.anim>*:nth-child(2){animation-delay:.07s}.anim>*:nth-child(3){animation-delay:.14s}.anim>*:nth-child(4){animation-delay:.21s}.anim>*:nth-child(n+5){animation-delay:.28s}
-.anim .track i{animation:grow .9s .25s both}.anim svg.bars rect{transform-origin:bottom;transform-box:fill-box;animation:rise .7s .3s both}.anim .ring,.anim .pie{animation:pop .6s .25s both}
-@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-90deg)}}
-#welcome{position:fixed;inset:0;z-index:45;background:var(--g);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;opacity:0;visibility:hidden;transition:.45s}#welcome.on{opacity:1;visibility:visible}
-#welcome h1,#welcome p{margin:6px}#welcome .av{width:120px;height:120px;font-size:52px;border:4px solid #fff}#welcome.on .av{animation:pop .7s both}#welcome.on h1{animation:up .6s .3s both}#welcome.on p{animation:up .6s .45s both}
-#pop{position:fixed;inset:0;z-index:35;background:#0008;display:none;place-items:center;padding:16px}#pop.on{display:grid}#pop .card{width:min(380px,100%);max-height:90vh;overflow:auto;animation:up .35s both}#pop img{width:100%;border-radius:12px;max-height:45vh;object-fit:contain}
-.mem .row{margin-top:8px;flex-wrap:wrap}.mem .row button{padding:8px;font-size:13px}.top .lo{padding:8px 12px}details>*{margin-top:8px}
+a{color:var(--acc);text-decoration:none}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Inputs & Buttons */
+input,select,textarea,button{
+  font:inherit;
+  color:var(--fg);
+  background:var(--card);
+  border:1px solid var(--line-2);
+  border-radius:var(--r-sm);
+  padding:11px 13px;
+  min-width:0;
+  transition:border-color .18s,box-shadow .18s,background-color .18s,transform .12s,opacity .2s;
+}
+input,select,textarea{width:100%;margin-bottom:10px}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--acc);
+  box-shadow:0 0 0 3px var(--acc-soft);
+}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
+textarea{resize:vertical;min-height:92px}
+label.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--fg-2);margin-bottom:4px}
+label.lbl input,label.lbl select,label.lbl textarea{margin-top:5px}
+
+button{
+  cursor:pointer;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  background:var(--card);
+  border:1px solid var(--line-2);
+}
+button:hover:not(:disabled){background:var(--card-2);border-color:var(--mut)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.p{
+  background:var(--g);
+  color:#fff;
+  border:0;
+  font-weight:700;
+  box-shadow:0 4px 14px rgba(10,124,102,.28);
+}
+button.p:hover:not(:disabled){filter:brightness(1.05);background:var(--g)}
+button.ghost{background:transparent;border-color:transparent;color:var(--fg-2)}
+button.ghost:hover:not(:disabled){background:var(--bg-soft);border-color:transparent}
+button.danger{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+button.danger:hover:not(:disabled){filter:brightness(.97);background:var(--bad-soft)}
+button.soft{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+button.soft:hover:not(:disabled){filter:brightness(.96);background:var(--acc-soft)}
+button.full{width:100%;margin-top:8px}
+button.sm{padding:8px 12px;font-size:13px;border-radius:var(--r-xs)}
+.pw-wrap{position:relative;margin-bottom:10px}
+.pw-wrap input{margin-bottom:0;padding-right:44px}
+.pw-eye{
+  position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;padding:7px 9px;color:var(--mut);font-size:15px;border-radius:8px;
+}
+.pw-eye:hover{background:var(--bg-soft)!important;color:var(--fg)}
+
+/* Utility */
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.row.wrap{flex-wrap:wrap}
+.row.auto>*{flex:0 0 auto}
+.mut{color:var(--mut);font-size:13px}
+.small{font-size:12px}
+em{color:var(--bad);font-style:normal;font-weight:700}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--bg-soft);color:var(--fg-2);white-space:nowrap;
+}
+.badge.ok{background:var(--acc-soft);color:var(--acc)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.info{background:var(--acc2-soft);color:var(--acc2)}
+.note{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:11px 13px;border-radius:var(--r-sm);
+  background:var(--acc2-soft);color:var(--acc2);font-size:13px;font-weight:500;margin-bottom:12px;
+}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* Splash */
+#splash{
+  position:fixed;inset:0;z-index:80;background:var(--g);color:#fff;
+  display:grid;place-content:center;justify-items:center;gap:14px;
+  transition:opacity .42s ease,visibility .42s ease;
+}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+#splash h1{font-size:26px;font-weight:800;letter-spacing:-.03em}
+#splash p{margin:0;opacity:.82;font-size:13.5px}
+.logo{display:flex;gap:8px;align-items:flex-end;height:56px}
+.logo i{width:13px;background:#fff;border-radius:6px;animation:jump .95s ease-in-out infinite}
+.logo i:nth-child(1){height:24px;opacity:.82}
+.logo i:nth-child(2){height:38px;animation-delay:.14s;opacity:.92}
+.logo i:nth-child(3){height:54px;animation-delay:.28s}
+@keyframes jump{50%{transform:scaleY(.45);opacity:.55}}
+
+/* Cards & Hero */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.hero{
+  background:var(--g);
+  color:#fff;
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(8,82,74,.22);
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+}
+.hero::before{width:220px;height:220px;background:rgba(255,255,255,.09);right:-65px;top:-80px}
+.hero::after{width:140px;height:140px;background:rgba(255,255,255,.06);left:-40px;bottom:-60px}
+.hero>*{position:relative;z-index:1}
+.hero small{opacity:.85;font-size:13px;font-weight:500}
+.big{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.12;font-variant-numeric:tabular-nums}
+.hero-kpis{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;
+}
+.kpi{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:10px 12px;
+  backdrop-filter:blur(6px);
+}
+.kpi span{display:block;font-size:11.5px;opacity:.82;font-weight:500}
+.kpi b{display:block;font-size:16.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.hero-actions{display:flex;gap:8px;margin-top:14px}
+.hero-actions button{
+  flex:1;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.26);
+  backdrop-filter:blur(6px);font-size:13.5px;padding:10px 12px;
+}
+.hero-actions button.hi{background:#fff;color:#085549;border-color:#fff;font-weight:700}
+.hero-actions button:hover:not(:disabled){filter:brightness(1.06);background:rgba(255,255,255,.24)}
+.hero-actions button.hi:hover:not(:disabled){background:#f2faf8}
+
+/* Auth Gate */
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px 16px}
+.auth-shell{width:min(940px,100%);display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
+.auth-side{
+  background:var(--g);color:#fff;border-radius:26px;padding:28px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+}
+.auth-side::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.09);right:-90px;top:-90px}
+.auth-side::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.06);left:-60px;bottom:-60px}
+.auth-side>*{position:relative;z-index:1}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;flex:0 0 44px;
+}
+.brand-mark svg{width:24px;height:24px}
+.auth-side h1{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.auth-side p{margin:6px 0 0;opacity:.88;font-size:14px;line-height:1.5}
+.auth-feats{display:none;flex-direction:column;gap:10px;margin-top:8px}
+.auth-feat{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;
+  background:rgba(255,255,255,.11);font-size:13.5px;font-weight:500;
+}
+.auth-card-wrap{display:flex;flex-direction:column;justify-content:center}
+.auth-card-wrap .card{padding:24px;border-radius:26px;box-shadow:var(--shadow)}
+.auth-msg{
+  font-size:13px;font-weight:600;color:var(--bad);background:var(--bad-soft);
+  padding:9px 12px;border-radius:10px;margin-bottom:12px;
+}
+.auth-msg:empty{display:none}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:10px 0 2px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Header & Navigation */
+.top{
+  position:sticky;top:0;z-index:18;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;
+  background:color-mix(in srgb,var(--card) 86%,transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-title{flex:1;min-width:0}
+.top h1{font-size:17.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{
+  width:40px;height:40px;padding:0;border:0;background:transparent;border-radius:12px;
+  font-size:19px;position:relative;color:var(--fg-2);flex:0 0 40px;
+}
+.ib:hover:not(:disabled){background:var(--bg-soft)!important;border:0}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cnt{
+  position:absolute;top:4px;right:4px;background:var(--bad);color:#fff;
+  font-size:10.5px;font-weight:800;border-radius:999px;min-width:17px;height:17px;
+  padding:0 4px;display:grid;place-items:center;border:2px solid var(--card);
+}
+
+#shade{position:fixed;inset:0;background:rgba(5,18,20,.52);z-index:28;opacity:0;visibility:hidden;transition:.25s;backdrop-filter:blur(2px)}
+#shade.on{opacity:1;visibility:visible}
+#drawer{
+  position:fixed;top:0;bottom:0;left:0;width:min(286px,84vw);
+  background:var(--card);z-index:30;transform:translateX(-105%);
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;border-right:1px solid var(--line);
+}
+#drawer.on{transform:none}
+.dr-head{padding:20px 18px 16px;border-bottom:1px solid var(--line)}
+.dr-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.dr-brand .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff}
+.dr-brand b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.dr-user{
+  display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;
+  background:var(--card-2);border:1px solid var(--line);
+}
+.dr-user>div:last-child{min-width:0;flex:1}
+.dr-user b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-user small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drawer nav{padding:12px 10px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px}
+#drawer nav button{
+  width:100%;justify-content:flex-start;border:0;background:transparent;
+  padding:11px 13px;border-radius:12px;font-size:14px;font-weight:600;color:var(--fg-2);gap:11px;
+}
+#drawer nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 19px;opacity:.85}
+#drawer nav button:hover{background:var(--bg-soft);color:var(--fg)}
+#drawer nav button.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+#drawer nav button.on svg{opacity:1}
+.dr-foot{padding:12px 10px 16px;border-top:1px solid var(--line)}
+.dr-foot button{width:100%;justify-content:flex-start;border:0;background:transparent;color:var(--bad);padding:11px 13px;border-radius:12px;font-weight:600}
+.dr-foot button:hover{background:var(--bad-soft)}
+
+/* Avatar */
+.av{
+  width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:800;overflow:hidden;flex:0 0 46px;
+}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.s{width:38px;height:38px;font-size:15px;flex:0 0 38px;background:var(--acc-soft);color:var(--acc)}
+.av.lg{width:76px;height:76px;font-size:30px;flex:0 0 76px}
+
+/* Mobile Bottom Nav */
+#bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+}
+#bnav button{
+  flex-direction:column;gap:3px;border:0;background:transparent;
+  color:var(--mut);font-size:11px;font-weight:600;padding:6px 2px;border-radius:12px;
+}
+#bnav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bnav button.on{color:var(--acc);background:var(--acc-soft)}
+
+/* Main Container */
+main{max-width:560px;margin:auto;padding:14px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom,0px))}
+#admin main{padding-bottom:44px}
+
+/* Month Bar & Segmented Control */
+.month{
+  display:flex;align-items:center;gap:6px;margin-bottom:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;
+  box-shadow:var(--shadow-sm);
+}
+.month b{flex:1;text-align:center;font-size:14.5px;font-weight:700}
+.month button{border:0;background:transparent;height:36px;min-width:38px;padding:0 10px;border-radius:10px;font-size:16px;color:var(--fg-2)}
+.month button:hover{background:var(--bg-soft)}
+.month button.today-btn{font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);height:32px;padding:0 10px}
+
+.seg{
+  display:flex;gap:4px;background:var(--bg-soft);padding:4px;border-radius:14px;margin-bottom:14px;
+  border:1px solid var(--line);
+}
+.seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--fg);font-weight:700;box-shadow:var(--shadow-sm)}
+.seg button:hover:not(.on){color:var(--fg)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);
+  color:var(--fg-2);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;
+}
+.chip.on,.chip.on:hover:not(:disabled),.chip.on:focus-visible{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip.on:hover:not(:disabled){background:var(--acc-h);border-color:var(--acc-h)}
+
+/* Target Rings */
+.tg{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.tg:first-of-type{border-top:0;padding-top:4px}
+.tg:last-of-type{padding-bottom:2px}
+.tg>div:last-child{flex:1;min-width:0}
+.ring-svg{width:64px;height:64px;flex:0 0 64px;position:relative;display:grid;place-items:center}
+.ring-svg svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring-svg circle.bg{fill:none;stroke:var(--line);stroke-width:6.5}
+.ring-svg circle.fg{fill:none;stroke:var(--c,var(--acc));stroke-width:6.5;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
+.ring-svg span{position:absolute;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.line span{color:var(--fg-2)}
+.line b{font-variant-numeric:tabular-nums}
+.track{height:7px;background:var(--bg-soft);border-radius:999px;overflow:hidden;margin:4px 0 7px}
+.track i{display:block;height:100%;border-radius:999px;background:var(--g);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.need{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+  color:var(--acc2);background:var(--acc2-soft);padding:3px 8px;border-radius:8px;margin-top:4px;
+}
+.need.done{color:var(--acc);background:var(--acc-soft)}
+
+/* Donut Chart */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{width:168px;height:168px;position:relative;display:grid;place-items:center;flex:0 0 168px}
+.donut svg{width:168px;height:168px;transform:rotate(-90deg)}
+.donut-center{position:absolute;text-align:center;line-height:1.2}
+.donut-center b{display:block;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.donut-center small{font-size:11px;color:var(--mut)}
+.legend{width:100%;display:flex;flex-direction:column;gap:6px}
+.leg-row{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:13px}
+.leg-row i{width:10px;height:10px;border-radius:3px}
+.leg-row b{font-variant-numeric:tabular-nums}
+
+/* Interactive Daily Bar Chart */
+.bchart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--mut)}
+.bchart-head b{color:var(--fg);font-variant-numeric:tabular-nums}
+.bchart{
+  height:165px;display:flex;align-items:flex-end;gap:3px;
+  padding:28px 2px 24px;position:relative;border-bottom:1px solid var(--line);
+}
+.bcol{
+  flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  position:relative;cursor:pointer;min-width:0;
+}
+.bbar{
+  width:100%;max-width:16px;min-height:3px;border-radius:4px 4px 1px 1px;
+  background:var(--acc);opacity:.78;transition:opacity .15s,transform .15s,height .5s cubic-bezier(.22,1,.36,1);
+}
+.bcol.zero .bbar{background:var(--line);opacity:.8}
+.bcol.today .bbar{background:var(--acc2);opacity:1}
+.bcol:hover .bbar,.bcol.act .bbar{opacity:1;transform:scaleX(1.12)}
+.bcol em{
+  position:absolute;bottom:-21px;font-size:10px;font-weight:600;color:var(--mut);font-style:normal;
+}
+.bcol.today em{color:var(--acc2);font-weight:800}
+.btip{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:var(--fg);color:var(--card);font-size:11.5px;font-weight:700;
+  padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .15s;font-variant-numeric:tabular-nums;z-index:5;
+  box-shadow:var(--shadow);
+}
+.btip.show{opacity:1}
+
+/* Members */
+.mem{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.mem:first-of-type{border-top:0;padding-top:4px}
+.mem>.mem-body{flex:1;min-width:0}
+.mem .row{margin-top:8px;flex-wrap:wrap}
+.rank{
+  width:22px;height:22px;border-radius:7px;font-size:11.5px;font-weight:800;
+  display:grid;place-items:center;background:var(--bg-soft);color:var(--mut);flex:0 0 22px;margin-top:8px;
+}
+.rank.r1{background:#fef3c7;color:#92400e}
+.rank.r2{background:#e2e8f0;color:#334155}
+.rank.r3{background:#ffedd5;color:#9a3412}
+
+/* Calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal b{font-size:11px;color:var(--mut);font-weight:700;padding-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.cal button{
+  height:48px;padding:4px 2px;flex-direction:column;gap:1px;border-radius:11px;
+  font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card-2);
+}
+.cal button small{display:block;font-size:9.5px;color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}
+.cal button.saved{background:var(--acc-soft);border-color:transparent;color:var(--fg)}
+.cal button.miss{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad)}
+.cal button.sel{background:var(--g);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(10,124,102,.32)}
+.cal button.sel small{color:rgba(255,255,255,.92)}
+.cal button:disabled{opacity:.38;background:transparent}
+.cal-leg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:11.5px;color:var(--mut)}
+.cal-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+
+/* Entry Form */
+.fr{display:grid;grid-template-columns:minmax(84px,1.15fr) 1fr 1fr;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.fr>span{font-weight:600;color:var(--fg-2);line-height:1.25}
+.fr input{margin-bottom:0;padding:10px 10px;font-variant-numeric:tabular-nums;font-weight:600}
+.fr-head{display:grid;grid-template-columns:minmax(84px,1.15fr) 1fr 1fr;gap:8px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;padding:0 2px}
+.live-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border-radius:14px;background:var(--g-soft);border:1px solid var(--line);
+  margin:12px 0 8px;
+}
+.live-total span{font-size:13px;font-weight:600;color:var(--fg-2)}
+.live-total b{font-size:20px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+
+/* Report */
+#pic{width:100%;border-radius:16px;border:1px solid var(--line);margin:12px 0;box-shadow:var(--shadow-sm);background:#fff}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 13px;border-radius:var(--r-sm);font-weight:700;font-size:14px;
+  background:#189d4c;color:#fff;border:0;
+}
+.wa-btn:hover{filter:brightness(1.06)}
+
+/* Details */
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+details>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--acc);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";transition:transform .2s;font-size:12px}
+details[open]>summary::after{transform:rotate(180deg)}
+details>*:not(summary){margin-top:8px}
+
+/* Modals, Welcome & Toast */
+#toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,160%);background:#0f2123;color:#fff;
+  padding:11px 18px;border-radius:14px;z-index:70;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s;
+  max-width:92vw;text-align:center;font-size:13.5px;font-weight:600;
+  box-shadow:var(--shadow-lg);visibility:hidden;opacity:0;
+}
+[data-theme="dark"] #toast{background:#ebf4f4;color:#0b1719}
+#toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+
+#welcome{
+  position:fixed;inset:0;z-index:75;background:var(--g);color:#fff;
+  display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;
+  opacity:0;visibility:hidden;transition:.42s;pointer-events:none;
+}
+#welcome.on{opacity:1;visibility:visible}
+#welcome h1,#welcome p{margin:6px}
+#welcome .av{width:108px;height:108px;font-size:46px;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.2)}
+#welcome.on .av{animation:pop .6s cubic-bezier(.22,1,.36,1) both}
+#welcome.on h1{animation:up .5s .22s both}
+#welcome.on p{animation:up .5s .35s both;opacity:.88}
+
+.modal{
+  position:fixed;inset:0;z-index:60;background:rgba(5,18,20,.58);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:18px;
+}
+.modal.on{display:grid}
+.modal .card{width:min(410px,100%);max-height:90vh;overflow:auto;animation:up .28s cubic-bezier(.22,1,.36,1) both;box-shadow:var(--shadow-lg);margin:0}
+#pop img{width:100%;border-radius:12px;max-height:48vh;object-fit:contain;border:1px solid var(--line);margin-bottom:6px;background:#fff}
+
+/* Animations */
+.anim>*{animation:up .4s cubic-bezier(.22,1,.36,1) both}
+.anim>*:nth-child(2){animation-delay:.05s}
+.anim>*:nth-child(3){animation-delay:.1s}
+.anim>*:nth-child(4){animation-delay:.15s}
+.anim>*:nth-child(n+5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+
+/* Responsive Desktop */
 @media(min-width:900px){
-#drawer{transform:none;width:250px;border-right:1px solid var(--line)}#shade,#menu{display:none}#app{margin-left:250px}
-#app main,#admin main{max-width:1100px;padding:20px 24px 90px}#gate{margin-top:6vh}.top{padding:12px 24px}
-[data-p="dash"],[data-p="entry"],[data-p="profile"],[data-p="targets"],[data-p="feedback"],#abody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
-[data-p="dash"]>.seg,[data-p="dash"]>.hero,#abody>.hero,#abody>input,#abody>button,#abody>div:not([class]),[data-p="dash"]>.hero+.card{grid-column:1/-1}
-#abody>div:not([class]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
-[data-p="report"],[data-p="team"],[data-p="alerts"]{max-width:620px;margin:auto}#mbar{max-width:420px}#toast{left:calc(50% + 125px)}
+  .auth-shell{grid-template-columns:1.05fr 1fr;gap:28px}
+  .auth-side{padding:38px}
+  .auth-feats{display:flex}
+  #drawer{transform:none;width:256px}
+  #shade,#menu,#bnav{display:none}
+  #app{margin-left:256px}
+  #app main,#admin main{max-width:1120px;padding:22px 28px 60px}
+  .top{padding:12px 28px}
+  .hero-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-p="dash"],[data-p="entry"],[data-p="profile"],[data-p="targets"],[data-p="feedback"],#abody{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start;
+  }
+  [data-p="dash"]>.seg,[data-p="dash"]>.hero,[data-p="dash"]>.full-span,
+  #abody>.hero,#abody>.full-span,#abody>input,#abody>.chips,#abody>button,#abody>div.grid2,
+  [data-p="entry"]>.note,[data-p="report"]>.note{grid-column:1/-1}
+  #abody>div.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  [data-p="report"],[data-p="team"],[data-p="alerts"]{max-width:680px;margin:auto}
+  #mbar{max-width:440px}
+  .donut-wrap{flex-direction:row;align-items:center}
+  #toast{bottom:24px;left:calc(50% + 128px)}
+  #admin:not([hidden]) ~ #toast{left:50%}
+}
+@media(max-width:360px){
+  .fr,.fr-head{grid-template-columns:72px 1fr 1fr;gap:5px}
+  .fr input{padding:9px 7px;font-size:13px}
+  .big{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<div id="splash"><div class="logo"><i></i><i></i><i></i></div><h1>Sales Diary</h1><p>Load ho raha hai…</p></div>
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo"><i></i><i></i><i></i></div>
+  <h1>Sales Diary</h1>
+  <p>Load ho raha hai…</p>
+</div>
 
-<div id="gate" hidden><div class="hero"><div class="big">📊 Sales Diary</div><small id="gm"></small></div>
-<form id="lf" class="card" hidden><h2>Login / Naya account</h2><input id="em" type="text" inputmode="email" placeholder="Email" autocomplete="username" autocapitalize="none" required><input id="pw" type="password" placeholder="Password (kam se kam 6)" autocomplete="current-password" minlength="6" required>
-<button class="p full" name="in">Login</button><button class="full" name="up">Naya account banayein</button><button type="button" class="full" id="fp">Password bhool gaye?</button></form>
-<form id="pf" class="card" hidden><h2>Registration</h2><input id="rn" placeholder="Aapka naam" maxlength="60" required><input id="rm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
-<select id="rr" aria-label="Role"><option value="BP">BP (Brand Promoter)</option><option value="TECH">Technician</option><option value="SM">SM (Store Manager)</option></select>
-<select id="rs" aria-label="Store"></select><input id="ns" placeholder="NAYE STORE KA NAAM" maxlength="60" style="text-transform:uppercase" hidden><button class="p full">Register karein</button><button type="button" class="full lo">Logout</button></form>
-<div id="wait" class="card" hidden><h2 id="wh"></h2><p id="wp"></p><button type="button" class="full" id="again">Dobara register karein</button><button type="button" class="p full" id="vdone" hidden>Maine verify kar liya</button><button type="button" class="full" id="vsend" hidden>Link dobara bhejein</button><button type="button" class="full lo">Logout</button></div></div>
+<!-- AUTH GATE -->
+<div id="gate" hidden>
+  <div class="auth-shell">
+    <section class="auth-side">
+      <div>
+        <div class="brand-row">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1.5" fill="currentColor" opacity=".8"/><rect x="10" y="8" width="4" height="13" rx="1.5" fill="currentColor" opacity=".9"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/></svg>
+          </div>
+          <h1>Sales Diary</h1>
+        </div>
+        <p>Har roz ki sales entry, targets, team ranking aur ek-click WhatsApp report — sab ek jagah.</p>
+      </div>
+      <div class="auth-feats">
+        <div class="auth-feat"><span>⚡</span> Fast calendar-wise daily sales entry &amp; live total</div>
+        <div class="auth-feat"><span>🎯</span> Item-wise targets, rings &amp; daily run-rate</div>
+        <div class="auth-feat"><span>📤</span> Crisp HD report image share for WhatsApp</div>
+        <div class="auth-feat"><span>🔒</span> Role-based access (BP, Technician, SM &amp; Admin)</div>
+      </div>
+      <p style="font-size:12px;opacity:.75;margin:0">Mobile retail teams ke liye banaya gaya</p>
+    </section>
 
+    <section class="auth-card-wrap">
+      <form id="lf" class="card" hidden>
+        <h2>Account Login / Signup</h2>
+        <div class="auth-msg" id="gm"></div>
+        <label class="lbl">Email ya Admin ID
+          <input id="em" type="text" inputmode="email" placeholder="aapka@email.com" autocomplete="username" autocapitalize="none" required>
+        </label>
+        <label class="lbl">Password
+          <div class="pw-wrap">
+            <input id="pw" type="password" placeholder="Kam se kam 6 akshar" autocomplete="current-password" minlength="6" required>
+            <button type="button" class="pw-eye" data-eye="pw" aria-label="Password dikhayein">👁</button>
+          </div>
+        </label>
+        <button class="p full" name="in">Login karein</button>
+        <div class="auth-divider">ya</div>
+        <button class="full" name="up">Naya account banayein</button>
+        <button type="button" class="ghost full sm" id="fp">Password bhool gaye?</button>
+      </form>
+
+      <form id="pf" class="card" hidden>
+        <h2>Apni Profile Banayein</h2>
+        <div class="auth-msg" id="pm-msg"></div>
+        <label class="lbl">Aapka poora naam
+          <input id="rn" placeholder="Jaise: Rahul Sharma" maxlength="60" required>
+        </label>
+        <label class="lbl">10-digit Mobile number
+          <input id="rm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required>
+        </label>
+        <label class="lbl">Aapka Role
+          <select id="rr" aria-label="Role">
+            <option value="BP">BP (Brand Promoter)</option>
+            <option value="TECH">Technician</option>
+            <option value="SM">SM (Store Manager — naya store)</option>
+          </select>
+        </label>
+        <label class="lbl" id="rs-wrap">Store chunein
+          <select id="rs" aria-label="Store"></select>
+        </label>
+        <label class="lbl" id="ns-wrap" hidden>Naye store ka naam
+          <input id="ns" placeholder="NAYE STORE KA NAAM" maxlength="60" style="text-transform:uppercase">
+        </label>
+        <button class="p full">Register karein</button>
+        <button type="button" class="ghost full sm lo">Logout</button>
+      </form>
+
+      <div id="wait" class="card" hidden>
+        <h2 id="wh"></h2>
+        <p id="wp" class="mut"></p>
+        <button type="button" class="p full" id="vdone" hidden>Maine verify kar liya</button>
+        <button type="button" class="full" id="vsend" hidden>Verify link dobara bhejein</button>
+        <button type="button" class="full" id="again">Dobara register karein</button>
+        <button type="button" class="ghost full sm lo">Logout</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- MAIN APP -->
 <div id="app" hidden>
-<header class="top"><button class="ib" id="menu" aria-label="Menu">☰</button><h1 id="title">Dashboard</h1><button class="ib" id="bell" aria-label="Reminders">🔔<span id="cnt" hidden></span></button></header>
-<div id="shade"></div>
-<aside id="drawer"><div class="hero row"><div class="av" id="dav" style="flex:0 0 54px"></div><div><b id="dname"></b><br><small id="drole"></small></div></div>
-<nav><button data-go="dash">📊 Dashboard</button><button data-go="entry">✏️ Daily Entry</button><button data-go="report">📤 Report</button><button data-go="targets" id="ntg">🎯 Targets</button><button data-go="team">👥 Team</button><button data-go="profile">👤 Profile</button><button data-go="feedback">💬 Feedback</button><button class="lo">🚪 Logout</button></nav></aside>
-<main>
-<div id="adm" hidden><select id="as" aria-label="Admin: store chunein"></select></div>
-<div class="month" id="mbar"><button id="prev" aria-label="Pichla mahina">‹</button><b id="mon"></b><button id="next" aria-label="Agla mahina">›</button></div>
+  <header class="top">
+    <button class="ib" id="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="top-title">
+      <h1 id="title">Dashboard</h1>
+      <small id="tsub"></small>
+    </div>
+    <button class="ib" id="themeBtn" aria-label="Theme badlein" title="Light / Dark mode">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <button class="ib" id="bell" aria-label="Reminders">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span id="cnt" hidden></span>
+    </button>
+  </header>
 
-<div data-p="dash"></div>
+  <div id="shade"></div>
+  <aside id="drawer">
+    <div class="dr-head">
+      <div class="dr-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1.5" fill="currentColor" opacity=".8"/><rect x="10" y="8" width="4" height="13" rx="1.5" fill="currentColor" opacity=".9"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/></svg>
+        </div>
+        <b>Sales Diary</b>
+      </div>
+      <div class="dr-user">
+        <div class="av" id="dav"></div>
+        <div><b id="dname"></b><small id="drole"></small></div>
+      </div>
+    </div>
+    <nav>
+      <button data-go="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Dashboard</span></button>
+      <button data-go="entry" id="nentry"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Daily Entry</span></button>
+      <button data-go="report"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Report</span></button>
+      <button data-go="targets" id="ntg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Targets</span></button>
+      <button data-go="team"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Team</span></button>
+      <button data-go="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Reminders</span></button>
+      <button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+      <button data-go="feedback"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
+    </nav>
+    <div class="dr-foot">
+      <button class="lo">🚪 Logout</button>
+    </div>
+  </aside>
 
-<div data-p="entry" hidden><div class="card"><div class="cal" id="cal"></div></div>
-<div class="card"><h2 id="dh"></h2><p class="mut"><em>*</em> wale sabhi box bharna zaroori hai. Sale nahi hui to 0 likhein.</p><form id="f"><div id="fields"></div><button type="button" class="full" id="zero">Khali box mein 0 bharein</button><button class="p full" id="save">Save karein</button></form><h2 id="dt" style="margin:12px 0 0"></h2></div></div>
+  <main>
+    <div class="month" id="mbar">
+      <button id="prev" aria-label="Pichla mahina">‹</button>
+      <b id="mon"></b>
+      <button id="goToday" class="today-btn" hidden>Aaj</button>
+      <button id="next" aria-label="Agla mahina">›</button>
+    </div>
 
-<div data-p="report" hidden><div class="card"><h2>Report</h2><label class="mut">Date<input type="date" id="rd"></label><button class="p full" id="wd">Meri report banayein</button><button class="full" id="trep">Poori store ki report</button>
-<div id="out" hidden><img id="pic" alt="Sales report image"><button class="p full" id="shi">Image share / save karein</button><p class="mut">Button kaam na kare to image daba kar rakhein aur Share chunein.</p><textarea id="txt" readonly rows="6"></textarea><div class="row"><a id="wa" target="_blank" rel="noopener" style="color:var(--acc)">Text WhatsApp par</a><button id="cp">Text copy</button></div></div></div></div>
+    <div data-p="dash"></div>
 
-<div data-p="targets" hidden></div>
-<div data-p="team" hidden></div>
+    <div data-p="entry" hidden>
+      <div class="note" id="smNote" hidden><span>ℹ️</span><span>SM entry sirf aapki personal report share karne ke liye hai — yeh store total aur targets mein nahi judti.</span></div>
+      <div class="card">
+        <h2><span>Calendar</span><span class="badge" id="calBadge"></span></h2>
+        <div class="cal" id="cal"></div>
+        <div class="cal-leg">
+          <span><i style="background:var(--acc-soft);border:1px solid var(--acc)"></i>Saved</span>
+          <span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Missing</span>
+          <span><i style="background:var(--g)"></i>Selected</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span id="dh"></span><span class="badge ok" id="savedTag" hidden>Saved</span></h2>
+        <p class="mut" style="margin:-6px 0 12px"><em>*</em> wale sab box bharna zaroori hai. Sale nahi hui to 0 likhein.</p>
+        <div class="fr-head"><span>Item</span><span>Pieces</span><span>₹ Amount</span></div>
+        <form id="f">
+          <div id="fields"></div>
+          <div class="live-total"><span>Live din ka total</span><b id="dt">₹0</b></div>
+          <button type="button" class="full" id="zero">Khali Qty = 0</button>
+          <button class="p full" id="save">Save karein</button>
+        </form>
+      </div>
+    </div>
 
-<div data-p="profile" hidden><form class="card" id="prf"><div class="row" style="margin-bottom:12px"><div class="av s" id="pav" style="flex:0 0 72px;height:72px;width:72px"></div><label class="mut">Profile photo<input type="file" id="ph" accept="image/*"></label></div>
-<label class="mut">Naam<input id="pn" maxlength="60" required></label><label class="mut">Mobile<input id="pm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><p class="mut" id="pinfo"></p><button class="p full">Save karein</button></form>
-<form class="card" id="emf"><h2>Email badlein</h2><input id="ne" type="email" placeholder="Naya email" required><input id="ep" type="password" placeholder="Abhi ka password" autocomplete="current-password" required><button class="p full">Verify link bhejein</button></form>
-<form class="card" id="pwf"><h2>Password badlein</h2><input id="op" type="password" placeholder="Purana password" autocomplete="current-password" required><input id="np" type="password" placeholder="Naya password (kam se kam 6)" autocomplete="new-password" minlength="6" required><button class="p full">Password badlein</button></form><button class="full lo">Logout</button></div>
+    <div data-p="report" hidden>
+      <div class="note" id="smRepNote" hidden><span>ℹ️</span><span>"Meri report" aapki personal entry dikhayegi; "Poori store ki report" mein BP aur Technician ka total dikhega.</span></div>
+      <div class="card">
+        <h2>Report Banayein &amp; Share Karein</h2>
+        <label class="lbl">Report Date
+          <input type="date" id="rd">
+        </label>
+        <div class="row wrap">
+          <button class="p" id="wd">Meri report</button>
+          <button class="soft" id="trep">Poori store ki report</button>
+        </div>
+        <div id="out" hidden>
+          <img id="pic" alt="Sales report image">
+          <div class="row wrap">
+            <button class="p" id="shi">📤 Image share / save</button>
+            <button id="csvBtn">📊 CSV download</button>
+          </div>
+          <p class="mut small" style="margin:8px 0">Button kaam na kare to image daba kar rakhein aur Share chunein.</p>
+          <textarea id="txt" readonly rows="7"></textarea>
+          <div class="row wrap">
+            <a id="wa" class="wa-btn" target="_blank" rel="noopener">WhatsApp text</a>
+            <button id="cp">📋 Copy text</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<div data-p="alerts" hidden></div>
-<div data-p="feedback" hidden><form class="card" id="fbf"><h2>Feedback / Problem batayein</h2><textarea id="fbt" rows="4" maxlength="1000" placeholder="Kya problem hai ya kya badalna chahiye?" required></textarea>
-<label class="mut">Screenshot<input type="file" id="fbi" accept="image/*"></label><label class="mut">Video<input type="file" id="fbv" accept="video/*"></label><p class="mut">Video app mein save nahi hota. Bhejne ke baad use WhatsApp par share karne ka button aayega.</p>
-<button class="p full">Feedback bhejein</button><button type="button" class="full" id="fbsv" hidden>🎥 Video WhatsApp par bhejein</button></form><div id="fbl"></div></div>
-</main><button class="p" id="fab" aria-label="Sales bharein">+</button></div>
-<div id="admin" hidden><header class="top"><h1>🛡️ Super Admin</h1><button class="ib" id="areload" aria-label="Refresh">🔄</button><button class="lo">Logout</button></header>
-<main><label class="mut">Date (mahina bhi isi se)<input type="date" id="ad"></label><div class="seg" id="atabs"><button data-t="over">📊 Overview</button><button data-t="stores">🏬 Stores</button><button data-t="users">👥 Users</button><button data-t="fb">💬 Feedback</button></div><div id="abody"></div></main></div>
-<div id="welcome"><div class="av" id="wav"></div><p>Welcome 👋</p><h1 id="wname"></h1><p id="wsub"></p></div>
-<div id="pop"><div class="card" role="dialog" aria-label="Report share"><h2>✅ Save ho gaya!</h2><img id="mpic" alt="Report"><button class="p full" id="mshare">📤 Report share karein</button><button class="full" id="mlater">Baad mein</button></div></div>
-<div id="toast" role="status"></div>
+    <div data-p="targets" hidden></div>
+    <div data-p="team" hidden></div>
+
+    <div data-p="profile" hidden>
+      <form class="card" id="prf">
+        <h2>Personal Details</h2>
+        <div class="row auto" style="margin-bottom:14px;align-items:center;gap:14px">
+          <div class="av lg" id="pav"></div>
+          <div style="flex:1;min-width:0">
+            <label class="lbl">Profile photo
+              <input type="file" id="ph" accept="image/*" style="margin-bottom:4px">
+            </label>
+            <span class="mut small">Square crop ho kar save hoti hai</span>
+          </div>
+        </div>
+        <label class="lbl">Naam<input id="pn" maxlength="60" required></label>
+        <label class="lbl">Mobile<input id="pm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+        <p class="mut small" id="pinfo" style="margin:4px 0 10px"></p>
+        <button class="p full">Profile save karein</button>
+      </form>
+      <div>
+        <form class="card" id="emf">
+          <h2>Email badlein</h2>
+          <label class="lbl">Naya email<input id="ne" type="email" placeholder="naya@email.com" required></label>
+          <label class="lbl">Abhi ka password
+            <div class="pw-wrap"><input id="ep" type="password" placeholder="Current password" autocomplete="current-password" required><button type="button" class="pw-eye" data-eye="ep" aria-label="Password dikhayein">👁</button></div>
+          </label>
+          <button class="p full">Verify link bhejein</button>
+        </form>
+        <form class="card" id="pwf">
+          <h2>Password badlein</h2>
+          <label class="lbl">Purana password
+            <div class="pw-wrap"><input id="op" type="password" placeholder="Purana password" autocomplete="current-password" required><button type="button" class="pw-eye" data-eye="op" aria-label="Password dikhayein">👁</button></div>
+          </label>
+          <label class="lbl">Naya password (min 6)
+            <div class="pw-wrap"><input id="np" type="password" placeholder="Naya password" autocomplete="new-password" minlength="6" required><button type="button" class="pw-eye" data-eye="np" aria-label="Password dikhayein">👁</button></div>
+          </label>
+          <button class="p full">Password badlein</button>
+        </form>
+        <button class="danger full lo">Logout</button>
+      </div>
+    </div>
+
+    <div data-p="alerts" hidden></div>
+
+    <div data-p="feedback" hidden>
+      <form class="card" id="fbf">
+        <h2>Feedback / Problem batayein</h2>
+        <label class="lbl">Aapka message
+          <textarea id="fbt" rows="4" maxlength="1000" placeholder="Kya problem hai ya kya improve hona chahiye?" required></textarea>
+        </label>
+        <label class="lbl">Screenshot (optional)<input type="file" id="fbi" accept="image/*"></label>
+        <label class="lbl">Video (optional)<input type="file" id="fbv" accept="video/*"></label>
+        <p class="mut small" style="margin:-2px 0 8px">Video app mein save nahi hota — bhejne ke baad WhatsApp par share karne ka button aayega.</p>
+        <button class="p full">Feedback bhejein</button>
+        <button type="button" class="soft full" id="fbsv" hidden>🎥 Video WhatsApp par bhejein</button>
+      </form>
+      <div id="fbl"></div>
+    </div>
+  </main>
+
+  <nav id="bnav" aria-label="Bottom Navigation">
+    <button data-go="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Home</span></button>
+    <button data-go="entry"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Entry</span></button>
+    <button data-go="report"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Report</span></button>
+    <button data-go="team"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Team</span></button>
+    <button id="bmore"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>More</span></button>
+  </nav>
+</div>
+
+<!-- SUPER ADMIN -->
+<div id="admin" hidden>
+  <header class="top">
+    <div class="top-title">
+      <h1>🛡️ Super Admin</h1>
+      <small>Saare stores, users &amp; reports</small>
+    </div>
+    <button class="ib" id="atheme" aria-label="Theme badlein">🌙</button>
+    <button class="ib" id="areload" aria-label="Refresh" title="Refresh data">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+    </button>
+    <button class="danger sm lo">Logout</button>
+  </header>
+  <main>
+    <div class="row wrap" style="margin-bottom:12px;align-items:flex-end">
+      <label class="lbl" style="margin:0;flex:1;min-width:180px">Date (mahina isi se)
+        <input type="date" id="ad" style="margin-bottom:0">
+      </label>
+      <button class="soft sm" id="acsv" style="height:44px;flex:0 0 auto">📊 Export CSV</button>
+    </div>
+    <div class="seg" id="atabs">
+      <button data-t="over">Overview</button>
+      <button data-t="stores">Stores</button>
+      <button data-t="users">Users</button>
+      <button data-t="fb">Feedback</button>
+    </div>
+    <div id="abody"></div>
+  </main>
+</div>
+
+<!-- WELCOME OVERLAY -->
+<div id="welcome">
+  <div class="av" id="wav"></div>
+  <p>Welcome 👋</p>
+  <h1 id="wname"></h1>
+  <p id="wsub"></p>
+</div>
+
+<!-- SHARE REPORT POPUP -->
+<div id="pop" class="modal" role="dialog" aria-modal="true" aria-label="Report share">
+  <div class="card">
+    <h2>✅ Sales save ho gayi!</h2>
+    <img id="mpic" alt="Generated sales report">
+    <button class="p full" id="mshare">📤 Report share karein</button>
+    <button class="ghost full" id="mlater">Baad mein</button>
+  </div>
+</div>
+
+<!-- CUSTOM CONFIRM MODAL -->
+<div id="cpop" class="modal" role="dialog" aria-modal="true" aria-label="Confirm action">
+  <div class="card">
+    <h2 id="ctitle">Confirm karein</h2>
+    <p id="cmsg" class="mut" style="margin:0 0 14px"></p>
+    <div class="row">
+      <button type="button" id="cno">Cancel</button>
+      <button type="button" class="p" id="cyes">Haan, aage badhein</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const fb=initializeApp({apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"});
 const auth=getAuth(fb),db=getFirestore(fb);
+// TIP: Production mein apna real verified admin email use karein
+const ADMIN_EMAIL="superadmin@example.com";
 
-// ---------- helpers ----------
+// ---------- Service Worker ----------
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+
+// ---------- Helpers ----------
 const $=i=>document.getElementById(i),pg=p=>document.querySelector(`[data-p="${p}"]`);
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const add=(p,...k)=>{p.append(...k);return p};
 const p2=n=>String(n).padStart(2,"0"),key=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const rs=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
 const nice=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-// id, label, has amount, report label, colour
-const C=[["pp","PP + Omni",1,"🟢 PP+Omni","#0c8a6a"],["lap","Laptop",1,"💻 Laptop Sale","#2563eb"],["sw","Smart Watch",1,"⌚ Smart watch","#8b5cf6"],["acc","Accessories",1,"🎧 Acc Sale","#f59e0b"],["bb","Buyback",0,"📦 BB Sale","#ef4444"],["ew","E/W",1,"🛡️ E/W","#06b6d4"],["adld","Repair + ADLD",1,"🔧 Repair + ADLD","#ec4899"]];
-// sirf Technician ke extra box; ye Repair + ADLD ke total mein judte hain
+const monthLabel=d=>d.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+const C=[
+  ["pp","PP + Omni",1,"🟢 PP+Omni","#0a7c66"],
+  ["lap","Laptop",1,"💻 Laptop Sale","#1d5fd1"],
+  ["sw","Smart Watch",1,"⌚ Smart watch","#0891b2"],
+  ["acc","Accessories",1,"🎧 Acc Sale","#d97706"],
+  ["bb","Buyback",0,"📦 BB Sale","#dc2626"],
+  ["ew","E/W",1,"🛡️ E/W","#4f62c4"],
+  ["adld","Repair + ADLD",1,"🔧 Repair + ADLD","#ea580c"]
+];
 const X=[["lr","Local Repair",1],["dr","Doorstep Repair",1],["so","Service Order",1],["gr","Google Review",0]];
 const ids=[...C,...X].flatMap(c=>c[2]?[c[0]+"Q",c[0]+"A"]:[c[0]+"Q"]);
 const ROLE={SM:"SM",BP:"BP",TECH:"Technician"};
@@ -133,372 +937,1229 @@ const num=(o,k)=>Number(o?.[k])||0;
 const iq=(t,k)=>num(t,k)+(k.startsWith("adld")?["lr","dr","so"].reduce((s,x)=>s+num(t,x+k.slice(4)),0):0);
 const sumDays=(days,list)=>{const t={};for(const k of ids)t[k]=list.reduce((s,d)=>s+num(days[d],k),0);return t};
 const money=t=>C.reduce((s,c)=>s+(c[2]?iq(t,c[0]+"A"):0),0),pieces=t=>C.reduce((s,c)=>s+iq(t,c[0]+"Q"),0);
-let toastT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3500)};
-const say=e=>{const m={"auth/invalid-credential":"Email ya password galat hai.","auth/wrong-password":"Password galat hai.","auth/email-already-in-use":"Is email se account bana hua hai, Login karein.","auth/weak-password":"Password kam se kam 6 akshar ka rakhein.","auth/network-request-failed":"Internet check karein.","permission-denied":"Permission nahi mili. Naye Firebase rules Publish hue hain?"}[e.code]||"Kuch galat hua: "+(e.code||e.message);toast(m);$("gm").textContent=m};
-const avatar=(box,m)=>{if(m?.photo?.startsWith("data:image/")){const i=el("img");i.src=m.photo;i.alt="";box.replaceChildren(i)}else box.textContent=(m?.name||"?").trim().charAt(0).toUpperCase()};
+const csvCell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+const downloadFile=(content,name,type)=>{const b=new Blob([content],{type}),a=el("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+const isImgData=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(s);
 
-// ---------- state ----------
-let uid,me,home,homeName,sid,storeName,isAdmin=false,page="dash",scope="store",alloc="";
-let myDays={},members={},tg={},sel=key(new Date()),view=new Date(new Date().getFullYear(),new Date().getMonth(),1),dirty=false,tdirty=false;
-let stopTeam,stopTg,subs={},started=false,blob;
-let from=key(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)),stopMine;
-const daysOf=id=>query(collection(db,"users",id,"data"),where(documentId(),">=",from));
-function watchMine(){stopMine?.();stopMine=onSnapshot(daysOf(uid),s=>{myDays=Object.fromEntries(s.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>[x.id,x.data()]));if(!dirty)fill();render()},say)}
-function need(date){const start=date.slice(0,7)+"-01";if(date&&start<from){from=start;watchMine();watchTeam()}}
-const mk=()=>key(view).slice(0,7),inMonth=days=>Object.keys(days).filter(d=>d.startsWith(mk()));
+let toastT;
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3400)};
+const say=e=>{
+  if(e?.userMsg){toast(e.userMsg);$("gm").textContent=e.userMsg;$("pm-msg").textContent=e.userMsg;return}
+  const map={
+    "auth/invalid-credential":"Email ya password galat hai.",
+    "auth/wrong-password":"Password galat hai.",
+    "auth/invalid-email":"Sahi email address likhein.",
+    "auth/email-already-in-use":"Is email se account bana hua hai, Login karein.",
+    "auth/weak-password":"Password kam se kam 6 akshar ka rakhein.",
+    "auth/too-many-requests":"Bahut koshish ho gayi. Thodi der baad try karein.",
+    "auth/network-request-failed":"Internet check karein.",
+    "permission-denied":"Permission nahi mili. Naye Firebase rules Publish hue hain?"
+  };
+  const m=map[e?.code]||"Kuch galat hua: "+(e?.code||e?.message||"dobara koshish karein");
+  toast(m);$("gm").textContent=m;$("pm-msg").textContent=m;
+};
+const avatar=(box,m)=>{
+  if(isImgData(m?.photo)){const i=el("img");i.src=m.photo;i.alt="";box.replaceChildren(i)}
+  else box.textContent=(m?.name||"?").trim().charAt(0).toUpperCase();
+};
+
+// ---------- Theme ----------
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem("sd_theme",t);
+  const ic=t==="dark"?"☀️":"🌙";
+  $("themeIcon").textContent=ic;
+  $("atheme").textContent=ic;
+  $("metaTheme").content=t==="dark"?"#0b1315":"#0a7c66";
+}
+const initTheme=localStorage.getItem("sd_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+applyTheme(initTheme);
+$("themeBtn").onclick=$("atheme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+// ---------- Password Eyes ----------
+document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{
+  const inp=$(b.dataset.eye),show=inp.type==="password";
+  inp.type=show?"text":"password";b.textContent=show?"🙈":"👁";
+});
+
+// ---------- Custom Confirm Modal ----------
+let confirmResolve=null;
+function askConfirm(title,msg,yesText="Haan, confirm",danger=false){
+  $("ctitle").textContent=title;$("cmsg").textContent=msg;
+  const y=$("cyes");y.textContent=yesText;y.className=danger?"danger":"p";
+  $("cpop").classList.add("on");
+  return new Promise(res=>{confirmResolve=res});
+}
+const closeConfirm=val=>{if(!confirmResolve)return;$("cpop").classList.remove("on");const r=confirmResolve;confirmResolve=null;r(val)};
+$("cno").onclick=()=>closeConfirm(false);
+$("cyes").onclick=()=>closeConfirm(true);
+$("cpop").onclick=e=>{if(e.target===$("cpop"))closeConfirm(false)};
+$("pop").onclick=e=>{if(e.target===$("pop"))$("pop").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeConfirm(false);$("pop").classList.remove("on");drawer(false)}});
+
+// ---------- State ----------
+let uid,me,home,homeName,sid,storeName,page="dash",scope="store",alloc="";
+let sel=key(new Date());
+let view=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let myDays={},members={},tg={},dirty=false,tdirty=false;
+let stopTeam,stopTg,subs={},started=false,blob=null,lastReport=null;
+// 35 din peeche wale mahine ki 1st se load karein taaki 1 March ko Jan 30-31 false missing na hon
+const calcInitFrom=()=>{const d=new Date();d.setDate(d.getDate()-35);return key(new Date(d.getFullYear(),d.getMonth(),1))};
+let from=calcInitFrom(),stopMine;
+const open=new Set();
+
+const mk=()=>key(view).slice(0,7);
+const curMk=()=>key(new Date()).slice(0,7);
+const inMonth=days=>Object.keys(days).filter(d=>d.startsWith(mk()));
 const approved=()=>Object.entries(members).filter(([,m])=>m.status==="approved");
 const counts=(m,d)=>(!m.countFrom||d>=m.countFrom)&&(m.role!=="SM"||(!!m.smSince&&d<=m.smSince));
 const workers=()=>approved().filter(([,m])=>m.role!=="SM"||m.smSince).map(([i,m])=>[i,{...m,days:Object.fromEntries(Object.entries(m.days).filter(([d])=>counts(m,d)))}]);
 const merged=()=>{const out={};for(const [,m] of workers())for(const d in m.days){out[d]??={};for(const k of ids)out[d][k]=num(out[d],k)+num(m.days[d],k)}return out};
 const canEdit=()=>me.role==="SM"&&sid===home;
 
-// ---------- splash / auth ----------
-const hideSplash=()=>$("splash").classList.add("out");
-function welcome(who,sub){const w=$("welcome");avatar($("wav"),who);$("wname").textContent=who.name;$("wsub").textContent=sub;hideSplash();w.classList.add("on");setTimeout(()=>w.classList.remove("on"),2400)}
-const gate=(id,msg)=>{hideSplash();$("app").hidden=true;$("gate").hidden=false;for(const x of ["lf","pf","wait"])$(x).hidden=x!==id;$("gm").textContent=msg};
-$("lf").onsubmit=async ev=>{ev.preventDefault();const up=ev.submitter?.name==="up";try{const typed=$("em").value.trim(),boss=typed.toUpperCase()==="SUPERADMIN";if(up&&boss){toast("SUPERADMIN account app se nahi banta.");return}
-  const c=await (up?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,boss?"superadmin@example.com":typed,$("pw").value);if(up)await sendEmailVerification(c.user)}catch(e){say(e)}};
-$("fp").onclick=async()=>{const m=$("em").value.trim();if(!m){toast("Pehle upar email likhein.");return}try{await sendPasswordResetEmail(auth,m);toast("Agar account hai to reset link email par gaya hai (spam bhi dekhein).")}catch(e){say(e)}};
-document.querySelectorAll(".lo").forEach(b=>b.onclick=async()=>{await signOut(auth);location.reload()});
-for(const i of ["rm","pm"])$(i).addEventListener("input",()=>$(i).value=$(i).value.replace(/\D/g,"").slice(0,10));
-const cleanName=s=>s.toUpperCase().replace(/[^A-Z0-9()& -]/g," ").trim().replace(/ +/g," "),slug=n=>n.toLowerCase().replace(/ /g,"-");
-const pick=()=>{const sm=$("rr").value==="SM";$("rs").hidden=sm;$("ns").hidden=!sm;$("rs").required=!sm;$("ns").required=sm};$("rr").onchange=pick;
-async function register(){gate("pf","Apni details bharein");pick();try{const s=await getDocs(collection(db,"stores"));$("rs").replaceChildren(new Option("Apna store chunein",""),...s.docs.filter(d=>d.data().name).map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id)))}catch(e){say(e)}}
-$("pf").onsubmit=async ev=>{ev.preventDefault();const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim();
- try{let storeId=$("rs").value;
-  if(!/^[0-9]{10}$/.test(mobile)){toast("Mobile number 10 digit ka likhein.");return}
-  if(role==="SM"){const sn=cleanName($("ns").value);if(!sn)return;storeId=slug(sn);
-   const ref=doc(db,"stores",storeId);
-   if((await getDoc(ref)).exists()){toast("Ye store pehle se hai. Uske liye Super Admin se baat karein.");return}
-   const b=writeBatch(db);b.set(ref,{name:sn,smUid:id,smName:name});b.set(doc(db,"users",id),{name,mobile,role,storeId,status:"approved",since:key(new Date())});await b.commit();return}
-  await setDoc(doc(db,"users",id),{name,mobile,role,storeId,status:role==="SM"?"approved":"pending",since:key(new Date())});
- }catch(e){say(e)}};
-$("vdone").onclick=async()=>{await auth.currentUser.reload();if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);location.reload()}else toast("Abhi verify nahi hua. Email ka link dabayein.")};
-$("vsend").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);toast("Link bhej diya. Spam bhi dekhein.")}catch(e){say(e)}};
-$("again").onclick=async()=>{try{await deleteDoc(doc(db,"users",auth.currentUser.uid))}catch(e){say(e)}};
-let off;
-onAuthStateChanged(auth,async u=>{off?.();if(!u){gate("lf","Login karein");return}
- try{if((await getDoc(doc(db,"admins",u.uid))).exists()){startAdmin();return}}catch{}
- if(!u.emailVerified){gate("wait","");$("wh").textContent="📧 Email verify karein";$("wp").textContent=u.email+" par link bheja hai (spam bhi dekhein). Link dabakar yahan wapas aayein.";$("again").hidden=true;$("vdone").hidden=$("vsend").hidden=false;return}
- try{const r=await u.getIdTokenResult?.();if(r&&!r.claims.email_verified)await u.getIdToken(true)}catch{}
- off=onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
-  if(s.metadata.hasPendingWrites)return;
-  if(!s.exists()){if(s.metadata.fromCache)return;if(started){location.reload();return}register();return}
-  const data=s.data();
-  if(data.status==="approved"){if(started){if(data.role!==me.role||data.storeId!==me.storeId){location.reload();return}me=data;profileUI();render()}else{me=data;start(u.uid).catch(say)}return}
-  if(started){location.reload();return}
-  gate("wait","");const no=data.status==="rejected",hold=data.status==="waiting";
-  $("wh").textContent=hold?"⏳ Super Admin ke faisle ka intezaar":no?"Request manzoor nahi hui":"⏳ SM ke approval ka intezaar";
-  $("wp").textContent=hold?"Store transfer ho gaya hai. Super Admin aapko naya store denge ya hatayenge.":no?"Sahi store chunkar dobara register karein.":"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi.";
-  $("again").hidden=hold},say)});
-
-// ---------- start ----------
-async function start(id){
- started=true;uid=id;home=sid=me.storeId;
- storeName=homeName=((await getDoc(doc(db,"stores",home))).data()?.name||home).toUpperCase();
-
- watchMine();
- if(me.role==="TECH"){X.forEach(addRow);$("adldQ").parentElement.firstChild.firstChild.textContent="ADLD"}else addRow(X[3]);
- if(me.role==="SM"){document.querySelector('#drawer [data-go="entry"]').textContent="✏️ SM Report Entry";TITLES.entry="SM Report Entry"}
- watchTeam();watchTargets();profileUI(true);
- $("gate").hidden=true;$("app").hidden=false;go("dash");welcome(me,ROLE[me.role]+" · "+homeName);
+const daysOf=(id,minDate=from)=>query(collection(db,"users",id,"data"),where(documentId(),">=",minDate));
+function watchMine(onReady){
+  stopMine?.();let first=true;
+  stopMine=onSnapshot(daysOf(uid),s=>{
+    myDays=Object.fromEntries(s.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>[x.id,x.data()]));
+    if(!dirty)fill();render();
+    if(first){first=false;onReady?.()}
+  },e=>{say(e);if(first){first=false;onReady?.()}});
 }
-function watchTeam(){
- stopTeam?.();for(const i in subs)subs[i]();subs={};members={};
- stopTeam=onSnapshot(query(collection(db,"users"),where("storeId","==",sid)),s=>{
-  const next={};s.docs.forEach(d=>next[d.id]={...d.data(),days:members[d.id]?.days||{}});members=next;
-  for(const [i] of approved())if(!subs[i])subs[i]=onSnapshot(daysOf(i),x=>{if(members[i]){members[i].days=Object.fromEntries(x.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));render()}},say);
-  for(const i in subs)if(members[i]?.status!=="approved"){subs[i]();delete subs[i]}
-  render()},say);
+function need(date){
+  if(!date)return Promise.resolve();
+  const start=date.slice(0,7)+"-01";
+  if(start>=from)return Promise.resolve();
+  from=start;
+  return new Promise(res=>{
+    let done=0;const fin=()=>{if(++done>=2)res()};
+    const timer=setTimeout(res,6000);
+    watchMine(()=>{if(done>=1)clearTimeout(timer);fin()});
+    watchTeam(()=>{if(done>=1)clearTimeout(timer);fin()});
+  });
+}
+
+// ---------- Splash / Auth ----------
+const hideSplash=()=>$("splash").classList.add("out");
+function welcome(who,sub){
+  const w=$("welcome");avatar($("wav"),who);
+  $("wname").textContent=who.name;$("wsub").textContent=sub;
+  hideSplash();w.classList.add("on");setTimeout(()=>w.classList.remove("on"),2200);
+}
+const gate=(id,msg="")=>{
+  hideSplash();$("app").hidden=true;$("admin").hidden=true;$("gate").hidden=false;
+  for(const x of ["lf","pf","wait"])$(x).hidden=x!==id;
+  $("gm").textContent=id==="lf"?msg:"";
+  $("pm-msg").textContent=id==="pf"?msg:"";
+};
+$("lf").onsubmit=async ev=>{
+  ev.preventDefault();const up=ev.submitter?.name==="up";
+  try{
+    const typed=$("em").value.trim(),boss=typed.toUpperCase()==="SUPERADMIN";
+    if(up&&boss){throw{userMsg:"SUPERADMIN account app se nahi banta."}}
+    if(!boss&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)){throw{userMsg:"Sahi email address likhein."}}
+    const btn=ev.submitter;if(btn)btn.disabled=true;
+    try{
+      const c=await(up?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,boss?ADMIN_EMAIL:typed,$("pw").value);
+      if(up){await sendEmailVerification(c.user);toast("Verification link email par bhej diya hai.")}
+    }finally{if(btn)btn.disabled=false}
+  }catch(e){say(e)}
+};
+$("fp").onclick=async()=>{
+  const raw=$("em").value.trim();
+  if(!raw){toast("Pehle upar email likhein.");return}
+  const email=raw.toUpperCase()==="SUPERADMIN"?ADMIN_EMAIL:raw;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Sahi email address likhein.");return}
+  try{await sendPasswordResetEmail(auth,email);toast("Reset link email par gaya hai (spam bhi dekhein).")}catch(e){say(e)}
+};
+document.querySelectorAll(".lo").forEach(b=>b.onclick=async()=>{
+  try{await signOut(auth);location.reload()}catch(e){say(e)}
+});
+for(const i of ["rm","pm"])$(i).addEventListener("input",()=>$(i).value=$(i).value.replace(/\D/g,"").slice(0,10));
+const cleanName=s=>s.toUpperCase().replace(/[^A-Z0-9()& -]/g," ").trim().replace(/ +/g," ");
+const slug=n=>n.toLowerCase().replace(/ /g,"-");
+const pick=()=>{
+  const sm=$("rr").value==="SM";
+  $("rs-wrap").hidden=sm;$("ns-wrap").hidden=!sm;
+  $("rs").required=!sm;$("ns").required=sm;
+};
+$("rr").onchange=pick;
+
+async function register(){
+  gate("pf","");pick();
+  try{
+    const s=await getDocs(collection(db,"stores"));
+    const opts=s.docs.filter(d=>d.data().name).sort((a,b)=>a.data().name.localeCompare(b.data().name))
+      .map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id));
+    $("rs").replaceChildren(new Option(opts.length?"Apna store chunein":"Abhi koi store nahi bana hai", ""),...opts);
+  }catch(e){say(e)}
+}
+$("pf").onsubmit=async ev=>{
+  ev.preventDefault();
+  const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim();
+  const btn=ev.submitter;if(btn)btn.disabled=true;
+  try{
+    let storeId=$("rs").value;
+    if(!name)throw{userMsg:"Apna naam likhein."};
+    if(!/^[0-9]{10}$/.test(mobile))throw{userMsg:"Mobile number 10 digit ka likhein."};
+    if(role==="SM"){
+      const sn=cleanName($("ns").value);
+      if(!sn||!/[A-Z0-9]/.test(sn))throw{userMsg:"Sahi store naam likhein (kam se kam ek akshar/number)."};
+      storeId=slug(sn);
+      const ref=doc(db,"stores",storeId);
+      if((await getDoc(ref)).exists())throw{userMsg:"Ye store pehle se hai. Uske liye Super Admin se baat karein."};
+      const b=writeBatch(db);
+      b.set(ref,{name:sn,smUid:id,smName:name});
+      b.set(doc(db,"users",id),{name,mobile,role,storeId,status:"approved",since:key(new Date())});
+      await b.commit();return;
+    }
+    if(!storeId)throw{userMsg:"Apna store chunein."};
+    await setDoc(doc(db,"users",id),{name,mobile,role,storeId,status:"pending",since:key(new Date())});
+  }catch(e){say(e)}finally{if(btn)btn.disabled=false}
+};
+$("vdone").onclick=async()=>{
+  try{
+    await auth.currentUser.reload();
+    if(auth.currentUser.emailVerified){await auth.currentUser.getIdToken(true);location.reload()}
+    else toast("Abhi verify nahi hua. Email ka link dabayein.");
+  }catch(e){say(e)}
+};
+$("vsend").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);toast("Link bhej diya. Spam bhi dekhein.")}catch(e){say(e)}};
+$("again").onclick=async()=>{
+  if(!await askConfirm("Dobara register karein?","Aapki purani pending/rejected request hat jayegi aur naya form khulega.","Haan, hatayein",true))return;
+  try{await deleteDoc(doc(db,"users",auth.currentUser.uid))}catch(e){say(e)}
+};
+
+let off,adminStarted=false;
+onAuthStateChanged(auth,async u=>{
+  off?.();
+  if(!u){gate("lf","");return}
+  try{
+    if((await getDoc(doc(db,"admins",u.uid))).exists()){
+      if(!adminStarted){adminStarted=true;startAdmin()}
+      return;
+    }
+  }catch(e){
+    if(e?.code==="unavailable"||e?.code==="auth/network-request-failed"){say(e);gate("lf","Internet check karke reload karein.");return}
+  }
+  if(!u.emailVerified){
+    try{await u.reload()}catch{}
+    if(!u.emailVerified){
+      gate("wait","");$("wh").textContent="📧 Email verify karein";
+      $("wp").textContent=u.email+" par link bheja hai (spam folder bhi dekhein). Link dabakar wapas aayein.";
+      $("again").hidden=true;$("vdone").hidden=$("vsend").hidden=false;return;
+    }
+  }
+  try{const r=await u.getIdTokenResult?.();if(r&&!r.claims.email_verified)await u.getIdToken(true)}catch{}
+  off=onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
+    if(s.metadata.hasPendingWrites)return;
+    if(!s.exists()){if(s.metadata.fromCache)return;if(started){location.reload();return}register();return}
+    const data=s.data();
+    if(data.status==="approved"){
+      if(started){
+        if(data.role!==me.role||data.storeId!==me.storeId){location.reload();return}
+        me=data;profileUI();render();
+      }else{me=data;start(u.uid).catch(say)}
+      return;
+    }
+    if(started){location.reload();return}
+    gate("wait","");const no=data.status==="rejected",hold=data.status==="waiting";
+    $("wh").textContent=hold?"⏳ Super Admin ke faisle ka intezaar":no?"Request manzoor nahi hui":"⏳ SM ke approval ka intezaar";
+    $("wp").textContent=hold?"Store transfer ho gaya hai. Super Admin aapko naya store denge ya hatayenge.":no?"Sahi store chunkar dobara register karein.":"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi.";
+    $("again").hidden=hold;$("vdone").hidden=$("vsend").hidden=true;
+  },say);
+});
+
+// ---------- Start App ----------
+async function start(id){
+  started=true;uid=id;home=sid=me.storeId;
+  storeName=homeName=((await getDoc(doc(db,"stores",home))).data()?.name||home).toUpperCase();
+  watchMine();
+  buildEntryFields();
+  if(me.role==="SM"){
+    document.querySelector('#drawer [data-go="entry"] span').textContent="SM Report Entry";
+    TITLES.entry="SM Report Entry";
+    $("smNote").hidden=false;$("smRepNote").hidden=false;
+  }
+  watchTeam();watchTargets();profileUI(true);
+  $("gate").hidden=true;$("app").hidden=false;go("dash");
+  welcome(me,ROLE[me.role]+" · "+homeName);
+}
+function watchTeam(onReady){
+  stopTeam?.();for(const i in subs)subs[i]();subs={};members={};
+  let notified=false;const done=()=>{if(!notified){notified=true;onReady?.()}};
+  stopTeam=onSnapshot(query(collection(db,"users"),where("storeId","==",sid)),s=>{
+    const next={};s.docs.forEach(d=>next[d.id]={...d.data(),days:members[d.id]?.days||{}});members=next;
+    const apps=approved();
+    let pendingLoads=0;
+    for(const [i] of apps){
+      if(!subs[i]){
+        pendingLoads++;let first=true;
+        subs[i]=onSnapshot(daysOf(i),x=>{
+          if(members[i]){members[i].days=Object.fromEntries(x.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));render()}
+          if(first){first=false;if(--pendingLoads<=0)done()}
+        },e=>{say(e);if(first){first=false;if(--pendingLoads<=0)done()}});
+      }
+    }
+    if(pendingLoads===0)done();
+    for(const i in subs)if(members[i]?.status!=="approved"){subs[i]();delete subs[i]}
+    render();
+  },e=>{say(e);done()});
 }
 function watchTargets(){stopTg?.();tg={};stopTg=onSnapshot(doc(db,"stores",sid,"targets",mk()),s=>{tg=s.exists()?s.data():{};render()},say)}
 
-// ---------- navigation ----------
+// ---------- Navigation ----------
 const TITLES={dash:"Dashboard",entry:"Daily Entry",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
 let animT;
-function go(p){page=p;tdirty=false;drawer(false);$("title").textContent=TITLES[p];
- document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==p);
- document.querySelectorAll("#drawer [data-go]").forEach(b=>b.className=b.dataset.go===p?"on":"");
- $("mbar").hidden=!["dash","entry","targets"].includes(p);$("fab").hidden=p!=="dash";$("out").hidden=true;
- render();const box=pg(p);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");clearTimeout(animT);animT=setTimeout(()=>box.classList.remove("anim"),1400);scrollTo(0,0)}
+async function go(p){
+  if(page==="entry"&&p!=="entry"&&dirty){
+    if(!await askConfirm("Unsaved changes hain","Aapne Daily Entry save nahi ki hai. Page chhodne par changes hat jayenge.","Chhod dein",true))return;
+    dirty=false;fill();
+  }
+  page=p;tdirty=false;drawer(false);
+  $("title").textContent=TITLES[p];
+  $("tsub").textContent=(storeName||"")+(me?" · "+ROLE[me.role]:"");
+  document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==p);
+  document.querySelectorAll("#drawer [data-go],#bnav [data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  $("mbar").hidden=!["dash","entry","targets"].includes(p);
+  $("out").hidden=true;
+  render();
+  const box=pg(p);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
+  clearTimeout(animT);animT=setTimeout(()=>box.classList.remove("anim"),1200);
+  scrollTo(0,0);
+}
 const drawer=on=>{$("drawer").classList.toggle("on",on);$("shade").classList.toggle("on",on)};
-$("menu").onclick=()=>drawer(true);$("shade").onclick=()=>drawer(false);
+$("menu").onclick=$("bmore").onclick=()=>drawer(true);
+$("shade").onclick=()=>drawer(false);
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-$("fab").onclick=()=>{sel=key(new Date());view=new Date(new Date().getFullYear(),new Date().getMonth(),1);dirty=false;watchTargets();fill();go("entry")};
 $("bell").onclick=()=>go("alerts");
-for(const [b,n] of [["prev",-1],["next",1]])$(b).onclick=()=>{view.setMonth(view.getMonth()+n);sel=key(view);need(sel);dirty=false;tdirty=false;watchTargets();fill();render()};
 
-function missing(){const out=[],today=new Date();if(me.role==="SM")return out;today.setHours(0,0,0,0);
- const first=me.since||Object.keys(myDays).sort()[0]||key(today);
- for(let i=30;i>=1;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=key(d);if(k>=first&&!myDays[k])out.push(k)}return out}
-const openDay=d=>{need(d);sel=d;view=new Date(+d.slice(0,4),+d.slice(5,7)-1,1);dirty=false;watchTargets();fill();go("entry")};
+async function switchMonth(nextView,nextSel){
+  if(page==="entry"&&dirty){
+    if(!await askConfirm("Unsaved changes hain","Mahina badalne se aapke unsaved changes hat jayenge.","Badal dein",true))return;
+  }
+  view=nextView;sel=nextSel;dirty=false;tdirty=false;
+  await need(sel);watchTargets();fill();render();
+}
+$("prev").onclick=()=>{const d=new Date(view.getFullYear(),view.getMonth()-1,1);switchMonth(d,key(d))};
+$("next").onclick=()=>{const d=new Date(view.getFullYear(),view.getMonth()+1,1);switchMonth(d,key(d))};
+$("goToday").onclick=()=>{const t=new Date();switchMonth(new Date(t.getFullYear(),t.getMonth(),1),key(t))};
 
-// ---------- render ----------
-let raf;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!me)return;
- $("mon").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
- const n=missing().length;$("cnt").textContent=n;$("cnt").hidden=!n;
- ({dash,entry,targets,team,alerts,feedback})[page]?.()})}
+function missing(){
+  const out=[],today=new Date();if(me.role==="SM")return out;
+  today.setHours(0,0,0,0);
+  const first=me.since||Object.keys(myDays).sort()[0]||key(today);
+  for(let i=30;i>=1;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=key(d);if(k>=first&&!myDays[k])out.push(k)}
+  return out;
+}
+const openDay=async d=>{
+  await need(d);sel=d;view=new Date(+d.slice(0,4),+d.slice(5,7)-1,1);
+  dirty=false;watchTargets();fill();go("entry");
+};
 
-const daysLeft=hasToday=>{const now=new Date(),t=key(now),end=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();if(mk()<t.slice(0,7))return 0;if(mk()>t.slice(0,7))return end;return end-now.getDate()+(hasToday?0:1)};
-function card(title,...kids){return add(el("div",null,"card"),el("h2",title),...kids)}
-function bar(label,done,goal,fmt){const w=el("div"),l=add(el("div",null,"line"),el("span",label),el("b",goal?fmt(done)+" / "+fmt(goal):fmt(done)));w.append(l);
- if(goal){const tr=el("div",null,"track"),i=el("i");i.style.width=Math.min(100,done/goal*100)+"%";tr.append(i);w.append(tr)}return w}
-function targetRows(done,goal,left){return C.map(([k,label,hasA,,color])=>{
- const q=iq(done,k+"Q"),a=iq(done,k+"A"),gq=num(goal,k+"Q"),ga=num(goal,k+"A"),base=hasA&&ga?[a,ga]:[q,gq],pc=base[1]?Math.floor(base[0]/base[1]*100):0;
- const ring=add(el("div",null,"ring"),el("span",base[1]?pc+"%":"–"));ring.style.setProperty("--v",Math.min(pc,100));ring.style.setProperty("--c",color);
- const body=add(el("div"),el("b",label),bar("Pieces",q,gq,x=>x+" pcs"));if(hasA)body.append(bar("Amount",a,ga,rs));
- if(gq||ga){const need=[];if(gq>q)need.push(left?Math.ceil((gq-q)/left*10)/10+" pcs":(gq-q)+" pcs");if(hasA&&ga>a)need.push(left?rs(Math.ceil((ga-a)/left)):rs(ga-a));
-  body.append(el("div",need.length?(left?"Roz chahiye: ":"Reh gaya: ")+need.join(" · "):"🏆 Target pura!","need"))}
- else body.append(el("div","Target set nahi hai","mut"));
- return add(el("div",null,"tg"),ring,body)})}
-function pie(parts,center){const total=parts.reduce((s,p)=>s+p[1],0),box=el("div");let at=0;
- const g=parts.filter(p=>p[1]>0).map(([,v,c])=>{const from=at;at+=v/total*100;return c+" "+from+"% "+at+"%"});
- const ring=add(el("div",null,"pie"),el("span",center));ring.style.background=total?"conic-gradient("+g.join(",")+")":"var(--line)";box.append(ring);
- for(const [l,v,c] of parts){const name=el("span"),dot=el("i",null,"dot");dot.style.background=c;name.append(dot,l);box.append(add(el("div",null,"line"),name,el("b",rs(v)+" ("+(total?Math.round(v/total*100):0)+"%)")))}
- return box}
-function bars(days){const NS="http://www.w3.org/2000/svg",n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),vals=Array.from({length:n},(_,i)=>money(days[mk()+"-"+p2(i+1)])),max=Math.max(...vals,1);
- const mkS=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e},svg=mkS("svg",{viewBox:"0 0 "+n*10+" 112",class:"bars",preserveAspectRatio:"none",role:"img","aria-label":"Roz ki sales"});
- vals.forEach((v,i)=>{const h=v?Math.max(3,v/max*95):1;const r=mkS("rect",{x:i*10+1.5,y:98-h,width:7,height:h,rx:2}),t=mkS("title",{});t.textContent=(i+1)+": "+rs(v);r.append(t);svg.append(r);
-  if(i===0||(i+1)%5===0){const x=mkS("text",{x:i*10+5,y:110,"text-anchor":"middle"});x.textContent=i+1;svg.append(x)}});
- return add(el("div"),el("div","Sabse zyada: "+rs(max===1&&!vals.some(Boolean)?0:max),"mut"),svg)}
+// ---------- Render Components ----------
+let raf;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+  if(!me)return;
+  $("mon").textContent=monthLabel(view);
+  $("goToday").hidden=mk()===curMk();
+  const n=missing().length;$("cnt").textContent=n;$("cnt").hidden=!n;
+  ({dash,entry,targets,team,alerts,feedback})[page]?.();
+})}
 
+const daysLeft=hasToday=>{
+  const now=new Date(),t=key(now),end=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  if(mk()<t.slice(0,7))return 0;if(mk()>t.slice(0,7))return end;
+  return end-now.getDate()+(hasToday?0:1);
+};
+const daysPassed=()=>{
+  const now=new Date(),end=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  if(mk()<curMk())return end;if(mk()>curMk())return 0;
+  return Math.max(1,now.getDate());
+};
+function card(title,badgeText,...kids){
+  const h=el("h2");h.append(el("span",title));
+  if(badgeText)h.append(el("span",badgeText,"badge"));
+  return add(el("div",null,"card"),h,...kids);
+}
+function bar(label,done,goal,fmt){
+  const w=el("div");
+  w.append(add(el("div",null,"line"),el("span",label),el("b",goal?fmt(done)+" / "+fmt(goal):fmt(done))));
+  if(goal){const tr=el("div",null,"track"),i=el("i");i.style.width=Math.min(100,done/goal*100)+"%";tr.append(i);w.append(tr)}
+  return w;
+}
+function svgRing(pc,color,hasGoal){
+  const NS="http://www.w3.org/2000/svg",r=26,circ=2*Math.PI*r;
+  const wrap=el("div",null,"ring-svg"),svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 64 64");
+  const bg=document.createElementNS(NS,"circle");bg.setAttribute("cx","32");bg.setAttribute("cy","32");bg.setAttribute("r",r);bg.setAttribute("class","bg");
+  const fg=document.createElementNS(NS,"circle");fg.setAttribute("cx","32");fg.setAttribute("cy","32");fg.setAttribute("r",r);fg.setAttribute("class","fg");
+  fg.style.setProperty("--c",color);fg.setAttribute("stroke-dasharray",circ.toFixed(1));
+  fg.setAttribute("stroke-dashoffset",(circ*(1-Math.min(100,pc)/100)).toFixed(1));
+  svg.append(bg,fg);wrap.append(svg,el("span",hasGoal?pc+"%":"–"));
+  return wrap;
+}
+function targetRows(done,goal,left){
+  return C.map(([k,label,hasA,,color])=>{
+    const q=iq(done,k+"Q"),a=iq(done,k+"A"),gq=num(goal,k+"Q"),ga=num(goal,k+"A");
+    const base=hasA&&ga?[a,ga]:[q,gq],pc=base[1]?Math.floor(base[0]/base[1]*100):0;
+    const body=add(el("div"),el("b",label),bar("Pieces",q,gq,x=>x+" pcs"));
+    if(hasA)body.append(bar("Amount",a,ga,rs));
+    if(gq||ga){
+      const needArr=[];
+      if(gq>q)needArr.push(left?(Math.ceil((gq-q)/left*10)/10)+" pcs/din":(gq-q)+" pcs baaki");
+      if(hasA&&ga>a)needArr.push(left?rs(Math.ceil((ga-a)/left))+"/din":rs(ga-a)+" baaki");
+      body.append(el("div",needArr.length?needArr.join(" · "):"🏆 Target pura!",needArr.length?"need":"need done"));
+    }else body.append(el("div","Target set nahi hai","mut small"));
+    return add(el("div",null,"tg"),svgRing(pc,color,!!base[1]),body);
+  });
+}
+function donut(parts,centerMain,centerSub){
+  const NS="http://www.w3.org/2000/svg",total=parts.reduce((s,p)=>s+p[1],0),r=64,circ=2*Math.PI*r;
+  const wrap=el("div",null,"donut-wrap"),box=el("div",null,"donut"),svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 168 168");
+  const track=document.createElementNS(NS,"circle");
+  track.setAttribute("cx","84");track.setAttribute("cy","84");track.setAttribute("r",r);
+  track.setAttribute("fill","none");track.setAttribute("stroke","var(--line)");track.setAttribute("stroke-width","22");
+  svg.append(track);
+  let off=0;
+  for(const [,v,c] of parts){
+    if(v<=0||!total)continue;
+    const len=(v/total)*circ,seg=document.createElementNS(NS,"circle");
+    seg.setAttribute("cx","84");seg.setAttribute("cy","84");seg.setAttribute("r",r);
+    seg.setAttribute("fill","none");seg.setAttribute("stroke",c);seg.setAttribute("stroke-width","22");
+    seg.setAttribute("stroke-dasharray",len.toFixed(2)+" "+circ.toFixed(2));
+    seg.setAttribute("stroke-dashoffset",(-off).toFixed(2));
+    svg.append(seg);off+=len;
+  }
+  box.append(svg,add(el("div",null,"donut-center"),el("b",centerMain),el("small",centerSub||"Total")));
+  const leg=el("div",null,"legend");
+  for(const [l,v,c] of parts){
+    const dot=el("i");dot.style.background=c;
+    const pct=total?Math.round(v/total*100):0;
+    leg.append(add(el("div",null,"leg-row"),dot,el("span",l),el("b",rs(v)+" · "+pct+"%")));
+  }
+  return add(wrap,box,leg);
+}
+function bchart(days){
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),todayKey=key(new Date());
+  const vals=Array.from({length:n},(_,i)=>{const d=mk()+"-"+p2(i+1);return{d,day:i+1,v:money(days[d])}});
+  const peak=Math.max(...vals.map(x=>x.v),0),max=peak||1;
+  const wrap=el("div"),head=el("div",null,"bchart-head");
+  head.append(el("span","Roz ki sales (tap/hover bar)"),add(el("span","Peak: "),el("b",rs(peak))));
+  const chart=el("div",null,"bchart"),tip=el("div",null,"btip");chart.append(tip);
+  let actCol=null;
+  const showTip=(col,x)=>{
+    actCol?.classList.remove("act");actCol=col;col.classList.add("act");
+    tip.textContent=x.day+" "+view.toLocaleDateString("en-IN",{month:"short"})+": "+rs(x.v);
+    const pct=Math.max(18,Math.min(82,(x.day-.5)/n*100));
+    tip.style.left=pct+"%";tip.classList.add("show");
+  };
+  for(const x of vals){
+    const col=el("div",null,"bcol"+(x.v===0?" zero":"")+(x.d===todayKey?" today":""));
+    const barEl=el("div",null,"bbar");
+    barEl.style.height=(x.v?Math.max(6,Math.round(x.v/max*100)):3)+"%";
+    col.append(barEl);
+    if(x.day===1||x.day%5===0||x.day===n)col.append(el("em",String(x.day)));
+    col.onmouseenter=()=>showTip(col,x);
+    col.onclick=()=>showTip(col,x);
+    chart.append(col);
+  }
+  chart.onmouseleave=()=>{tip.classList.remove("show");actCol?.classList.remove("act")};
+  return add(wrap,head,chart);
+}
+
+// ---------- Dashboard ----------
 function dash(){
- const box=pg("dash"),mine=scope==="me"&&sid===home&&me.role!=="SM",days=mine?myDays:merged(),m=sumDays(days,inMonth(days)),today=days[key(new Date())];
- const seg=el("div",null,"seg");for(const [v,l] of [["store","🏬 Store"],["me","🙋 Meri performance"]]){const b=el("button",l,(mine?"me":"store")===v?"on":"");b.onclick=()=>{scope=v;render()};seg.append(b)}
- const hero=add(el("div",null,"hero"),el("small",(mine?me.name:storeName)+" · is mahine ki sales"),el("div",rs(money(m)),"big"),el("small","Aaj "+rs(money(today))+"  ·  "+pieces(m)+" pcs  ·  "+daysLeft(false)+" din baaki"));
- const goal=mine?(me.role==="SM"?null:tg.alloc?.[uid]):tg.store;
- const out=me.role==="SM"?[hero]:[seg,hero];
- out.push(card("⭐ Google Review",el("div",num(m,"grQ")+" is mahine","big")));
- out.push(card(mine?"Mera target":"Store target",...targetRows(m,goal||{},daysLeft(mine&&!!today))));
- out.push(card("Sales ka hissa (item wise)",pie(C.filter(c=>c[2]).map(c=>[c[1],iq(m,c[0]+"A"),c[4]]),rs(money(m)))),card("Roz ki sales",bars(days)));
- if(!mine){const list=workers().map(([i,x])=>({i,x,t:sumDays(x.days,inMonth(x.days))})).sort((a,b)=>money(b.t)-money(a.t)),all=money(m);
-  const colors=["#0c8a6a","#2563eb","#f59e0b","#8b5cf6","#ef4444","#06b6d4","#ec4899","#84cc16"];
-  out.push(card("Kisne kitna kiya",pie(list.map((p,n)=>[p.x.name,money(p.t),colors[n%colors.length]]),list.length+" log"),...list.map(({i,x,t})=>{
-   const av=el("div",null,"av s");avatar(av,x);const g=tg.alloc?.[i],ga=money(g||{});
-   const d=el("details"),sm=el("summary","Item wise dekhein","mut");d.open=open.has(i);d.ontoggle=()=>d.open?open.add(i):open.delete(i);
-   d.append(sm,...C.map(c=>add(el("div",null,"line"),el("span",c[1]),el("b",iq(t,c[0]+"Q")+(g?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(t,c[0]+"A")):"")))));
-   const info=add(el("div"),el("b",x.name+" · "+ROLE[x.role]),el("div",rs(money(t))+" · "+pieces(t)+" pcs · store ka "+(all?Math.round(money(t)/all*100):0)+"%","mut"));
-   if(ga&&x.role!=="SM")info.append(bar("Apna target",money(t),ga,rs));info.append(d);return add(el("div",null,"mem"),av,info)})))}
- box.replaceChildren(...out)}
-const open=new Set();
+  const box=pg("dash"),mine=scope==="me"&&sid===home&&me.role!=="SM";
+  const days=mine?myDays:merged(),m=sumDays(days,inMonth(days)),today=days[key(new Date())];
+  const isNow=mk()===curMk(),dp=daysPassed(),totalM=money(m),avg=dp?Math.round(totalM/dp):0;
+  const seg=el("div",null,"seg");
+  for(const [v,l] of [["store","🏬 Store Performance"],["me","🙋 Meri Performance"]]){
+    const b=el("button",l,(mine?"me":"store")===v?"on":"");
+    b.onclick=()=>{scope=v;render()};seg.append(b);
+  }
+  const hero=el("div",null,"hero");
+  const kpis=el("div",null,"hero-kpis");
+  kpis.append(
+    add(el("div",null,"kpi"),el("span",isNow?"Aaj ki sales":"Avg / din"),el("b",rs(isNow?money(today):avg))),
+    add(el("div",null,"kpi"),el("span","Total Pieces"),el("b",pieces(m)+" pcs")),
+    add(el("div",null,"kpi"),el("span","Google Reviews"),el("b","⭐ "+num(m,"grQ"))),
+    add(el("div",null,"kpi"),el("span",isNow?"Din baaki":"Status"),el("b",isNow?daysLeft(false)+" din":mk()<curMk()?"Completed":"Upcoming"))
+  );
+  const acts=el("div",null,"hero-actions");
+  const b1=el("button","+ Entry bharein","hi");b1.onclick=()=>{const t=new Date();switchMonth(new Date(t.getFullYear(),t.getMonth(),1),key(t)).then(()=>go("entry"))};
+  const b2=el("button","📤 Report share");b2.onclick=()=>go("report");
+  acts.append(b1,b2);
+  hero.append(el("small",(mine?me.name:storeName)+" · "+monthLabel(view)),el("div",rs(totalM),"big"),kpis,acts);
 
-// ---------- entry ----------
-function addRow([k,l,hasA]){const r=el("div",null,"fr"),lb=add(el("span",l),el("em"," *"));r.append(lb);
- for(const s of hasA?["Q","A"]:["Q"]){const i=el("input");i.type="number";i.min="0";i.step=s==="Q"?"1":"any";i.inputMode=s==="Q"?"numeric":"decimal";i.required=true;i.placeholder=s==="Q"?"Pieces":"₹ Amount";i.id=k+s;i.setAttribute("aria-label",l+" "+i.placeholder);r.append(i)}$("fields").append(r)}
-C.forEach(addRow);
+  const goal=mine?(me.role==="SM"?null:tg.alloc?.[uid]):tg.store;
+  const out=me.role==="SM"?[hero]:[seg,hero];
+  out.push(card(mine?"Mera Target":"Store Target",goal?null:"Not set",...targetRows(m,goal||{},daysLeft(mine&&!!today))));
+  const side=el("div");
+  side.append(
+    card("Item-wise Hissa",monthLabel(view),donut(C.filter(c=>c[2]).map(c=>[c[1],iq(m,c[0]+"A"),c[4]]),rs(totalM),"Total Sale")),
+    card("Daily Sales Graph",null,bchart(days))
+  );
+  out.push(side);
+
+  if(!mine){
+    const list=workers().map(([i,x])=>({i,x,t:sumDays(x.days,inMonth(x.days))})).sort((a,b)=>money(b.t)-money(a.t));
+    const colors=["#0a7c66","#1d5fd1","#d97706","#0891b2","#dc2626","#0d9488","#ea580c","#65a30d"];
+    const lb=card("Kisne kitna kiya",list.length+" log");
+    lb.classList.add("full-span");
+    lb.append(
+      donut(list.map((p,n)=>[p.x.name,money(p.t),colors[n%colors.length]]),list.length+" log","Active"),
+      ...list.map(({i,x,t},idx)=>{
+        const av=el("div",null,"av s");avatar(av,x);
+        const g=tg.alloc?.[i],ga=money(g||{});
+        const rk=el("div",String(idx+1),"rank"+(idx<3?" r"+(idx+1):""));
+        const d=el("details"),sm=el("summary","Item-wise breakdown dekhein");
+        d.open=open.has(i);d.ontoggle=()=>d.open?open.add(i):open.delete(i);
+        d.append(sm,...C.map(c=>add(el("div",null,"line"),el("span",c[1]),el("b",iq(t,c[0]+"Q")+(g?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(t,c[0]+"A")):"")))));
+        const info=add(el("div",null,"mem-body"),el("b",x.name+" · "+ROLE[x.role]),el("div",rs(money(t))+" · "+pieces(t)+" pcs · store ka "+(totalM?Math.round(money(t)/totalM*100):0)+"%","mut small"));
+        if(ga&&x.role!=="SM")info.append(bar("Target",money(t),ga,rs));
+        info.append(d);
+        return add(el("div",null,"mem"),rk,av,info);
+      })
+    );
+    out.push(lb);
+  }
+  box.replaceChildren(...out);
+}
+
+// ---------- Daily Entry ----------
+function buildEntryFields(){
+  $("fields").replaceChildren();
+  const addRow=([k,l,hasA])=>{
+    const r=el("div",null,"fr"),lb=add(el("span",l),el("em"," *"));r.append(lb);
+    for(const s of hasA?["Q","A"]:["Q"]){
+      const i=el("input");i.type="number";i.min="0";i.step=s==="Q"?"1":"any";
+      i.inputMode=s==="Q"?"numeric":"decimal";i.required=true;
+      i.placeholder=s==="Q"?"Pcs":"₹";i.id=k+s;
+      i.setAttribute("aria-label",l+" "+i.placeholder);r.append(i);
+    }
+    $("fields").append(r);
+  };
+  C.forEach(addRow);
+  if(me.role==="TECH"){
+    X.forEach(addRow);
+    const lbl=$("adldQ")?.parentElement?.querySelector("span");
+    if(lbl?.firstChild)lbl.firstChild.textContent="ADLD";
+  }else addRow(X[3]);
+}
 const shown=()=>ids.filter(i=>$(i));
-const sync=()=>{for(const [k,,hasA] of [...C,...X])if(hasA&&$(k+"Q")){const zero=$(k+"Q").value!==""&&Number($(k+"Q").value)===0,a=$(k+"A");if(zero)a.value="0";else if(a.readOnly)a.value="";a.readOnly=zero;a.style.opacity=zero?.5:1}};
-function fill(){dirty=false;shown().forEach(i=>$(i).value=myDays[sel]?String(num(myDays[sel],i)):"");$("save").textContent="Save karein";sync()}
+const readFormObj=()=>{const d={};shown().forEach(i=>d[i]=Math.max(0,Number($(i).value)||0));return d};
+const sync=(wipeZero=false)=>{
+  for(const [k,,hasA] of [...C,...X]){
+    if(hasA&&$(k+"Q")&&$(k+"A")){
+      const qv=$(k+"Q").value,zero=qv!==""&&Number(qv)===0,a=$(k+"A");
+      if(zero)a.value="0";
+      else if(a.readOnly)a.value="";
+      a.readOnly=zero;a.style.opacity=zero?.55:1;
+    }
+  }
+};
+const updateLiveTotal=()=>{if(shown().length)$("dt").textContent=rs(money(readFormObj()))};
+function fill(){
+  dirty=false;
+  shown().forEach(i=>{$(i).value=myDays[sel]?String(num(myDays[sel],i)):""});
+  $("save").textContent=myDays[sel]?"Update karein":"Save karein";
+  $("savedTag").hidden=!myDays[sel];
+  sync(false);updateLiveTotal();
+}
 function entry(){
- const c=$("cal"),miss=new Set(missing());c.replaceChildren(..."SMTWTFS".split("").map(x=>el("b",x)));
- for(let i=0;i<view.getDay();i++)c.append(el("span"));
- const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
- for(let i=1;i<=n;i++){const d=mk()+"-"+p2(i),b=el("button",i,(d===sel?"sel":"")+(miss.has(d)?" miss":""));b.type="button";if(myDays[d]){const t=money(myDays[d]);b.append(el("small",t>=1000?Math.round(t/100)/10+"k":t||"✓"))}b.onclick=()=>{sel=d;fill();render()};b.disabled=d>key(new Date());c.append(b)}
- $("dh").textContent=nice(sel)+" ki sales";$("dt").textContent="Din ka total: "+rs(money(myDays[sel]))}
-$("f").oninput=()=>{sync();dirty=true;$("save").textContent="Save karein"};
-$("zero").onclick=()=>{shown().forEach(i=>{if($(i).value==="")$(i).value="0"});sync();dirty=true};
-$("f").onsubmit=async ev=>{ev.preventDefault();if(sel>key(new Date())){toast("Aane wali date ki entry nahi ho sakti.");return}
- if(!navigator.onLine){toast("Internet band hai. Net chalu karke Save karein.");return}const d={};shown().forEach(i=>d[i]=Number($(i).value)||0);$("save").disabled=true;
- try{await setDoc(doc(db,"users",uid,"data",sel),d);dirty=false;$("save").textContent="Save ho gaya ✓";toast("✅ "+nice(sel)+" ki sales save ho gayi");myDays[sel]=d;askShare()}catch(e){say(e)}$("save").disabled=false};
+  const c=$("cal"),miss=new Set(missing()),todayK=key(new Date());
+  c.replaceChildren(..."SMTWTFS".split("").map(x=>el("b",x)));
+  for(let i=0;i<view.getDay();i++)c.append(el("span"));
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  let savedCnt=0;
+  for(let i=1;i<=n;i++){
+    const d=mk()+"-"+p2(i),isSaved=!!myDays[d];if(isSaved)savedCnt++;
+    const cls=(d===sel?"sel":miss.has(d)?"miss":isSaved?"saved":"");
+    const b=el("button",String(i),cls);b.type="button";
+    if(isSaved){const t=money(myDays[d]);b.append(el("small",t>=1000?(Math.round(t/100)/10)+"k":t||"✓"))}
+    b.disabled=d>todayK;
+    b.onclick=async()=>{
+      if(d===sel)return;
+      if(dirty&&!await askConfirm("Unsaved changes hain","Doosri date chunne se is date ki unsaved entry hat jayegi.","Badal dein",true))return;
+      sel=d;fill();render();
+    };
+    c.append(b);
+  }
+  $("calBadge").textContent=savedCnt+" / "+n+" days";
+  $("dh").textContent=nice(sel);
+  updateLiveTotal();
+}
+$("f").oninput=()=>{sync(true);dirty=true;$("save").textContent="Save karein";updateLiveTotal()};
+$("zero").onclick=()=>{
+  let emptyAmt=0;
+  for(const [k,,hasA] of [...C,...X]){
+    const q=$(k+"Q"),a=$(k+"A");if(!q)continue;
+    if(q.value==="")q.value="0";
+    if(hasA&&a){
+      if(Number(q.value)===0)a.value="0";
+      else if(a.value==="")emptyAmt++;
+    }
+  }
+  sync(true);dirty=true;updateLiveTotal();
+  if(emptyAmt)toast(emptyAmt+" item mein Pieces hain — unka ₹ Amount khud bharein.");
+};
+$("f").onsubmit=async ev=>{
+  ev.preventDefault();
+  if(sel>key(new Date())){toast("Aane wali date ki entry nahi ho sakti.");return}
+  if(!navigator.onLine){toast("Internet band hai. Net chalu karke Save karein.");return}
+  const d=readFormObj();
+  for(const k of shown())if(!Number.isFinite(d[k])||d[k]<0){toast("Sab values 0 ya usse badi number honi chahiye.");return}
+  $("save").disabled=true;
+  try{
+    await setDoc(doc(db,"users",uid,"data",sel),d);
+    dirty=false;myDays[sel]=d;fill();render();
+    toast("✅ "+nice(sel)+" ki sales save ho gayi");
+    await askShare();
+  }catch(e){say(e)}
+  $("save").disabled=false;
+};
 
-// ---------- report (target nahi aata) ----------
+// ---------- Reports ----------
 const val=(t,c)=>{const q=iq(t,c[0]+"Q"),a=iq(t,c[0]+"A");return q&&a?q+"/"+a:String(a||q)};
-function show(t,title){$("txt").value=t;$("wa").href="https://wa.me/?text="+encodeURIComponent(t);$("out").hidden=false;picture(t,title)}
-function techReport(){
- const date=$("rd").value,month=date.slice(0,7),up=Object.keys(myDays).filter(d=>d.startsWith(month)&&d<=date),L="━━━━━━━━━━━━━━━━━━",[y,m,dd]=date.split("-");
- const pair=(t,k)=>{const q=num(t,k+"Q"),a=num(t,k+"A");return q||a?q+"/"+a:"0"};
- const tot=(t,ks)=>{const q=ks.reduce((s,k)=>s+num(t,k+"Q"),0),a=ks.reduce((s,k)=>s+num(t,k+"A"),0);return q||a?q+"/"+a:"0"};
- const day=sumDays(myDays,[date]),mtd=sumDays(myDays,up);
- show(["📅 Date : "+dd+"-"+m+"-"+y,"🏬 Store : "+homeName,"👨‍🔧 Technician : "+me.name,L,"🔹 TODAY'S PERFORMANCE",L,
-  "👨‍🔧 Local Repair : "+pair(day,"lr"),"📲 Service Order : "+pair(day,"so"),"🚪 Doorstep Repair : "+pair(day,"dr"),"📦 Total BB : "+num(day,"bbQ"),"⭐ Google Review : "+num(day,"grQ"),L,
-  "💰 *Total Sale* : "+tot(day,["lr","so","dr"]),L,"",
-  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"})+"*",L,
-  "📱 Repair : "+pair(mtd,"lr"),"👨‍🔧 Doorstep Repair : "+pair(mtd,"dr"),"📲 Service Order : "+pair(mtd,"so"),"🎧 Accessories : "+pair(mtd,"acc"),"🛡️ ADLD : "+pair(mtd,"adld"),"⭐ Google Review : "+num(mtd,"grQ"),L,
-  "💰 *MTD Total* : "+tot(mtd,["lr","dr","so","acc","adld"]),L].join("\n"),"Technician Report")}
-function report(days,label){
- const date=$("rd").value;if(!date)return;const month=date.slice(0,7),up=Object.keys(days).filter(d=>d.startsWith(month)&&d<=date);
- const day=sumDays(days,[date]),mtd=sumDays(days,up),L="━━━━━━━━━━━━━━━━━━",[y,m,dd]=date.split("-");
- const t=["📅 Date : "+dd+"-"+m+"-"+y,"🏬 "+ROLE[me.role]+" Name : "+me.name,"Store Name : "+label,L,"🔹 TODAY'S PERFORMANCE",L,...C.map(c=>c[3]+" : "+val(day,c)),"⭐ Google Review : "+num(day,"grQ"),L,"","💰 *Total Sale* : "+money(day),L,"",
-  "📆 *MTD – "+new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"})+"*",L,...C.map(c=>c[3].replace("🟢 PP+Omni","🟡 PP Sale")+" : "+val(mtd,c)),"⭐ Google Review : "+num(mtd,"grQ"),L,"","💰 *MTD Total* : "+money(mtd),L].join("\n");
- show(t,"Sales Report")}
-function picture(t,title){
- const c=document.createElement("canvas"),g=c.getContext("2d"),W=720,lines=t.split("\n").filter(l=>!l.startsWith("━"));
- const rows=lines.map(l=>{const x=l.replace(/\*/g,"").trim();return{x,i:x.indexOf(" : "),head:/PERFORMANCE|MTD –/.test(x),tot:/Total/.test(x)}}).filter(r=>r.x);
- c.width=W;c.height=130+rows.reduce((s,r)=>s+(r.head||r.tot?68:46),0)+30;
- g.fillStyle="#fff";g.fillRect(0,0,W,c.height);g.fillStyle="#0c8a6a";g.fillRect(0,0,W,100);g.fillStyle="#fff";g.font="700 40px system-ui,sans-serif";g.fillText(title,32,64);
- let y=130;for(const r of rows){const big=r.head||r.tot,H=big?68:46;if(big){g.fillStyle=r.head?"#0b5f7a":"#e1f3ec";g.fillRect(16,y,W-32,H-10)}
-  g.fillStyle=r.head?"#fff":"#15201f";g.font=(big?"700 ":"400 ")+"28px system-ui,sans-serif";const ty=y+(big?39:32);
-  if(r.i>0&&!r.head){g.fillText(r.x.slice(0,r.i).trim(),32,ty,420);g.textAlign="right";g.fillText(r.x.slice(r.i+3).trim(),W-32,ty,300);g.textAlign="left"}else g.fillText(r.x,32,ty,W-64);y+=H}
- $("pic").src=c.toDataURL("image/png");blob=null;c.toBlob(b=>blob=b,"image/png")}
-$("rd").max=key(new Date());$("rd").value=sel;$("rd").onchange=()=>{$("out").hidden=true;need($("rd").value)};
-$("wd").onclick=()=>{if(!myDays[$("rd").value]){toast("Is date ki sales pehle Daily Entry mein Save karein.");return}me.role==="TECH"?techReport():report(myDays,homeName)};
-$("trep").onclick=()=>{const all=merged();if(!all[$("rd").value]){toast("Is date ki koi entry nahi hai.");return}report(all,storeName+" (Poori team)")};
-$("shi").onclick=async()=>{if(!blob)return;const name="sales-report-"+$("rd").value+".png",file=new File([blob],name,{type:"image/png"});
- try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
- const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("txt").value);toast("Copy ho gaya")}catch{$("txt").select()}};
+const makeBlob=canvas=>new Promise(res=>canvas.toBlob(b=>res(b),"image/png"));
+async function showReport(text,title,rowsData,csvRows){
+  $("txt").value=text;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(text);
+  $("out").hidden=false;
+  lastReport={csvRows,date:$("rd").value};
+  await drawReportCanvas(title,rowsData);
+}
+async function drawReportCanvas(title,rows){
+  const W=800,pad=36,c=document.createElement("canvas"),g=c.getContext("2d");
+  const rowH=r=>r.type==="sec"?58:r.type==="tot"?68:r.type==="meta"?40:r.type==="sp"?14:48;
+  c.width=W;c.height=138+rows.reduce((s,r)=>s+rowH(r),0)+38;
+  // Background
+  g.fillStyle="#f4f8f9";g.fillRect(0,0,W,c.height);
+  // Header gradient
+  const hg=g.createLinearGradient(0,0,W,120);
+  hg.addColorStop(0,"#0ca07c");hg.addColorStop(0.55,"#0a7c66");hg.addColorStop(1,"#07474e");
+  g.fillStyle=hg;g.fillRect(0,0,W,114);
+  g.fillStyle="rgba(255,255,255,0.1)";g.beginPath();g.arc(W-40,-10,120,0,Math.PI*2);g.fill();
+  g.fillStyle="#fff";g.font="800 36px 'Plus Jakarta Sans',system-ui,sans-serif";
+  g.fillText(title,pad,60);
+  g.font="500 20px 'Plus Jakarta Sans',system-ui,sans-serif";
+  g.fillStyle="rgba(255,255,255,0.86)";
+  g.fillText("Sales Diary · Daily Retail Report",pad,92);
 
-function askShare(){$("rd").value=sel;$("wd").onclick();$("mpic").src=$("pic").src;$("pop").classList.add("on")}
+  // Content card
+  g.fillStyle="#ffffff";
+  g.beginPath();g.roundRect(22,126,W-44,c.height-148,20);g.fill();
+  g.strokeStyle="#dfe7ea";g.lineWidth=1.5;g.stroke();
+
+  let y=140;
+  for(const r of rows){
+    const h=rowH(r);
+    if(r.type==="sp"){y+=h;continue}
+    if(r.type==="sec"){
+      g.fillStyle="#0b5961";g.beginPath();g.roundRect(38,y+6,W-76,h-12,12);g.fill();
+      g.fillStyle="#fff";g.font="700 23px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.fillText(r.label,56,y+h/2+7);
+    }else if(r.type==="tot"){
+      g.fillStyle="#e3f5f0";g.beginPath();g.roundRect(38,y+6,W-76,h-12,12);g.fill();
+      g.strokeStyle="#0a7c6640";g.lineWidth=1.5;g.stroke();
+      g.fillStyle="#074d41";g.font="800 25px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.fillText(r.label,56,y+h/2+8,370);
+      g.textAlign="right";g.fillText(r.value,W-56,y+h/2+8,290);g.textAlign="left";
+    }else if(r.type==="meta"){
+      g.fillStyle="#526a70";g.font="600 21px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.fillText(r.label,56,y+28,240);
+      g.fillStyle="#0f2123";g.font="700 21px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.textAlign="right";g.fillText(r.value,W-56,y+28,430);g.textAlign="left";
+    }else{
+      g.fillStyle="#22373b";g.font="500 23px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.fillText(r.label,56,y+32,390);
+      g.fillStyle="#0f2123";g.font="700 23px 'Plus Jakarta Sans',system-ui,sans-serif";
+      g.textAlign="right";g.fillText(r.value,W-56,y+32,275);g.textAlign="left";
+      g.strokeStyle="#eef3f5";g.lineWidth=1;g.beginPath();g.moveTo(56,y+h-2);g.lineTo(W-56,y+h-2);g.stroke();
+    }
+    y+=h;
+  }
+  $("pic").src=c.toDataURL("image/png");
+  blob=await makeBlob(c);
+}
+async function techReport(){
+  const date=$("rd").value,month=date.slice(0,7),up=Object.keys(myDays).filter(d=>d.startsWith(month)&&d<=date);
+  const L="━━━━━━━━━━━━━━━━━━",[y,m,dd]=date.split("-");
+  const pair=(t,k)=>{const q=num(t,k+"Q"),a=num(t,k+"A");return q&&a?q+"/"+a:String(a||q)};
+  const tot=(t,ks)=>{const q=ks.reduce((s,k)=>s+num(t,k+"Q"),0),a=ks.reduce((s,k)=>s+num(t,k+"A"),0);return q&&a?q+"/"+a:String(a||q)};
+  const day=sumDays(myDays,[date]),mtd=sumDays(myDays,up);
+  const mTitle=new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"});
+  const text=[
+    "📅 Date : "+dd+"-"+m+"-"+y,"🏬 Store : "+homeName,"👨‍🔧 Technician : "+me.name,L,
+    "🔹 TODAY'S PERFORMANCE",L,
+    "👨‍🔧 Local Repair : "+pair(day,"lr"),"📲 Service Order : "+pair(day,"so"),"🚪 Doorstep Repair : "+pair(day,"dr"),
+    "📦 Total BB : "+num(day,"bbQ"),"⭐ Google Review : "+num(day,"grQ"),L,
+    "💰 *Total Sale* : "+tot(day,["lr","so","dr"]),L,"",
+    "📆 *MTD – "+mTitle+"*",L,
+    "📱 Repair : "+pair(mtd,"lr"),"👨‍🔧 Doorstep Repair : "+pair(mtd,"dr"),"📲 Service Order : "+pair(mtd,"so"),
+    "🎧 Accessories : "+pair(mtd,"acc"),"🛡️ ADLD : "+pair(mtd,"adld"),"⭐ Google Review : "+num(mtd,"grQ"),L,
+    "💰 *MTD Total* : "+tot(mtd,["lr","dr","so","acc","adld"]),L
+  ].join("\n");
+  const rows=[
+    {type:"meta",label:"📅 Date",value:dd+"-"+m+"-"+y},{type:"meta",label:"🏬 Store",value:homeName},{type:"meta",label:"👨‍🔧 Technician",value:me.name},
+    {type:"sp"},{type:"sec",label:"🔹 TODAY'S PERFORMANCE"},
+    {label:"👨‍🔧 Local Repair",value:pair(day,"lr")},{label:"📲 Service Order",value:pair(day,"so")},{label:"🚪 Doorstep Repair",value:pair(day,"dr")},
+    {label:"📦 Total BB",value:String(num(day,"bbQ"))},{label:"⭐ Google Review",value:String(num(day,"grQ"))},
+    {type:"tot",label:"💰 Total Sale",value:tot(day,["lr","so","dr"])},
+    {type:"sp"},{type:"sec",label:"📆 MTD – "+mTitle},
+    {label:"📱 Repair",value:pair(mtd,"lr")},{label:"👨‍🔧 Doorstep Repair",value:pair(mtd,"dr")},{label:"📲 Service Order",value:pair(mtd,"so")},
+    {label:"🎧 Accessories",value:pair(mtd,"acc")},{label:"🛡️ ADLD",value:pair(mtd,"adld")},{label:"⭐ Google Review",value:String(num(mtd,"grQ"))},
+    {type:"tot",label:"💰 MTD Total",value:tot(mtd,["lr","dr","so","acc","adld"])}
+  ];
+  const csvRows=[["Section","Item","Today","MTD"],["Meta","Date",dd+"-"+m+"-"+y,""],["Meta","Store",homeName,""],["Meta","Technician",me.name,""],
+    ["Perf","Local Repair",pair(day,"lr"),pair(mtd,"lr")],["Perf","Doorstep Repair",pair(day,"dr"),pair(mtd,"dr")],["Perf","Service Order",pair(day,"so"),pair(mtd,"so")],
+    ["Perf","Accessories",pair(day,"acc"),pair(mtd,"acc")],["Perf","ADLD",pair(day,"adld"),pair(mtd,"adld")],["Perf","Total BB",num(day,"bbQ"),num(mtd,"bbQ")],
+    ["Perf","Google Review",num(day,"grQ"),num(mtd,"grQ")],["Total","Total",tot(day,["lr","so","dr"]),tot(mtd,["lr","dr","so","acc","adld"])]];
+  await showReport(text,"Technician Report",rows,csvRows);
+}
+async function genReport(days,label){
+  const date=$("rd").value;if(!date)return;
+  const month=date.slice(0,7),up=Object.keys(days).filter(d=>d.startsWith(month)&&d<=date);
+  const day=sumDays(days,[date]),mtd=sumDays(days,up),L="━━━━━━━━━━━━━━━━━━",[y,m,dd]=date.split("-");
+  const mTitle=new Date(date+"T00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"});
+  const whoLabel=ROLE[me.role]+" Name";
+  const mtdLabel=c=>c[3].replace("🟢 PP+Omni","🟡 PP Sale");
+  const text=[
+    "📅 Date : "+dd+"-"+m+"-"+y,
+    "🏬 "+whoLabel+" : "+me.name,
+    "Store Name : "+label,L,
+    "🔹 TODAY'S PERFORMANCE",L,
+    ...C.map(c=>c[3]+" : "+val(day,c)),"⭐ Google Review : "+num(day,"grQ"),L,
+    "💰 *Total Sale* : "+money(day),L,"",
+    "📆 *MTD – "+mTitle+"*",L,
+    ...C.map(c=>mtdLabel(c)+" : "+val(mtd,c)),"⭐ Google Review : "+num(mtd,"grQ"),L,
+    "💰 *MTD Total* : "+money(mtd),L
+  ].join("\n");
+  const rows=[
+    {type:"meta",label:"📅 Date",value:dd+"-"+m+"-"+y},{type:"meta",label:"🏬 "+whoLabel,value:me.name},{type:"meta",label:"Store Name",value:label},
+    {type:"sp"},{type:"sec",label:"🔹 TODAY'S PERFORMANCE"},
+    ...C.map(c=>({label:c[3],value:val(day,c)})),{label:"⭐ Google Review",value:String(num(day,"grQ"))},
+    {type:"tot",label:"💰 Total Sale",value:String(money(day))},
+    {type:"sp"},{type:"sec",label:"📆 MTD – "+mTitle},
+    ...C.map(c=>({label:mtdLabel(c),value:val(mtd,c)})),{label:"⭐ Google Review",value:String(num(mtd,"grQ"))},
+    {type:"tot",label:"💰 MTD Total",value:String(money(mtd))}
+  ];
+  const csvRows=[["Item","Today Qty","Today Amount","MTD Qty","MTD Amount"],
+    ...C.map(c=>[c[1],iq(day,c[0]+"Q"),c[2]?iq(day,c[0]+"A"):"",iq(mtd,c[0]+"Q"),c[2]?iq(mtd,c[0]+"A"):""]),
+    ["Google Review",num(day,"grQ"),"",num(mtd,"grQ"),""],["TOTAL",pieces(day),money(day),pieces(mtd),money(mtd)]];
+  await showReport(text,"Sales Report",rows,csvRows);
+}
+$("rd").max=key(new Date());$("rd").value=sel;
+$("rd").onchange=()=>{$("out").hidden=true};
+$("wd").onclick=async()=>{
+  const d=$("rd").value;if(!d){toast("Pehle date chunein.");return}
+  $("wd").className="p";$("trep").className="soft";
+  $("wd").disabled=true;
+  try{
+    if(d.slice(0,7)+"-01"<from){$("wd").textContent="Load ho raha…";await need(d)}
+    if(!myDays[d]){toast("Is date ki sales pehle Daily Entry mein Save karein.");return}
+    await(me.role==="TECH"?techReport():genReport(myDays,homeName,false));
+  }finally{$("wd").disabled=false;$("wd").textContent="Meri report"}
+};
+$("trep").onclick=async()=>{
+  const d=$("rd").value;if(!d){toast("Pehle date chunein.");return}
+  $("trep").className="p";$("wd").className="soft";
+  $("trep").disabled=true;
+  try{
+    if(d.slice(0,7)+"-01"<from){$("trep").textContent="Load ho raha…";await need(d)}
+    const all=merged();if(!all[d]){toast("Is date ki koi team entry nahi hai.");return}
+    await genReport(all,storeName+" (Poori Team)",true);
+  }finally{$("trep").disabled=false;$("trep").textContent="Poori store ki report"}
+};
+$("shi").onclick=async()=>{
+  if(!blob){toast("Image abhi ban rahi hai, 1 second baad try karein.");return}
+  const name="sales-report-"+$("rd").value+".png",file=new File([blob],name,{type:"image/png"});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
+  const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+};
+$("csvBtn").onclick=()=>{
+  if(!lastReport)return;
+  const csv=lastReport.csvRows.map(r=>r.map(csvCell).join(",")).join("\n");
+  downloadFile("\uFEFF"+csv,"sales-report-"+lastReport.date+".csv","text/csv;charset=utf-8");
+};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("txt").value);toast("✅ Report text copy ho gaya")}catch{$("txt").select();toast("Select ho gaya — Ctrl+C dabayein")}};
+
+async function askShare(){
+  $("rd").value=sel;
+  if(me.role==="TECH")await techReport();else await genReport(myDays,homeName,false);
+  $("mpic").src=$("pic").src;$("pop").classList.add("on");
+}
 $("mshare").onclick=()=>$("shi").onclick();
 $("mlater").onclick=()=>$("pop").classList.remove("on");
 
-// ---------- targets ----------
-function tfields(values,disabled,prefix){return C.map(([k,l,hasA])=>{const r=add(el("div",null,"fr"),el("span",l));
- for(const s of hasA?["Q","A"]:["Q"]){const i=el("input");i.type="number";i.min="0";i.step=s==="Q"?"1":"any";i.inputMode="decimal";i.placeholder=s==="Q"?"Pieces":"₹ Amount";i.dataset.k=k+s;i.id=prefix+k+s;i.setAttribute("aria-label",l+" "+i.placeholder);i.value=values?.[k+s]||"";i.disabled=disabled;i.oninput=()=>tdirty=true;r.append(i)}return r})}
-const read=f=>Object.fromEntries([...f.querySelectorAll("input[data-k]")].map(i=>[i.dataset.k,Number(i.value)||0]));
-const saveTg=async d=>{try{await setDoc(doc(db,"stores",sid,"targets",mk()),{store:tg.store||{},alloc:tg.alloc||{},...d});tdirty=false;toast("✅ Target save ho gaya");render()}catch(e){say(e)}};
+// ---------- Targets ----------
+function tfields(values,disabled,prefix){
+  return C.map(([k,l,hasA])=>{
+    const r=add(el("div",null,"fr"),el("span",l));
+    for(const s of hasA?["Q","A"]:["Q"]){
+      const i=el("input");i.type="number";i.min="0";i.step=s==="Q"?"1":"any";i.inputMode="decimal";
+      i.placeholder=s==="Q"?"Pcs":"₹";i.dataset.k=k+s;i.id=prefix+k+s;
+      i.setAttribute("aria-label",l+" "+i.placeholder);i.value=values?.[k+s]||"";
+      i.disabled=disabled;i.oninput=()=>tdirty=true;r.append(i);
+    }
+    return r;
+  });
+}
+const read=f=>Object.fromEntries([...f.querySelectorAll("input[data-k]")].map(i=>[i.dataset.k,Math.max(0,Number(i.value)||0)]));
+async function saveTgField(data,mergeFields){
+  const ref=doc(db,"stores",sid,"targets",mk());
+  try{
+    await setDoc(ref,data,{mergeFields});
+    tdirty=false;toast("✅ Target save ho gaya");render();
+  }catch(e){say(e)}
+}
 function targets(){
- if(tdirty)return;const box=pg("targets"),ro=!canEdit(),team=approved().filter(([,m])=>m.role!=="SM");
- if(!team.some(([i])=>i===alloc))alloc=team[0]?.[0]||"";
- const sf=add(el("form"),...tfields(tg.store,ro,"s-"));if(!ro){sf.append(el("button","Store target save karein","p full"));sf.onsubmit=e=>{e.preventDefault();saveTg({store:read(sf)})}}
- const out=[card("1. Store ka target",el("p",ro?"Target sirf SM set karta hai.":"Target baad mein bhi bhar sakte hain.","mut"),sf)];
- if(!team.length)out.push(card("2. Target baantein",el("p","Abhi koi approved BP ya Technician nahi hai.","mut")));
- else{const pickM=el("select");pickM.setAttribute("aria-label","Kisko");pickM.replaceChildren(...team.map(([i,m])=>new Option(m.name+" ("+ROLE[m.role]+")",i)));pickM.value=alloc;pickM.onchange=()=>{alloc=pickM.value;tdirty=false;render()};
-  const af=add(el("form"),...tfields(tg.alloc?.[alloc],ro,"a-"));
-  if(!ro){af.append(el("button","Is bande ka target save karein","p full"));af.onsubmit=e=>{e.preventDefault();saveTg({alloc:{...tg.alloc,[alloc]:read(af)}})};
-   const eq=el("button","Sab mein barabar baant do","full");eq.type="button";eq.onclick=()=>{if(eq.dataset.ok!=="1"){eq.dataset.ok="1";eq.textContent="Pakka? Purana bantwara badal jayega";return}
-    const a={};team.forEach(([i],n)=>{a[i]={};for(const k of ids){const total=Math.round(num(tg.store,k)),base=Math.floor(total/team.length);a[i][k]=base+(n<total%team.length?1:0)}});saveTg({alloc:a})};af.append(eq)}
-  const left=ids.map(k=>[k,num(tg.store,k)-team.reduce((s,[i])=>s+num(tg.alloc?.[i],k),0)]),L=Object.fromEntries(left);
-  out.push(card("2. Target baantein",pickM,af),card("Baantna baaki",...C.map(c=>{const txt=[L[c[0]+"Q"],c[2]?L[c[0]+"A"]:0].map((v,n)=>(v<0?"zyada ":"")+(n?rs(Math.abs(v)):Math.abs(v)+" pcs"));return add(el("div",null,"line"),el("span",c[1]),el("b",c[2]?txt.join(" · "):txt[0]))})))}
- box.replaceChildren(...out)}
+  if(tdirty)return;
+  const box=pg("targets"),ro=!canEdit(),team=approved().filter(([,m])=>m.role!=="SM");
+  if(!team.some(([i])=>i===alloc))alloc=team[0]?.[0]||"";
+  const sf=add(el("form"),el("div",null,"fr-head"),...tfields(tg.store,ro,"s-"));
+  sf.firstChild.append(el("span","Item"),el("span","Pieces"),el("span","₹ Amount"));
+  if(!ro){
+    sf.append(el("button","Store target save karein","p full"));
+    sf.onsubmit=e=>{e.preventDefault();saveTgField({store:read(sf)},["store"])};
+  }
+  const out=[card("1. Store ka Target",monthLabel(view),el("p",ro?"Target sirf SM set karta hai.":"Item-wise target OPTIONAL hai — jitna set karna ho bharein.","mut small"),sf)];
+  if(!team.length){
+    out.push(card("2. Target Baantein",null,el("p","Abhi koi approved BP ya Technician nahi hai.","mut")));
+  }else{
+    const pickM=el("select");pickM.setAttribute("aria-label","Kisko target dein");
+    pickM.replaceChildren(...team.map(([i,m])=>new Option(m.name+" ("+ROLE[m.role]+")",i)));
+    pickM.value=alloc;pickM.onchange=()=>{alloc=pickM.value;tdirty=false;render()};
+    const af=add(el("form"),el("div",null,"fr-head"),...tfields(tg.alloc?.[alloc],ro,"a-"));
+    af.firstChild.append(el("span","Item"),el("span","Pieces"),el("span","₹ Amount"));
+    if(!ro){
+      af.append(el("button","Is member ka target save karein","p full"));
+      af.onsubmit=e=>{e.preventDefault();saveTgField({alloc:{[alloc]:read(af)}},["alloc."+alloc])};
+      const eq=el("button","Sab mein barabar baant do","soft full");eq.type="button";
+      eq.onclick=async()=>{
+        if(!await askConfirm("Barabar baant dein?","Store target "+team.length+" approved members mein barabar divide ho jayega. Purana bantwara badal jayega.","Haan, baant dein"))return;
+        const a={};
+        team.forEach(([i],n)=>{a[i]={};for(const k of ids){const total=Math.round(num(tg.store,k)),base=Math.floor(total/team.length);a[i][k]=base+(n<total%team.length?1:0)}});
+        saveTgField({alloc:a},["alloc"]);
+      };
+      af.append(eq);
+    }
+    const left=ids.map(k=>[k,num(tg.store,k)-team.reduce((s,[i])=>s+num(tg.alloc?.[i],k),0)]),L=Object.fromEntries(left);
+    out.push(
+      card("2. Target Baantein",team.length+" members",pickM,af),
+      card("3. Baantna Baaki",null,...C.map(c=>{
+        const display=c[2]?((L[c[0]+"Q"]<0?"zyada ":"")+Math.abs(L[c[0]+"Q"])+" pcs · "+(L[c[0]+"A"]<0?"zyada ":"")+rs(Math.abs(L[c[0]+"A"]))):((L[c[0]+"Q"]<0?"zyada ":"")+Math.abs(L[c[0]+"Q"])+" pcs");
+        return add(el("div",null,"line"),el("span",c[1]),el("b",display));
+      }))
+    );
+  }
+  box.replaceChildren(...out);
+}
 
-// ---------- team ----------
+// ---------- Team ----------
 function team(){
- const box=pg("team"),manage=canEdit(),list=Object.entries(members).filter(([,m])=>["approved","pending"].includes(m.status)).sort((a,b)=>(a[1].status==="pending"?0:1)-(b[1].status==="pending"?0:1));
- box.replaceChildren(card(storeName,...list.map(([i,m])=>{const av=el("div",null,"av s");avatar(av,m);
-  const info=add(el("div"),el("b",m.name),el("div",ROLE[m.role]+" · "+m.mobile+(m.status==="pending"?" · 🕒 naya request":""),"mut"));
-  const btn=(t,fn,ask,cls="")=>{const b=el("button",t,cls);b.onclick=async()=>{if(ask&&b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=ask;return}try{await fn()}catch(e){say(e)}};return b};
-  if(manage&&m.role!=="SM"){const acts=el("div",null,"row");
-   if(m.status==="pending")acts.append(btn("Approve",()=>updateDoc(doc(db,"users",i),{status:"approved"}),"","p"));
-   acts.append(btn("🗑️ Delete",async()=>{await deleteDoc(doc(db,"users",i));toast("Team se delete ho gaya")},"Pakka delete?"));
-   if(m.status==="approved"&&m.role==="BP")acts.append(btn("⬆️ SM banayein",async()=>{const b=writeBatch(db);
-     b.update(doc(db,"stores",home),{smUid:i,smName:m.name});b.update(doc(db,"users",i),{role:"SM",smSince:key(new Date())});b.update(doc(db,"users",uid),{status:"waiting"});await b.commit()},"Pakka? Aapki SM power chali jayegi"));
-   info.append(acts)}
-  return add(el("div",null,"mem"),av,info)})))}
+  const box=pg("team"),manage=canEdit();
+  const list=Object.entries(members).filter(([,m])=>["approved","pending"].includes(m.status))
+    .sort((a,b)=>(a[1].status==="pending"?0:1)-(b[1].status==="pending"?0:1));
+  const pendingCount=list.filter(([,m])=>m.status==="pending").length;
+  box.replaceChildren(card(storeName,pendingCount?pendingCount+" pending":list.length+" members",
+    ...(list.length?list.map(([i,m])=>{
+      const av=el("div",null,"av s");avatar(av,m);
+      const tel=el("a",m.mobile);tel.href="tel:"+m.mobile;
+      const meta=el("div",null,"mut small");meta.append(ROLE[m.role]+" · ",tel);
+      const top=el("div",null,"row auto");top.style.gap="6px";
+      top.append(el("b",m.name),el("span",m.status==="pending"?"Pending":"Active",m.status==="pending"?"badge warn":"badge ok"));
+      const info=add(el("div",null,"mem-body"),top,meta);
+      if(manage&&m.role!=="SM"){
+        const acts=el("div",null,"row wrap");
+        if(m.status==="pending"){
+          const ap=el("button","Approve","p sm");ap.onclick=async()=>{try{await updateDoc(doc(db,"users",i),{status:"approved"});toast("✅ "+m.name+" approve ho gaye")}catch(e){say(e)}};
+          const rj=el("button","Reject","danger sm");rj.onclick=async()=>{
+            if(!await askConfirm("Request reject karein?",m.name+" ki join request mana ho jayegi.","Reject karein",true))return;
+            try{await updateDoc(doc(db,"users",i),{status:"rejected"});toast("Request reject kar di gayi.")}catch(e){say(e)}
+          };
+          acts.append(ap,rj);
+        }else{
+          if(m.role==="BP"){
+            const pr=el("button","⬆️ SM banayein","soft sm");pr.onclick=async()=>{
+              if(!await askConfirm("SM transfer karein?",m.name+" naye SM ban jayenge aur aap Super Admin ke intezaar (waiting) mein chale jayenge. Iske baad aapki purani BP sales store total se hat jayengi.","Haan, transfer karein",true))return;
+              try{
+                const b=writeBatch(db);
+                b.update(doc(db,"stores",home),{smUid:i,smName:m.name});
+                b.update(doc(db,"users",i),{role:"SM",smSince:key(new Date())});
+                b.update(doc(db,"users",uid),{status:"waiting"});
+                await b.commit();
+              }catch(e){say(e)}
+            };
+            acts.append(pr);
+          }
+          const dl=el("button","🗑️ Hatayein","danger sm");dl.onclick=async()=>{
+            if(!await askConfirm("Team se hatayein?",m.name+" ko store se delete kar dein? Unki sales store total se hat jayengi.","Delete karein",true))return;
+            try{await deleteDoc(doc(db,"users",i));toast("Team se delete ho gaya.")}catch(e){say(e)}
+          };
+          acts.append(dl);
+        }
+        info.append(acts);
+      }
+      return add(el("div",null,"mem"),av,info);
+    }):[el("p","Abhi team mein koi member nahi hai.","mut")])
+  ));
+}
 
-// ---------- reminders ----------
-function alerts(){const list=missing().reverse();
- pg("alerts").replaceChildren(card("🔔 Report fill karo",...(list.length?list.map(d=>{const b=el("button",nice(d)+" ki report baaki hai →","full");b.onclick=()=>openDay(d);return b}):[el("p","Sab bhara hua hai 🎉 Koi reminder nahi.")])))}
+// ---------- Reminders ----------
+function alerts(){
+  const list=missing().reverse();
+  pg("alerts").replaceChildren(card("🔔 Missing Reports",list.length?list.length+" baaki":"All clear",
+    ...(list.length?list.map(d=>{const b=el("button",nice(d)+" ki report baaki hai →","full");b.onclick=()=>openDay(d);return b}):[el("p","Sab bhara hua hai 🎉 Koi reminder nahi.","mut")])
+  ));
+}
 
-// ---------- feedback ----------
-let fbList=null,fbVideo;
+// ---------- Feedback ----------
+let fbList=null,fbVideo=null;
 const when=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
-const shot=f=>new Promise((ok,no)=>{if(!f){ok("");return}const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.6))};img.onerror=no;img.src=url});
-function fbItem(f){const k=[el("div",when(f.at)+" · "+(f.status==="done"?"✅ Theek ho gaya":"🕒 Dekhna baaki"),"mut"),el("p",f.text)];
- if(f.image?.startsWith("data:image/")){const i=el("img");i.src=f.image;i.alt="Screenshot";i.style.cssText="max-width:100%;border-radius:12px";k.push(add(el("details"),el("summary","Screenshot dekhein","mut"),i))}
- if(f.video)k.push(el("div","🎥 Video WhatsApp par maangein/dekhein","mut"));return k}
-async function loadMine(){try{const s=await getDocs(query(collection(db,"feedback"),where("uid","==",uid)));fbList=s.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);feedback()}catch(e){say(e)}}
-function feedback(){if(!fbList){fbList=[];loadMine();return}$("fbl").replaceChildren(...fbList.map(f=>add(el("div",null,"card"),...fbItem(f))))}
-$("fbf").onsubmit=async ev=>{ev.preventDefault();const btn=ev.submitter;btn.disabled=true;
- try{const image=await shot($("fbi").files[0]).catch(()=>{throw{code:"screenshot nahi khula"}});fbVideo=$("fbv").files[0];
-  await setDoc(doc(db,"feedback",Date.now().toString(36)+Math.random().toString(36).slice(2,8)),{uid,name:me.name,role:me.role,store:homeName,text:$("fbt").value.trim(),image,video:!!fbVideo,status:"open",at:Date.now()});
-  $("fbf").reset();$("fbsv").hidden=!fbVideo;toast("✅ Feedback bhej diya");loadMine()}catch(e){say(e)}btn.disabled=false};
-$("fbsv").onclick=async()=>{try{if(navigator.canShare?.({files:[fbVideo]})){await navigator.share({files:[fbVideo],text:"Sales Diary feedback video - "+me.name+", "+homeName});return}}catch(e){if(e.name==="AbortError")return}toast("WhatsApp kholkar video khud bhej dein.")};
+const shot=f=>new Promise((ok,no)=>{
+  if(!f){ok("");return}
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    let maxD=1100,q=0.65,out="";
+    // 700,000 char Firestore rule limit ke andar fit karne ke liye auto-compress
+    for(let tries=0;tries<5;tries++){
+      const k=Math.min(1,maxD/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL("image/jpeg",q);
+      if(out.length<650000)break;
+      maxD=Math.round(maxD*0.78);q=Math.max(0.35,q-0.1);
+    }
+    if(out.length>=690000){no({userMsg:"Screenshot bahut bada hai. Chhoti image chunein."});return}
+    ok(out);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);no({userMsg:"Screenshot file nahi khuli."})};
+  img.src=url;
+});
+function fbItem(f){
+  const head=el("div",null,"row auto");head.style.justifyContent="space-between";head.style.marginBottom="6px";
+  head.append(el("span",when(f.at),"mut small"),el("span",f.status==="done"?"Theek ho gaya":"Pending",f.status==="done"?"badge ok":"badge warn"));
+  const k=[head,el("p",f.text)];
+  if(isImgData(f.image)){
+    const i=el("img");i.src=f.image;i.alt="Screenshot";i.style.cssText="max-width:100%;border-radius:12px;border:1px solid var(--line)";
+    k.push(add(el("details"),el("summary","Screenshot dekhein"),i));
+  }
+  if(f.video)k.push(el("div","🎥 Video attached (WhatsApp par share hua)","mut small"));
+  return k;
+}
+async function loadMine(){
+  try{
+    const s=await getDocs(query(collection(db,"feedback"),where("uid","==",uid)));
+    fbList=s.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);feedback();
+  }catch(e){fbList=null;say(e)}
+}
+function feedback(){
+  if(!fbList){fbList=[];loadMine();return}
+  $("fbl").replaceChildren(...(fbList.length?fbList.map(f=>add(el("div",null,"card"),...fbItem(f))):[card("Mere Feedback",null,el("p","Abhi koi feedback nahi bheja hai.","mut"))]));
+}
+$("fbf").onsubmit=async ev=>{
+  ev.preventDefault();const btn=ev.submitter;if(btn)btn.disabled=true;
+  try{
+    const image=await shot($("fbi").files[0]);fbVideo=$("fbv").files[0]||null;
+    const text=$("fbt").value.trim();if(!text)throw{userMsg:"Apna message likhein."};
+    await setDoc(doc(db,"feedback",Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
+      {uid,name:me.name,role:me.role,store:homeName,text,image,video:!!fbVideo,status:"open",at:Date.now()});
+    $("fbf").reset();$("fbsv").hidden=!fbVideo;toast("✅ Feedback bhej diya");loadMine();
+  }catch(e){say(e)}finally{if(btn)btn.disabled=false}
+};
+$("fbsv").onclick=async()=>{
+  if(!fbVideo)return;
+  try{if(navigator.canShare?.({files:[fbVideo]})){await navigator.share({files:[fbVideo],text:"Sales Diary feedback video - "+me.name+", "+homeName});return}}
+  catch(e){if(e.name==="AbortError")return}
+  window.open("https://wa.me/?text="+encodeURIComponent("Sales Diary feedback video - "+me.name+", "+homeName),"_blank","noopener");
+  toast("WhatsApp khul gaya — video attach karke bhej dein.");
+};
 
-// ---------- profile ----------
-let photo;
-function profileUI(reset){avatar($("dav"),me);avatar($("pav"),me);$("dname").textContent=me.name;$("drole").textContent=ROLE[me.role]+" · "+homeName;
- if(reset){$("pn").value=me.name;$("pm").value=me.mobile;photo=me.photo}
- $("pinfo").textContent="Role: "+ROLE[me.role]+" · Email: "+(auth.currentUser.email||"");$("ntg").hidden=false}
-$("ph").onchange=()=>{const f=$("ph").files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
- img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(img.width,img.height);c.width=c.height=160;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);photo=c.toDataURL("image/jpeg",.7);avatar($("pav"),{name:me.name,photo});URL.revokeObjectURL(url);toast("Photo lagane ke liye Save dabayein")};
- img.onerror=()=>toast("Ye photo nahi khuli, doosri chunein.");img.src=url};
-$("prf").onsubmit=async ev=>{ev.preventDefault();const d={name:$("pn").value.trim(),mobile:$("pm").value.trim()};if(photo)d.photo=photo;
- try{await updateDoc(doc(db,"users",uid),d);if(me.role==="SM")await updateDoc(doc(db,"stores",home),{smName:d.name});toast("✅ Profile save ho gayi")}catch(e){say(e)}};
-$("emf").onsubmit=async ev=>{ev.preventDefault();try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("ep").value));await verifyBeforeUpdateEmail(auth.currentUser,$("ne").value.trim());$("emf").reset();toast("Naye email par link gaya hai. Use dabakar naye email se login karein.")}catch(e){say(e)}};
-$("pwf").onsubmit=async ev=>{ev.preventDefault();try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("op").value));await updatePassword(auth.currentUser,$("np").value);$("pwf").reset();toast("✅ Password badal gaya")}catch(e){say(e)}};
+// ---------- Profile ----------
+let photo="",photoChanged=false;
+function profileUI(reset){
+  avatar($("dav"),me);avatar($("pav"),me);
+  $("dname").textContent=me.name;$("drole").textContent=ROLE[me.role]+" · "+homeName;
+  if(reset){$("pn").value=me.name;$("pm").value=me.mobile;photo=me.photo||"";photoChanged=false}
+  $("pinfo").textContent="Role: "+ROLE[me.role]+" · Store: "+homeName+" · Email: "+(auth.currentUser.email||"");
+}
+$("ph").onchange=()=>{
+  const f=$("ph").files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    const c=document.createElement("canvas"),s=Math.min(img.width,img.height);
+    c.width=c.height=160;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);
+    let data=c.toDataURL("image/jpeg",.7);
+    if(data.length>=58000)data=c.toDataURL("image/jpeg",.5);
+    if(data.length>=58000){toast("Photo bahut badi hai, doosri chunein.");return}
+    photo=data;photoChanged=true;avatar($("pav"),{name:me.name,photo});toast("Photo lagane ke liye Save dabayein");
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("Ye photo nahi khuli, doosri chunein.")};
+  img.src=url;
+};
+$("prf").onsubmit=async ev=>{
+  ev.preventDefault();
+  const name=$("pn").value.trim(),mobile=$("pm").value.trim();
+  if(!name){toast("Naam likhein.");return}
+  if(!/^[0-9]{10}$/.test(mobile)){toast("10 digit mobile number likhein.");return}
+  const d={name,mobile};if(photoChanged&&photo)d.photo=photo;
+  const btn=ev.submitter;if(btn)btn.disabled=true;
+  try{
+    if(me.role==="SM"){
+      const b=writeBatch(db);b.update(doc(db,"users",uid),d);b.update(doc(db,"stores",home),{smName:name});await b.commit();
+    }else await updateDoc(doc(db,"users",uid),d);
+    photoChanged=false;toast("✅ Profile save ho gayi");
+  }catch(e){say(e)}finally{if(btn)btn.disabled=false}
+};
+$("emf").onsubmit=async ev=>{
+  ev.preventDefault();
+  try{
+    await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("ep").value));
+    await verifyBeforeUpdateEmail(auth.currentUser,$("ne").value.trim());
+    $("emf").reset();toast("Naye email par link gaya hai. Verify karke dobara login karein.");
+  }catch(e){say(e)}
+};
+$("pwf").onsubmit=async ev=>{
+  ev.preventDefault();
+  try{
+    await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,$("op").value));
+    await updatePassword(auth.currentUser,$("np").value);
+    $("pwf").reset();toast("✅ Password badal gaya");
+  }catch(e){say(e)}
+};
 
 // ---------- Super Admin ----------
-const A={stores:{},users:{},targets:{},tab:"over",open:"",date:key(new Date()),q:""};
+const A={stores:{},users:{},targets:{},fb:[],tab:"over",open:"",date:key(new Date()),month:"",q:"",statusFilter:"all",loadedAll:false};
 async function startAdmin(){
- gate("","");$("gate").hidden=true;$("admin").hidden=false;$("ad").value=A.date;
- welcome({name:"Super Admin"},"Poora control");
- $("ad").onchange=()=>{if($("ad").value){A.date=$("ad").value;loadAdmin()}};
- $("areload").onclick=loadAdmin;
- document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;A.open="";drawAdmin()});
- await loadAdmin();
+  gate("","");$("gate").hidden=true;$("admin").hidden=false;$("ad").value=A.date;
+  welcome({name:"Super Admin"},"Poora control");
+  $("ad").onchange=()=>{
+    const v=$("ad").value;if(!v)return;
+    A.date=v;
+    // Sirf mahina badalne par Firestore se naya data fetch karein!
+    if(v.slice(0,7)!==A.month)loadAdmin(false);else drawAdmin();
+  };
+  $("areload").onclick=()=>loadAdmin(true);
+  $("acsv").onclick=exportAdminCsv;
+  document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;A.open="";drawAdmin()});
+  await loadAdmin(true);
 }
-async function loadAdmin(){
- $("abody").replaceChildren(el("p","Data load ho raha hai…","mut"));
- try{const [s,u]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users"))]);
-  A.fb=(await getDocs(collection(db,"feedback"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);A.stores=Object.fromEntries(s.docs.filter(d=>d.data().name).map(d=>[d.id,d.data()]));A.users=Object.fromEntries(u.docs.map(d=>[d.id,d.data()]));
-  await Promise.all([...Object.entries(A.users).map(async([i,x])=>{const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",A.date.slice(0,7)+"-01"),where(documentId(),"<=",A.date.slice(0,7)+"-31")));x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]))}),
-   ...Object.keys(A.stores).map(async i=>{const t=await getDoc(doc(db,"stores",i,"targets",A.date.slice(0,7)));A.targets[i]=t.exists()?t.data():{}})]);
-  drawAdmin()}catch(e){say(e);$("abody").replaceChildren(el("p","Data load nahi hua. Rules Publish hue hain?","mut"))}
+async function loadAdmin(full=true){
+  const targetM=A.date.slice(0,7);
+  $("abody").replaceChildren(el("p","Data load ho raha hai…","mut full-span"));
+  try{
+    if(full||!A.loadedAll){
+      const [s,u,f]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users")),getDocs(collection(db,"feedback"))]);
+      A.stores=Object.fromEntries(s.docs.filter(d=>d.data().name).map(d=>[d.id,d.data()]));
+      A.users=Object.fromEntries(u.docs.map(d=>[d.id,{...d.data(),days:{}}]));
+      A.fb=f.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
+      A.loadedAll=true;
+    }
+    A.targets={};
+    await Promise.all([
+      ...Object.entries(A.users).map(async([i,x])=>{
+        const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",targetM+"-01"),where(documentId(),"<=",targetM+"-31")));
+        x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));
+      }),
+      ...Object.keys(A.stores).map(async i=>{
+        const t=await getDoc(doc(db,"stores",i,"targets",targetM));
+        A.targets[i]=t.exists()?t.data():{};
+      })
+    ]);
+    A.month=targetM;drawAdmin();
+  }catch(e){say(e);$("abody").replaceChildren(el("p","Data load nahi hua. Rules Publish hue hain?","mut full-span"))}
 }
-const upper=sid=>(A.stores[sid]?.name||sid).toUpperCase();
-const people=sid=>Object.entries(A.users).filter(([,x])=>x.storeId===sid&&x.status==="approved");
-const monthOf=x=>sumDays(x.days,Object.keys(x.days).filter(d=>d.startsWith(A.date.slice(0,7))&&counts(x,d)));
-const dayOf=x=>sumDays(x.days,counts(x,A.date)?[A.date]:[]);
-const total=list=>list.reduce((t,o)=>{for(const k of ids)t[k]=num(t,k)+num(o,k);return t},{});
+const upper=s=>(A.stores[s]?.name||s||"–").toUpperCase();
+const people=s=>Object.entries(A.users).filter(([,x])=>x.storeId===s&&x.status==="approved");
+const monthOf=x=>sumDays(x.days||{},Object.keys(x.days||{}).filter(d=>d.startsWith(A.date.slice(0,7))&&counts(x,d)));
+const dayOf=x=>sumDays(x.days||{},counts(x,A.date)?[A.date]:[]);
+const totalObj=list=>list.reduce((t,o)=>{for(const k of ids)t[k]=num(t,k)+num(o,k);return t},{});
 const line=(a,b)=>add(el("div",null,"line"),el("span",a),el("b",b));
-const sure=(text,fn,cls="")=>{const b=el("button",text,cls);b.type="button";b.onclick=async()=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Pakka?";return}b.disabled=true;try{await fn();toast("✅ Ho gaya");await loadAdmin()}catch(e){say(e);b.disabled=false}};return b};
-// client se asli storage nahi padhi ja sakti, isliye andaza
-const FREE=1024**3;
+const chunkCommit=async ops=>{
+  for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(fn=>fn(b));await b.commit()}
+};
+const confirmBtn=(text,title,msg,fn,cls="sm",danger=false)=>{
+  const b=el("button",text,cls);b.type="button";
+  b.onclick=async()=>{
+    if(!await askConfirm(title,msg,danger?"Haan, delete/proceed":"Confirm",danger))return;
+    b.disabled=true;try{await fn();toast("✅ Ho gaya");await loadAdmin(true)}catch(e){say(e);b.disabled=false}
+  };
+  return b;
+};
+function exportAdminCsv(){
+  const sids=Object.keys(A.stores);
+  const rows=[["Store","SM","Active Members","Day Sales","Month Sales","Month Target","Pieces","Google Reviews"]];
+  for(const s of sids){
+    const ppl=people(s),m=totalObj(ppl.map(([,x])=>monthOf(x))),d=totalObj(ppl.map(([,x])=>dayOf(x))),t=money(A.targets[s]?.store||{});
+    rows.push([upper(s),A.stores[s]?.smName||"",ppl.length,money(d),money(m),t,pieces(m),num(m,"grQ")]);
+  }
+  downloadFile("\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\n"),"sales-diary-admin-"+A.date+".csv","text/csv;charset=utf-8");
+}
 const bytes=o=>new Blob([JSON.stringify(o)]).size;
 function storageCard(){
- const fbB=A.fb.reduce((s,f)=>s+bytes(f),0)*1.2,userB=Object.values(A.users).reduce((s,x)=>s+bytes({...x,days:0}),0)*1.5;
- const dayB=Object.values(A.users).reduce((s,x)=>s+Math.max(1,Math.ceil((Date.now()-new Date(x.since||"2026-12-01"))/864e5))*2000,0);
- const used=fbB+userB+dayB,pc=used/FREE*100,mb=n=>(n/1048576).toFixed(1)+" MB";
- const tr=el("div",null,"track"),i=el("i");i.style.width=Math.max(1,Math.min(100,pc))+"%";if(pc>=70)i.style.background="var(--bad)";tr.append(i);
- const c=card("💾 Storage (andaza)",line(mb(used)+" / 1024 MB",pc.toFixed(1)+"%"),tr,line("Feedback + screenshot",mb(fbB)),line("Users + photo",mb(userB)),line("Sales data",mb(dayB)));
- if(pc>=70)c.append(el("p","⚠️ Storage bharne wali hai! Theek ho chuke feedback delete karein.","need"));
- c.append(el("p","Sahi number: Firebase console → Firestore → Usage.","mut"));return c}
+  const FREE=1024**3;
+  const fbB=A.fb.reduce((s,f)=>s+bytes(f),0);
+  const userB=Object.values(A.users).reduce((s,x)=>s+bytes({...x,days:0}),0);
+  const dayB=Object.values(A.users).reduce((s,x)=>s+bytes(x.days||{}),0);
+  const used=fbB+userB+dayB,pc=used/FREE*100,mb=n=>(n/1048576).toFixed(2)+" MB";
+  const tr=el("div",null,"track"),i=el("i");i.style.width=Math.max(1,Math.min(100,pc))+"%";if(pc>=70)i.style.background="var(--bad)";tr.append(i);
+  const c=card("💾 Storage (loaded data)",pc.toFixed(2)+"%",line(mb(used)+" / 1024 MB",mb(used)),tr,
+    line("Feedback + screenshot",mb(fbB)),line("Users + photo",mb(userB)),line("Sales ("+A.month+")",mb(dayB)),
+    el("p","Sirf loaded mahine ka size hai. Exact total: Firebase Console → Firestore → Usage.","mut small"));
+  if(pc>=70)c.append(el("p","⚠️ Storage zyada ho gayi hai! Purane feedback delete karein.","note warn"));
+  return c;
+}
 function drawAdmin(){
- document.querySelectorAll("#atabs button").forEach(b=>b.className=b.dataset.t===A.tab?"on":"");
- const box=$("abody"),out=[],sids=Object.keys(A.stores),users=Object.entries(A.users);
- if(A.tab==="over"&&!A.open){
-  const rows=sids.map(s=>({s,m:total(people(s).map(([,x])=>monthOf(x))),d:total(people(s).map(([,x])=>dayOf(x))),t:A.targets[s].store||{}})).sort((a,b)=>money(b.m)-money(a.m));
-  const count=r=>users.filter(([,x])=>x.role===r&&x.status==="approved").length;
-  out.push(storageCard(),add(el("div",null,"hero"),el("small","Sabhi stores · "+A.date.slice(0,7)),el("div",rs(rows.reduce((s,r)=>s+money(r.m),0)),"big"),el("small",nice(A.date)+": "+rs(rows.reduce((s,r)=>s+money(r.d),0)))),
-   card("Users",line("Stores",sids.length),line("SM",count("SM")),line("BP",count("BP")),line("Technician",count("TECH")),line("Approval baaki",users.filter(([,x])=>x.status==="pending").length),line("Admin ka faisla baaki",users.filter(([,x])=>x.status==="waiting").length)),
-   card("Store wise",pie(rows.map((r,n)=>[upper(r.s),money(r.m),C[n%C.length][4]]),sids.length+" stores"),...rows.map(r=>{const tm=money(r.t),b=el("button","Detail dekhein","full");b.onclick=()=>{A.open=r.s;drawAdmin();scrollTo(0,0)};
-    return add(el("div",null,"tg"),add(el("div"),el("b",upper(r.s)),line("Us din",rs(money(r.d))),bar("Mahina",money(r.m),tm,rs),el("div",tm?Math.floor(money(r.m)/tm*100)+"% target":"Target set nahi","mut"),b))})));
- }else if(A.tab==="over"){
-  const s=A.open,list=people(s),m=total(list.map(([,x])=>monthOf(x))),back=el("button","← Sabhi stores","full");back.onclick=()=>{A.open="";drawAdmin()};
-  const tf=el("form"),month=A.date.slice(0,7);
-  for(const [k,l,hasA] of C){const row=add(el("div",null,"fr"),el("span",l));for(const x of hasA?["Q","A"]:["Q"]){const i=el("input");i.type="number";i.min="0";i.step="any";i.placeholder=x==="Q"?"Pieces":"₹ Amount";i.setAttribute("aria-label",l+" "+i.placeholder);i.dataset.k=k+x;i.value=A.targets[s].store?.[k+x]||"";row.append(i)}tf.append(row)}
-  tf.append(el("button","Target save karein","p full"));tf.onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"stores",s,"targets",month),{store:read(tf),alloc:A.targets[s].alloc||{}});toast("✅ Target save ho gaya");await loadAdmin()}catch(x){say(x)}};
-  out.push(back,card(upper(s)+" · item wise target",...targetRows(m,A.targets[s].store||{},0)),card("Store target badlein ("+month+")",tf),
-   ...list.map(([i,x])=>{const mm=monthOf(x),d=dayOf(x),g=A.targets[s].alloc?.[i]||{};
-    return card(x.name+" · "+ROLE[x.role],line("Us din",rs(money(d))+" · "+pieces(d)+" pcs"),bar("Mahina",money(mm),money(g),rs),...C.map(c=>line(c[1],iq(mm,c[0]+"Q")+(num(g,c[0]+"Q")?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(mm,c[0]+"A"))+(num(g,c[0]+"A")?"/"+rs(num(g,c[0]+"A")):""):""))))}));
- }else if(A.tab==="stores"){
-  const f=el("form",null,"card"),inp=el("input");inp.placeholder="NAYE STORE KA NAAM";inp.required=true;inp.maxLength=60;inp.oninput=()=>inp.value=inp.value.toUpperCase();
-  f.append(el("h2","Store banayein"),inp,el("button","Banayein","p full"));
-  f.onsubmit=async e=>{e.preventDefault();const n=cleanName(inp.value),id=slug(n);if(!n)return;if(A.stores[id]){toast("Ye store pehle se hai.");return}try{await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});await loadAdmin()}catch(x){say(x)}};
-  out.push(f,...sids.map(s=>{const sm=A.users[A.stores[s].smUid],all=users.filter(([,x])=>x.storeId===s);
-   return card(upper(s),line("SM",sm?.name||"Koi SM nahi"),line("Log",all.length),sure("🗑️ Store delete karein",async()=>{const b=writeBatch(db);all.forEach(([i])=>b.delete(doc(db,"users",i)));
-    (await getDocs(collection(db,"stores",s,"targets"))).docs.forEach(t=>b.delete(doc(db,"stores",s,"targets",t.id)));b.delete(doc(db,"stores",s));await b.commit()},"full"))}));
- }else if(A.tab==="fb"){
-  const done=A.fb.filter(f=>f.status==="done");out.push(storageCard());
-  if(done.length)out.push(sure("🧹 Theek ho chuke "+done.length+" feedback delete karein",async()=>{for(const f of done)await deleteDoc(doc(db,"feedback",f.id))},"p full"));
-  out.push(...(A.fb.length?A.fb.map(f=>card(f.name+" · "+(ROLE[f.role]||f.role)+" · "+f.store,...fbItem(f),add(el("div",null,"row"),
-   sure(f.status==="done"?"Dobara kholein":"✅ Theek ho gaya",()=>updateDoc(doc(db,"feedback",f.id),{status:f.status==="done"?"open":"done"})),sure("🗑️ Delete",()=>deleteDoc(doc(db,"feedback",f.id)))))):[el("p","Abhi koi feedback nahi.","mut")]));
- }else{
-  const search=el("input");search.placeholder="Naam, mobile ya store se dhoondein";search.value=A.q;const listBox=el("div");
-  const paint=()=>listBox.replaceChildren(...users.filter(([,x])=>(x.name+x.mobile+upper(x.storeId)).toLowerCase().includes(A.q.toLowerCase())).sort((a,b)=>(a[1].status==="waiting"?0:1)-(b[1].status==="waiting"?0:1)).map(([i,x])=>userCard(i,x)));
-  search.oninput=()=>{A.q=search.value;paint()};paint();out.push(search,listBox);
- }
- box.replaceChildren(...out);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
+  document.querySelectorAll("#atabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===A.tab));
+  const box=$("abody"),out=[],sids=Object.keys(A.stores),users=Object.entries(A.users);
+  if(A.tab==="over"&&!A.open){
+    const rows=sids.map(s=>({s,m:totalObj(people(s).map(([,x])=>monthOf(x))),d:totalObj(people(s).map(([,x])=>dayOf(x))),t:A.targets[s]?.store||{}})).sort((a,b)=>money(b.m)-money(a.m));
+    const count=r=>users.filter(([,x])=>x.role===r&&x.status==="approved").length;
+    const sumM=rows.reduce((s,r)=>s+money(r.m),0),sumD=rows.reduce((s,r)=>s+money(r.d),0);
+    const hero=add(el("div",null,"hero"),el("small","Sabhi stores · "+A.date.slice(0,7)),el("div",rs(sumM),"big"),
+      add(el("div",null,"hero-kpis"),
+        add(el("div",null,"kpi"),el("span",nice(A.date)),el("b",rs(sumD))),
+        add(el("div",null,"kpi"),el("span","Total Stores"),el("b",String(sids.length))),
+        add(el("div",null,"kpi"),el("span","Active Staff"),el("b",String(count("SM")+count("BP")+count("TECH")))),
+        add(el("div",null,"kpi"),el("span","Action Needed"),el("b",String(users.filter(([,x])=>["pending","waiting"].includes(x.status)).length)))
+      )
+    );
+    out.push(hero,storageCard(),
+      card("Users Summary",null,line("Stores",sids.length),line("SM",count("SM")),line("BP",count("BP")),line("Technician",count("TECH")),line("Pending approval",users.filter(([,x])=>x.status==="pending").length),line("Waiting (Admin faisla)",users.filter(([,x])=>x.status==="waiting").length)));
+    const sw=card("Store-wise Performance",rows.length+" stores",
+      donut(rows.map((r,n)=>[upper(r.s),money(r.m),C[n%C.length][4]]),sids.length+" stores","Total"),
+      ...rows.map(r=>{
+        const tm=money(r.t),b=el("button","Detail dekhein","soft sm");b.onclick=()=>{A.open=r.s;drawAdmin();scrollTo(0,0)};
+        const info=add(el("div"),el("b",upper(r.s)),line("Us din",rs(money(r.d))),bar("Mahina",money(r.m),tm,rs),
+          add(el("div",null,"row auto"),el("span",tm?Math.floor(money(r.m)/tm*100)+"% target":"Target set nahi","mut small"),b));
+        info.lastChild.style.justifyContent="space-between";info.lastChild.style.marginTop="4px";
+        return add(el("div",null,"tg"),info);
+      })
+    );
+    sw.classList.add("full-span");out.push(sw);
+  }else if(A.tab==="over"){
+    const s=A.open,list=people(s),m=totalObj(list.map(([,x])=>monthOf(x)));
+    const back=el("button","← Sabhi stores","full");back.onclick=()=>{A.open="";drawAdmin()};
+    const tf=el("form"),month=A.date.slice(0,7);
+    tf.append(add(el("div",null,"fr-head"),el("span","Item"),el("span","Pieces"),el("span","₹ Amount")));
+    for(const [k,l,hasA] of C){
+      const row=add(el("div",null,"fr"),el("span",l));
+      for(const x of hasA?["Q","A"]:["Q"]){
+        const i=el("input");i.type="number";i.min="0";i.step=x==="Q"?"1":"any";i.placeholder=x==="Q"?"Pcs":"₹";
+        i.setAttribute("aria-label",l+" "+i.placeholder);i.dataset.k=k+x;i.value=A.targets[s]?.store?.[k+x]||"";row.append(i);
+      }
+      tf.append(row);
+    }
+    tf.append(el("button","Target save karein","p full"));
+    tf.onsubmit=async e=>{
+      e.preventDefault();
+      try{
+        const ref=doc(db,"stores",s,"targets",month),storeObj=read(tf);
+        await setDoc(ref,{store:storeObj},{mergeFields:["store"]});
+        toast("✅ Target save ho gaya");await loadAdmin(false);
+      }catch(x){say(x)}
+    };
+    out.push(back,card(upper(s)+" · Item-wise Target",month,...targetRows(m,A.targets[s]?.store||{},0)),card("Store Target Badlein",month,tf),
+      ...list.map(([i,x])=>{
+        const mm=monthOf(x),d=dayOf(x),g=A.targets[s]?.alloc?.[i]||{};
+        return card(x.name,ROLE[x.role],line("Us din",rs(money(d))+" · "+pieces(d)+" pcs"),bar("Mahina",money(mm),money(g),rs),
+          ...C.map(c=>line(c[1],iq(mm,c[0]+"Q")+(num(g,c[0]+"Q")?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(mm,c[0]+"A"))+(num(g,c[0]+"A")?"/"+rs(num(g,c[0]+"A")):""):""))));
+      }));
+  }else if(A.tab==="stores"){
+    const f=el("form",null,"card full-span"),inp=el("input");inp.placeholder="NAYE STORE KA NAAM";inp.required=true;inp.maxLength=60;inp.oninput=()=>inp.value=inp.value.toUpperCase();
+    f.append(el("h2","Naya Store Banayein"),inp,el("button","Store banayein","p full"));
+    f.onsubmit=async e=>{
+      e.preventDefault();const n=cleanName(inp.value),id=slug(n);
+      if(!n||!/[A-Z0-9]/.test(n)){toast("Sahi store naam likhein.");return}
+      if(A.stores[id]){toast("Ye store pehle se hai.");return}
+      try{await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});toast("✅ Store ban gaya");await loadAdmin(true)}catch(x){say(x)}
+    };
+    out.push(f,...sids.map(s=>{
+      const sm=A.users[A.stores[s]?.smUid],all=users.filter(([,x])=>x.storeId===s);
+      return card(upper(s),all.length+" users",line("SM",sm?.name||"Koi SM nahi"),line("Users",all.length),
+        confirmBtn("🗑️ Store delete karein","Store delete karein?",upper(s)+" ke saare users & targets delete ho jayenge (sales subcollections & Auth logins Firebase Console se hatane honge).",async()=>{
+          const tgDocs=(await getDocs(collection(db,"stores",s,"targets"))).docs;
+          const ops=[...all.map(([i])=>b=>b.delete(doc(db,"users",i))),...tgDocs.map(t=>b=>b.delete(doc(db,"stores",s,"targets",t.id))),b=>b.delete(doc(db,"stores",s))];
+          await chunkCommit(ops);
+        },"danger full sm",true));
+    }));
+  }else if(A.tab==="fb"){
+    const done=A.fb.filter(f=>f.status==="done");
+    out.push(storageCard());
+    if(done.length)out.push(confirmBtn("🧹 Theek ho chuke "+done.length+" feedback delete karein","Delete karein?",done.length+" resolved feedback permanently delete honge.",async()=>{for(const f of done)await deleteDoc(doc(db,"feedback",f.id))},"p full",true));
+    out.push(...(A.fb.length?A.fb.map(f=>card(f.name+" · "+f.store,ROLE[f.role]||f.role,...fbItem(f),
+      add(el("div",null,"row"),
+        confirmBtn(f.status==="done"?"Dobara kholein":"✅ Theek ho gaya","Status badlein?","Feedback status update karein?",()=>updateDoc(doc(db,"feedback",f.id),{status:f.status==="done"?"open":"done"}),"soft sm"),
+        confirmBtn("🗑️ Delete","Feedback delete karein?","Ye feedback permanently delete ho jayega.",()=>deleteDoc(doc(db,"feedback",f.id)),"danger sm",true)
+      ))):[card("Feedback",null,el("p","Abhi koi feedback nahi.","mut"))]));
+  }else{
+    const chips=el("div",null,"chips");
+    for(const [k,l] of [["all","Sab ("+users.length+")"],["waiting","Waiting"],["pending","Pending"],["approved","Active"],["rejected","Rejected"]]){
+      const b=el("button",l,"chip"+(A.statusFilter===k?" on":""));b.onclick=()=>{A.statusFilter=k;paint()};chips.append(b);
+    }
+    const search=el("input");search.placeholder="Naam, mobile ya store se dhoondein…";search.value=A.q;
+    const listBox=el("div",null,"grid2");
+    const paint=()=>{
+      [...chips.children].forEach((ch,idx)=>ch.classList.toggle("on",["all","waiting","pending","approved","rejected"][idx]===A.statusFilter));
+      const q=A.q.toLowerCase().trim();
+      const filtered=users.filter(([,x])=>(A.statusFilter==="all"||x.status===A.statusFilter)&&([x.name,x.mobile,upper(x.storeId)].join(" ").toLowerCase().includes(q)))
+        .sort((a,b)=>(a[1].status==="waiting"?0:a[1].status==="pending"?1:2)-(b[1].status==="waiting"?0:b[1].status==="pending"?1:2));
+      listBox.replaceChildren(...(filtered.length?filtered.map(([i,x])=>userCard(i,x)):[el("p","Koi user nahi mila.","mut")]));
+    };
+    search.oninput=()=>{A.q=search.value;paint()};
+    paint();out.push(chips,search,listBox);
+  }
+  box.replaceChildren(...out);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
 }
 function userCard(i,x){
- const status={approved:"Active",pending:"Approval baaki",waiting:"⚠️ Admin ka faisla baaki",rejected:"Mana kiya hua"}[x.status];
- const sel2=el("select");sel2.setAttribute("aria-label","Naya store");sel2.replaceChildren(new Option("Store chunein",""),...Object.keys(A.stores).map(s=>new Option(upper(s),s)));
- const role=el("select");role.setAttribute("aria-label","Naya role");role.replaceChildren(...Object.entries(ROLE).map(([v,l])=>new Option(l,v)));role.value=x.role;
- const give=sure("Store / role dein",async()=>{const s=sel2.value,r=role.value;if(!s){throw{code:"Pehle store chunein"}}
-  const b=writeBatch(db),cur=A.stores[s].smUid;
-  if(r==="SM"&&cur&&cur!==i&&A.users[cur])throw{code:"is store mein pehle se SM hai"};
-  for(const [sid,st] of Object.entries(A.stores))if(st.smUid===i&&(sid!==s||r!=="SM"))b.update(doc(db,"stores",sid),{smUid:"",smName:""});
-  if(r==="SM")b.update(doc(db,"stores",s),{smUid:i,smName:x.name});
-  const d={storeId:s,role:r,status:"approved"};if(s!==x.storeId||r!==x.role){d.countFrom=key(new Date());d.smSince=""}
-  b.update(doc(db,"users",i),d);await b.commit()},"p full");
- const del=sure("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),async()=>{const b=writeBatch(db);
-  for(const [sid,st] of Object.entries(A.stores))if(st.smUid===i)b.update(doc(db,"stores",sid),{smUid:"",smName:""});b.delete(doc(db,"users",i));await b.commit()},"full");
- const sf=el("form"),cur=x.days[A.date]||{};
- for(const k of ids.filter(k=>x.role==="TECH"||!/^(lr|dr|so)/.test(k))){const c=[...C,...X].find(c=>k.slice(0,-1)===c[0]),lab=el("label",c[1]+(k.endsWith("Q")?" (pcs)":" (₹)"),"mut"),i=el("input");i.type="number";i.min="0";i.step="any";i.dataset.k=k;i.value=num(cur,k);lab.append(i);sf.append(lab)}
- sf.append(el("button","Sales save karein","p full"));sf.onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"users",i,"data",A.date),read(sf));toast("✅ Sales save ho gayi");await loadAdmin()}catch(z){say(z)}};
- const fix=add(el("details"),el("summary",nice(A.date)+" ki sales theek karein","mut"),sf);
- const d=add(el("details"),el("summary","Manage karein","mut"),sel2,role,give,del,fix);
- return card(x.name+" · "+ROLE[x.role],line(upper(x.storeId),status),el("p",x.mobile,"mut"),d);
+  const statusMap={approved:["Active","ok"],pending:["Pending","warn"],waiting:["Waiting","bad"],rejected:["Rejected","bad"]};
+  const [stText,stCls]=statusMap[x.status]||[x.status,""];
+  const sel2=el("select");sel2.setAttribute("aria-label","Naya store");
+  sel2.replaceChildren(new Option("Store chunein",""),...Object.keys(A.stores).map(s=>new Option(upper(s),s)));
+  if(A.stores[x.storeId])sel2.value=x.storeId;
+  const role=el("select");role.setAttribute("aria-label","Naya role");
+  role.replaceChildren(...Object.entries(ROLE).map(([v,l])=>new Option(l,v)));role.value=x.role;
+  const give=confirmBtn("Store / role update","Update karein?",x.name+" ka store/role update kar dein?",async()=>{
+    const s=sel2.value,r=role.value;if(!s)throw{userMsg:"Pehle store chunein."};
+    const cur=A.stores[s]?.smUid;
+    if(r==="SM"&&cur&&cur!==i&&A.users[cur])throw{userMsg:"Is store mein pehle se SM hai ("+A.users[cur].name+")."};
+    const b=writeBatch(db);
+    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i&&(sidKey!==s||r!=="SM"))b.update(doc(db,"stores",sidKey),{smUid:"",smName:""});
+    if(r==="SM")b.update(doc(db,"stores",s),{smUid:i,smName:x.name});
+    const d={storeId:s,role:r,status:"approved"};if(s!==x.storeId||r!==x.role){d.countFrom=key(new Date());d.smSince=""}
+    b.update(doc(db,"users",i),d);await b.commit();
+  },"p full sm");
+  const del=confirmBtn("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),"User delete karein?",x.name+" ki profile delete hogi (unke purane sales docs & Firebase Auth login Console se hatane honge).",async()=>{
+    const b=writeBatch(db);
+    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i)b.update(doc(db,"stores",sidKey),{smUid:"",smName:""});
+    b.delete(doc(db,"users",i));await b.commit();
+  },"danger full sm",true);
+  const sf=el("form"),cur=x.days?.[A.date]||{};
+  const ks=ids.filter(k=>x.role==="TECH"||!/^(lr|dr|so)/.test(k));
+  const syncAdmin=()=>{for(const [k,,hasA] of [...C,...X]){const q=sf.querySelector(`[data-k="${k}Q"]`),a=sf.querySelector(`[data-k="${k}A"]`);if(hasA&&q&&a){const z=q.value!==""&&Number(q.value)===0;if(z)a.value="0";a.readOnly=z;a.style.opacity=z?.55:1}}};
+  for(const k of ks){
+    const c=[...C,...X].find(cc=>k.slice(0,-1)===cc[0]),isQ=k.endsWith("Q");
+    const lab=el("label",c[1]+(isQ?" (pcs)":" (₹)"),"lbl"),inp=el("input");
+    inp.type="number";inp.min="0";inp.step=isQ?"1":"any";inp.dataset.k=k;inp.value=num(cur,k);
+    lab.append(inp);sf.append(lab);
+  }
+  sf.oninput=syncAdmin;syncAdmin();
+  sf.append(el("button","Sales save karein","p full sm"));
+  sf.onsubmit=async e=>{
+    e.preventDefault();
+    try{await setDoc(doc(db,"users",i,"data",A.date),read(sf));toast("✅ Sales save ho gayi");await loadAdmin(false)}catch(z){say(z)}
+  };
+  const fix=add(el("details"),el("summary",nice(A.date)+" ki sales theek karein"),sf);
+  const d=add(el("details"),el("summary","Manage karein"),el("label","Store","lbl"),sel2,el("label","Role","lbl"),role,give,del,fix);
+  const c=card(x.name,stText,line(upper(x.storeId),ROLE[x.role]),el("div",x.mobile,"mut small"),d);
+  c.querySelector("h2 .badge").className="badge "+stCls;
+  return c;
 }
-</script></body></html>
+</script>
+</body>
+</html>

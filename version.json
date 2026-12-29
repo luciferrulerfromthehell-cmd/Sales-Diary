@@ -1,0 +1,5 @@
+{
+  "version": "2.0.0",
+  "date": "2026-12-29",
+  "notes": "Offline mode + auto cloud sync, in-app Check for Update, compact feedback screenshots, Full JSON Backup, Admin store SM selector/creator, Admin pending approvals, password-protected Store & Full Website data reset."
+}

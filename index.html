@@ -530,6 +530,20 @@ details>*:not(summary){margin-top:8px}
 .modal .card{width:min(410px,100%);max-height:90vh;overflow:auto;animation:up .28s cubic-bezier(.22,1,.36,1) both;box-shadow:var(--shadow-lg);margin:0}
 #pop img{width:100%;border-radius:12px;max-height:48vh;object-fit:contain;border:1px solid var(--line);margin-bottom:6px;background:#fff}
 
+/* Offline & Update Banners */
+.sys-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;font-size:13px;font-weight:600;border-radius:14px;margin-bottom:12px;
+}
+.sys-bar.off{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent)}
+.sys-bar.upd{background:var(--acc-soft);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
+.sys-bar button{padding:5px 11px;font-size:12px;border-radius:8px;flex:0 0 auto}
+.chk-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 12px;padding:10px 12px;background:var(--card-2);border:1px solid var(--line);border-radius:12px}
+.chk-list label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--fg-2);cursor:pointer;margin:0}
+.chk-list input[type="checkbox"]{width:17px;height:17px;margin:0;accent-color:var(--bad);flex:0 0 17px}
+.danger-zone{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.danger-zone h2{color:var(--bad)}
+
 /* Animations */
 .anim>*{animation:up .4s cubic-bezier(.22,1,.36,1) both}
 .anim>*:nth-child(2){animation-delay:.05s}
@@ -706,6 +720,7 @@ details>*:not(summary){margin-top:8px}
   </aside>
 
   <main>
+    <div id="appBanner"></div>
     <div class="month" id="mbar">
       <button id="prev" aria-label="Pichla mahina">‹</button>
       <b id="mon"></b>
@@ -805,6 +820,11 @@ details>*:not(summary){margin-top:8px}
           </label>
           <button class="p full">Password badlein</button>
         </form>
+        <div class="card">
+          <h2>App Version &amp; Update <span class="badge ok" id="appVer">v2.0.0</span></h2>
+          <p class="mut small" id="updStatus" style="margin:-4px 0 10px">Online &amp; offline mode active. Naye updates app ke andar hi milenge.</p>
+          <button type="button" class="soft full" id="chkUpd">🔄 Check for Update</button>
+        </div>
         <button class="danger full lo">Logout</button>
       </div>
     </div>
@@ -850,11 +870,14 @@ details>*:not(summary){margin-top:8px}
     <button class="danger sm lo">Logout</button>
   </header>
   <main>
+    <div id="admBanner"></div>
     <div class="row wrap" style="margin-bottom:12px;align-items:flex-end">
-      <label class="lbl" style="margin:0;flex:1;min-width:180px">Date (mahina isi se)
+      <label class="lbl" style="margin:0;flex:1;min-width:160px">Date (mahina isi se)
         <input type="date" id="ad" style="margin-bottom:0">
       </label>
-      <button class="soft sm" id="acsv" style="height:44px;flex:0 0 auto">📊 Export CSV</button>
+      <button class="soft sm" id="acsv" style="height:44px;flex:0 0 auto">📊 CSV</button>
+      <button class="soft sm" id="abackup" style="height:44px;flex:0 0 auto">💾 Full Backup</button>
+      <button class="sm" id="achkUpd" style="height:44px;flex:0 0 auto" title="Check for Update">v2.0.0 ↻</button>
     </div>
     <div class="seg" id="atabs">
       <button data-t="over">Overview</button>
@@ -896,22 +919,146 @@ details>*:not(summary){margin-top:8px}
   </div>
 </div>
 
+<!-- PASSWORD-PROTECTED RESET MODAL (SUPER ADMIN) -->
+<div id="rpop" class="modal" role="dialog" aria-modal="true" aria-label="Password-protected reset">
+  <form class="card" id="rform">
+    <h2 id="rtitle" style="color:var(--bad)">Data Reset</h2>
+    <p id="rmsg" class="mut" style="margin:0 0 10px"></p>
+    <div id="ropts" class="chk-list" hidden>
+      <label><input type="checkbox" id="rcSales" checked> Saari Sales Entries (users/*/data)</label>
+      <label><input type="checkbox" id="rcTargets" checked> Saare Monthly Targets (stores/*/targets)</label>
+      <label><input type="checkbox" id="rcFb" checked> Saara Feedback &amp; Screenshots</label>
+      <label><input type="checkbox" id="rcStores" checked> Saare Stores (stores/*)</label>
+      <label><input type="checkbox" id="rcUsers" checked> Saare Users Profiles (users/* — admins safe)</label>
+    </div>
+    <button type="button" class="soft full sm" id="rBackup" style="margin:0 0 12px">💾 Pehle Full Backup (JSON) download karein</button>
+    <label class="lbl" id="rphraseLbl">Confirm karne ke liye likhein: RESET
+      <input id="rphrase" autocomplete="off" autocapitalize="characters" placeholder="Type exact word" required>
+    </label>
+    <label class="lbl">Super Admin Password
+      <div class="pw-wrap">
+        <input id="rpw" type="password" placeholder="Apna admin password" autocomplete="current-password" required>
+        <button type="button" class="pw-eye" data-eye="rpw" aria-label="Password dikhayein">👁</button>
+      </div>
+    </label>
+    <div class="auth-msg" id="rerr"></div>
+    <div class="row">
+      <button type="button" id="rcancel">Cancel</button>
+      <button type="submit" class="danger" id="rgo">Reset Karein</button>
+    </div>
+  </form>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const fb=initializeApp({apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"});
-const auth=getAuth(fb),db=getFirestore(fb);
+const APP_VERSION="2.0.0";
+const FB_CONFIG={apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"};
+const fb=initializeApp(FB_CONFIG);
+const auth=getAuth(fb);
+let db;
+try{
+  db=initializeFirestore(fb,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+}catch{
+  db=getFirestore(fb);
+}
 // TIP: Production mein apna real verified admin email use karein
 const ADMIN_EMAIL="superadmin@example.com";
 
-// ---------- Service Worker ----------
+// ---------- Service Worker, Offline Indicator & In-App Updates ----------
+let swReg=null,pendingUpdate=null,reloadingForSw=false;
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  navigator.serviceWorker.register("./sw.js").then(reg=>{
+    swReg=reg;
+    reg.addEventListener("updatefound",()=>{
+      const w=reg.installing;
+      w?.addEventListener("statechange",()=>{
+        if(w.state==="installed"&&navigator.serviceWorker.controller){
+          pendingUpdate={version:"latest",notes:"Naya version ready hai — tap Update Now."};
+          paintSysBanners();
+        }
+      });
+    });
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!reloadingForSw){reloadingForSw=true;location.reload()}
+  });
 }
+
+async function applyAppUpdate(){
+  toast("Update install ho raha hai…");
+  try{
+    if(swReg){
+      await swReg.update().catch(()=>{});
+      if(swReg.waiting){swReg.waiting.postMessage("SKIP_WAITING");return}
+    }
+    if("caches" in window){
+      const ks=await caches.keys();
+      await Promise.all(ks.map(k=>caches.delete(k)));
+    }
+  }catch{}
+  location.reload();
+}
+
+function paintSysBanners(){
+  const offline=!navigator.onLine;
+  for(const slotId of ["appBanner","admBanner"]){
+    const slot=document.getElementById(slotId);
+    if(!slot)continue;
+    slot.replaceChildren();
+    if(offline){
+      const b=document.createElement("div");b.className="sys-bar off";
+      const sp=document.createElement("span");sp.textContent="📶 Offline mode — local data dikh raha hai. Saves net aane par cloud se sync honge.";
+      b.append(sp);slot.append(b);
+    }
+    if(pendingUpdate&&!offline){
+      const b=document.createElement("div");b.className="sys-bar upd";
+      const sp=document.createElement("span");
+      sp.textContent="✨ Naya update available (v"+pendingUpdate.version+")"+(pendingUpdate.notes?" — "+pendingUpdate.notes:"");
+      const btn=document.createElement("button");btn.className="p";btn.type="button";btn.textContent="Update Now";
+      btn.onclick=applyAppUpdate;
+      b.append(sp,btn);slot.append(b);
+    }
+  }
+}
+
+function cmpVer(a,b){
+  const pa=String(a).split(".").map(n=>parseInt(n,10)||0),pb=String(b).split(".").map(n=>parseInt(n,10)||0);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){if((pa[i]||0)!==(pb[i]||0))return(pa[i]||0)-(pb[i]||0)}
+  return 0;
+}
+
+async function checkForUpdate(manual=false){
+  if(!navigator.onLine){if(manual)toast("Internet band hai — update check ke liye online aayein.");return}
+  const st=document.getElementById("updStatus");
+  if(manual&&st)st.textContent="Update check ho raha hai…";
+  try{
+    const res=await fetch("./version.json?_="+Date.now(),{cache:"no-store"});
+    if(!res.ok)throw new Error("no version");
+    const info=await res.json();
+    if(info?.version&&cmpVer(info.version,APP_VERSION)>0){
+      pendingUpdate={version:info.version,notes:info.notes||""};
+      paintSysBanners();
+      if(st)st.textContent="Naya version v"+info.version+" available hai! Upar 'Update Now' dabayein.";
+      if(manual)toast("✨ Naya update v"+info.version+" mila!");
+    }else{
+      pendingUpdate=null;paintSysBanners();
+      if(st)st.textContent="Aap latest version (v"+APP_VERSION+") par hain ✅";
+      if(manual)toast("✅ App already latest version (v"+APP_VERSION+") par hai.");
+    }
+  }catch{
+    if(st)st.textContent="Version check nahi ho paya (v"+APP_VERSION+").";
+    if(manual)toast("Update check abhi nahi ho paya.");
+  }
+}
+
+window.addEventListener("online",()=>{paintSysBanners();toast("✅ Online — data cloud se sync ho raha hai")});
+window.addEventListener("offline",()=>{paintSysBanners();toast("📶 Offline mode active — saves queued rahenge")});
+setTimeout(()=>{paintSysBanners();checkForUpdate(false)},1800);
 
 // ---------- Helpers ----------
 const $=i=>document.getElementById(i),pg=p=>document.querySelector(`[data-p="${p}"]`);
@@ -995,7 +1142,9 @@ $("cno").onclick=()=>closeConfirm(false);
 $("cyes").onclick=()=>closeConfirm(true);
 $("cpop").onclick=e=>{if(e.target===$("cpop"))closeConfirm(false)};
 $("pop").onclick=e=>{if(e.target===$("pop"))$("pop").classList.remove("on")};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeConfirm(false);$("pop").classList.remove("on");drawer(false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeConfirm(false);$("pop").classList.remove("on");$("rpop").classList.remove("on");drawer(false)}});
+$("rpop").onclick=e=>{if(e.target===$("rpop"))$("rpop").classList.remove("on")};
+$("rcancel").onclick=()=>$("rpop").classList.remove("on");
 
 // ---------- State ----------
 let uid,me,home,homeName,sid,storeName,page="dash",scope="store",alloc="";
@@ -1508,12 +1657,20 @@ $("zero").onclick=()=>{
 $("f").onsubmit=async ev=>{
   ev.preventDefault();
   if(sel>key(new Date())){toast("Aane wali date ki entry nahi ho sakti.");return}
-  if(!navigator.onLine){toast("Internet band hai. Net chalu karke Save karein.");return}
   const d=readFormObj();
   for(const k of shown())if(!Number.isFinite(d[k])||d[k]<0){toast("Sab values 0 ya usse badi number honi chahiye.");return}
   $("save").disabled=true;
+  const writeP=setDoc(doc(db,"users",uid,"data",sel),d);
+  if(!navigator.onLine){
+    writeP.catch(e=>say(e));
+    dirty=false;myDays[sel]=d;fill();render();
+    toast("📶 Offline save ho gaya — net aane par cloud se sync hoga");
+    $("save").disabled=false;
+    await askShare();
+    return;
+  }
   try{
-    await setDoc(doc(db,"users",uid,"data",sel),d);
+    await writeP;
     dirty=false;myDays[sel]=d;fill();render();
     toast("✅ "+nice(sel)+" ki sales save ho gayi");
     await askShare();
@@ -1824,17 +1981,17 @@ const shot=f=>new Promise((ok,no)=>{
   const img=new Image(),url=URL.createObjectURL(f);
   img.onload=()=>{
     URL.revokeObjectURL(url);
-    let maxD=1100,q=0.65,out="";
-    // 700,000 char Firestore rule limit ke andar fit karne ke liye auto-compress
-    for(let tries=0;tries<5;tries++){
+    let maxD=850,q=0.58,out="";
+    // Storage bachane ke liye ~90 KB (120,000 Base64 chars) ke andar auto-compress
+    for(let tries=0;tries<7;tries++){
       const k=Math.min(1,maxD/Math.max(img.width,img.height)),c=document.createElement("canvas");
       c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
       c.getContext("2d").drawImage(img,0,0,c.width,c.height);
       out=c.toDataURL("image/jpeg",q);
-      if(out.length<650000)break;
-      maxD=Math.round(maxD*0.78);q=Math.max(0.35,q-0.1);
+      if(out.length<120000)break;
+      maxD=Math.round(maxD*0.76);q=Math.max(0.28,q-0.08);
     }
-    if(out.length>=690000){no({userMsg:"Screenshot bahut bada hai. Chhoti image chunein."});return}
+    if(out.length>=160000){no({userMsg:"Screenshot bahut bada hai (~120 KB limit). Chhoti/cropped image chunein."});return}
     ok(out);
   };
   img.onerror=()=>{URL.revokeObjectURL(url);no({userMsg:"Screenshot file nahi khuli."})};
@@ -1934,9 +2091,14 @@ $("pwf").onsubmit=async ev=>{
 };
 
 // ---------- Super Admin ----------
+$("chkUpd").onclick=()=>checkForUpdate(true);
+$("achkUpd").onclick=()=>checkForUpdate(true);
+$("rBackup").onclick=()=>backupAllJson();
+
 const A={stores:{},users:{},targets:{},fb:[],tab:"over",open:"",date:key(new Date()),month:"",q:"",statusFilter:"all",loadedAll:false};
 async function startAdmin(){
   gate("","");$("gate").hidden=true;$("admin").hidden=false;$("ad").value=A.date;
+  $("achkUpd").textContent="v"+APP_VERSION+" ↻";
   welcome({name:"Super Admin"},"Poora control");
   $("ad").onchange=()=>{
     const v=$("ad").value;if(!v)return;
@@ -1946,8 +2108,88 @@ async function startAdmin(){
   };
   $("areload").onclick=()=>loadAdmin(true);
   $("acsv").onclick=exportAdminCsv;
+  $("abackup").onclick=backupAllJson;
   document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;A.open="";drawAdmin()});
+  paintSysBanners();
   await loadAdmin(true);
+}
+
+async function backupAllJson(){
+  if(!navigator.onLine){toast("Full Backup ke liye internet zaroori hai.");return}
+  toast("Backup ban raha hai… please wait");
+  try{
+    const [sSnap,uSnap,fSnap]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users")),getDocs(collection(db,"feedback"))]);
+    const stores=Object.fromEntries(sSnap.docs.map(d=>[d.id,d.data()]));
+    const users=Object.fromEntries(uSnap.docs.map(d=>[d.id,d.data()]));
+    const feedback=Object.fromEntries(fSnap.docs.map(d=>[d.id,d.data()]));
+    const targets={},sales={};
+    await Promise.all([
+      ...Object.keys(stores).map(async sidKey=>{
+        const ts=await getDocs(collection(db,"stores",sidKey,"targets"));
+        targets[sidKey]=Object.fromEntries(ts.docs.map(t=>[t.id,t.data()]));
+      }),
+      ...Object.keys(users).map(async uId=>{
+        const ds=await getDocs(collection(db,"users",uId,"data"));
+        sales[uId]=Object.fromEntries(ds.docs.map(d=>[d.id,d.data()]));
+      })
+    ]);
+    const payload={app:"Sales Diary",version:APP_VERSION,exportedAt:new Date().toISOString(),stores,users,targets,sales,feedback};
+    downloadFile(JSON.stringify(payload,null,2),"sales-diary-backup-"+key(new Date())+".json","application/json");
+    toast("✅ Full JSON Backup download ho gaya!");
+  }catch(e){say(e)}
+}
+
+async function verifyAdminPassword(pw){
+  if(!pw)throw{userMsg:"Super Admin password likhein."};
+  try{
+    await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,pw));
+  }catch(e){
+    if(e?.code==="auth/wrong-password"||e?.code==="auth/invalid-credential")throw{userMsg:"Password galat hai! Reset cancel kar diya gaya."};
+    throw e;
+  }
+}
+
+function openResetModal({title,msg,phrase,showOpts=false,onExecute}){
+  $("rtitle").textContent=title;$("rmsg").textContent=msg;
+  $("ropts").hidden=!showOpts;
+  $("rphraseLbl").firstChild.textContent="Confirm karne ke liye likhein: "+phrase+" ";
+  $("rphrase").value="";$("rphrase").placeholder=phrase;
+  $("rpw").value="";$("rerr").textContent="";
+  $("rgo").disabled=false;$("rgo").textContent="Reset Karein";
+  if(showOpts){$("rcSales").checked=$("rcTargets").checked=$("rcFb").checked=$("rcStores").checked=$("rcUsers").checked=true}
+  $("rpop").classList.add("on");
+  $("rform").onsubmit=async ev=>{
+    ev.preventDefault();$("rerr").textContent="";
+    const typed=$("rphrase").value.trim().toUpperCase();
+    if(typed!==phrase.toUpperCase()){$("rerr").textContent="Exact word likhein: "+phrase;return}
+    const pw=$("rpw").value;if(!pw){$("rerr").textContent="Super Admin password likhein.";return}
+    $("rgo").disabled=true;$("rgo").textContent="Verify ho raha…";
+    try{
+      await verifyAdminPassword(pw);
+      $("rgo").textContent="Reset ho raha…";
+      await onExecute();
+      $("rpop").classList.remove("on");
+      toast("✅ Data reset ho gaya!");
+      await loadAdmin(true);
+    }catch(e){
+      const m=e?.userMsg||({"auth/network-request-failed":"Internet check karein."}[e?.code])||("Error: "+(e?.code||e?.message));
+      $("rerr").textContent=m;
+    }finally{$("rgo").disabled=false;$("rgo").textContent="Reset Karein"}
+  };
+}
+
+async function createSmAuthUser(email,pw){
+  const sec=initializeApp(FB_CONFIG,"admin-sm-"+Date.now());
+  const secAuth=getAuth(sec);
+  try{
+    const cred=await createUserWithEmailAndPassword(secAuth,email,pw);
+    try{await sendEmailVerification(cred.user)}catch{}
+    const newUid=cred.user.uid;
+    await signOut(secAuth);
+    return newUid;
+  }finally{
+    try{await deleteApp(sec)}catch{}
+  }
 }
 async function loadAdmin(full=true){
   const targetM=A.date.slice(0,7);
@@ -2015,8 +2257,13 @@ function storageCard(){
   return c;
 }
 function drawAdmin(){
-  document.querySelectorAll("#atabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===A.tab));
-  const box=$("abody"),out=[],sids=Object.keys(A.stores),users=Object.entries(A.users);
+  const sids=Object.keys(A.stores),users=Object.entries(A.users);
+  const pendingReqs=users.filter(([,x])=>x.status==="pending");
+  document.querySelectorAll("#atabs button").forEach(b=>{
+    b.classList.toggle("on",b.dataset.t===A.tab);
+    if(b.dataset.t==="users")b.textContent=pendingReqs.length?"Users ("+pendingReqs.length+")":"Users";
+  });
+  const box=$("abody"),out=[];
   if(A.tab==="over"&&!A.open){
     const rows=sids.map(s=>({s,m:totalObj(people(s).map(([,x])=>monthOf(x))),d:totalObj(people(s).map(([,x])=>dayOf(x))),t:A.targets[s]?.store||{}})).sort((a,b)=>money(b.m)-money(a.m));
     const count=r=>users.filter(([,x])=>x.role===r&&x.status==="approved").length;
@@ -2029,8 +2276,29 @@ function drawAdmin(){
         add(el("div",null,"kpi"),el("span","Action Needed"),el("b",String(users.filter(([,x])=>["pending","waiting"].includes(x.status)).length)))
       )
     );
-    out.push(hero,storageCard(),
-      card("Users Summary",null,line("Stores",sids.length),line("SM",count("SM")),line("BP",count("BP")),line("Technician",count("TECH")),line("Pending approval",users.filter(([,x])=>x.status==="pending").length),line("Waiting (Admin faisla)",users.filter(([,x])=>x.status==="waiting").length)));
+    out.push(hero);
+    if(pendingReqs.length){
+      const pc=card("⏳ Pending Approval Requests",pendingReqs.length+" pending",
+        el("p","SM busy ho to Super Admin yahin se BP / Technician approve ya reject kar sakte hain.","mut small"),
+        ...pendingReqs.map(([i,x])=>{
+          const av=el("div",null,"av s");avatar(av,x);
+          const ap=el("button","✅ Approve","p sm");
+          ap.onclick=async()=>{ap.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"approved"});toast("✅ "+x.name+" approve ho gaye");await loadAdmin(true)}catch(e){say(e);ap.disabled=false}};
+          const rj=el("button","Reject","danger sm");
+          rj.onclick=async()=>{
+            if(!await askConfirm("Request reject karein?",x.name+" ("+ROLE[x.role]+") ki "+upper(x.storeId)+" request reject karein?","Reject karein",true))return;
+            rj.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"rejected"});toast("Request reject ho gayi");await loadAdmin(true)}catch(e){say(e);rj.disabled=false}
+          };
+          const acts=add(el("div",null,"row auto wrap"),ap,rj);acts.style.marginTop="8px";
+          const info=add(el("div",null,"mem-body"),el("b",x.name+" · "+ROLE[x.role]),el("div",upper(x.storeId)+" · "+x.mobile,"mut small"),acts);
+          return add(el("div",null,"mem"),av,info);
+        })
+      );
+      pc.classList.add("full-span");
+      out.push(pc);
+    }
+    out.push(storageCard(),
+      card("Users Summary",null,line("Stores",sids.length),line("SM",count("SM")),line("BP",count("BP")),line("Technician",count("TECH")),line("Pending approval",pendingReqs.length),line("Waiting (Admin faisla)",users.filter(([,x])=>x.status==="waiting").length)));
     const sw=card("Store-wise Performance",rows.length+" stores",
       donut(rows.map((r,n)=>[upper(r.s),money(r.m),C[n%C.length][4]]),sids.length+" stores","Total"),
       ...rows.map(r=>{
@@ -2071,23 +2339,149 @@ function drawAdmin(){
           ...C.map(c=>line(c[1],iq(mm,c[0]+"Q")+(num(g,c[0]+"Q")?"/"+num(g,c[0]+"Q"):"")+" pcs"+(c[2]?" · "+rs(iq(mm,c[0]+"A"))+(num(g,c[0]+"A")?"/"+rs(num(g,c[0]+"A")):""):""))));
       }));
   }else if(A.tab==="stores"){
-    const f=el("form",null,"card full-span"),inp=el("input");inp.placeholder="NAYE STORE KA NAAM";inp.required=true;inp.maxLength=60;inp.oninput=()=>inp.value=inp.value.toUpperCase();
-    f.append(el("h2","Naya Store Banayein"),inp,el("button","Store banayein","p full"));
+    const f=el("form",null,"card full-span");
+    const inp=el("input");inp.placeholder="NAYE STORE KA NAAM";inp.required=true;inp.maxLength=60;inp.oninput=()=>inp.value=inp.value.toUpperCase();
+    const smMode=el("select");smMode.setAttribute("aria-label","SM kaise set karein");
+    smMode.replaceChildren(
+      new Option("SM baad mein set karenge (No SM)","none"),
+      new Option("Existing user ko SM banayein","exist"),
+      new Option("Naya SM account banayein","new")
+    );
+    const existWrap=el("div");existWrap.hidden=true;
+    const existSel=el("select");existSel.setAttribute("aria-label","Existing user chunein");
+    existSel.replaceChildren(new Option("User chunein",""),...users.map(([i,x])=>new Option(x.name+" ("+ROLE[x.role]+" · "+upper(x.storeId)+" · "+x.status+")",i)));
+    existWrap.append(add(el("label","Existing user chunein","lbl"),existSel));
+    const newWrap=el("div");newWrap.hidden=true;
+    const smN=el("input");smN.placeholder="Naye SM ka naam";smN.maxLength=60;
+    const smM=el("input");smM.type="tel";smM.inputMode="numeric";smM.maxLength=10;smM.placeholder="10 digit mobile number";
+    smM.oninput=()=>smM.value=smM.value.replace(/\D/g,"").slice(0,10);
+    const smE=el("input");smE.type="email";smE.placeholder="SM email (e.g. sm@store.com)";smE.autocapitalize="none";
+    const smP=el("input");smP.type="password";smP.minLength=6;smP.placeholder="Password (min 6 akshar)";smP.autocomplete="new-password";
+    const smEye=el("button","👁","pw-eye");smEye.type="button";smEye.setAttribute("aria-label","Password dikhayein");
+    smEye.onclick=()=>{const sh=smP.type==="password";smP.type=sh?"text":"password";smEye.textContent=sh?"🙈":"👁"};
+    newWrap.append(
+      add(el("label","SM Naam","lbl"),smN),
+      add(el("label","SM Mobile","lbl"),smM),
+      add(el("label","SM Email","lbl"),smE),
+      add(el("label","SM Password","lbl"),add(el("div",null,"pw-wrap"),smP,smEye)),
+      el("p","Naye SM ko email verification link bheja jayega — verify karte hi login kar sakenge. Aap Super Admin mein hi logged-in rahenge.","mut small")
+    );
+    const syncSmMode=()=>{
+      const md=smMode.value;
+      existWrap.hidden=md!=="exist";newWrap.hidden=md!=="new";
+      existSel.required=md==="exist";
+      smN.required=smM.required=smE.required=smP.required=md==="new";
+    };
+    smMode.onchange=syncSmMode;syncSmMode();
+    const sBtn=el("button","Store banayein","p full");
+    f.append(el("h2","Naya Store Banayein"),add(el("label","Store ka naam","lbl"),inp),add(el("label","SM Assignment","lbl"),smMode),existWrap,newWrap,sBtn);
     f.onsubmit=async e=>{
-      e.preventDefault();const n=cleanName(inp.value),id=slug(n);
+      e.preventDefault();
+      const n=cleanName(inp.value),id=slug(n),md=smMode.value;
       if(!n||!/[A-Z0-9]/.test(n)){toast("Sahi store naam likhein.");return}
       if(A.stores[id]){toast("Ye store pehle se hai.");return}
-      try{await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});toast("✅ Store ban gaya");await loadAdmin(true)}catch(x){say(x)}
+      sBtn.disabled=true;
+      try{
+        if(md==="exist"){
+          const pickUid=existSel.value;if(!pickUid)throw{userMsg:"Existing user chunein."};
+          const uObj=A.users[pickUid];
+          const b=writeBatch(db);
+          for(const [sk,st] of Object.entries(A.stores))if(st.smUid===pickUid)b.update(doc(db,"stores",sk),{smUid:"",smName:""});
+          b.set(doc(db,"stores",id),{name:n,smUid:pickUid,smName:uObj.name});
+          b.update(doc(db,"users",pickUid),{storeId:id,role:"SM",status:"approved",countFrom:key(new Date()),smSince:""});
+          await b.commit();
+          toast("✅ Store ban gaya & "+uObj.name+" ko SM assign kar diya!");
+        }else if(md==="new"){
+          const sn=smN.value.trim(),sm=smM.value.trim(),se=smE.value.trim(),sp=smP.value;
+          if(!sn)throw{userMsg:"SM ka naam likhein."};
+          if(!/^[0-9]{10}$/.test(sm))throw{userMsg:"10 digit SM mobile number likhein."};
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(se))throw{userMsg:"Sahi SM email likhein."};
+          if(sp.length<6)throw{userMsg:"SM password kam se kam 6 akshar ka rakhein."};
+          const newUid=await createSmAuthUser(se,sp);
+          const b=writeBatch(db);
+          b.set(doc(db,"stores",id),{name:n,smUid:newUid,smName:sn});
+          b.set(doc(db,"users",newUid),{name:sn,mobile:sm,role:"SM",storeId:id,status:"approved",since:key(new Date())});
+          await b.commit();
+          toast("✅ Store & naya SM account ("+sn+") ban gaya!");
+        }else{
+          await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});
+          toast("✅ Store ban gaya");
+        }
+        await loadAdmin(true);
+      }catch(x){say(x)}finally{sBtn.disabled=false}
     };
-    out.push(f,...sids.map(s=>{
+    const storeCards=sids.map(s=>{
       const sm=A.users[A.stores[s]?.smUid],all=users.filter(([,x])=>x.storeId===s);
-      return card(upper(s),all.length+" users",line("SM",sm?.name||"Koi SM nahi"),line("Users",all.length),
-        confirmBtn("🗑️ Store delete karein","Store delete karein?",upper(s)+" ke saare users & targets delete ho jayenge (sales subcollections & Auth logins Firebase Console se hatane honge).",async()=>{
+      const resetStoreBtn=el("button","🔄 Data Reset","soft sm");resetStoreBtn.type="button";
+      resetStoreBtn.onclick=()=>openResetModal({
+        title:upper(s)+" — Data Reset",
+        msg:"Sirf is store ka saara sales data ("+all.length+" users) aur saare monthly targets delete honge. Store name, SM aur users safe rahenge.",
+        phrase:"RESET",
+        onExecute:async()=>{
+          const ops=[];
           const tgDocs=(await getDocs(collection(db,"stores",s,"targets"))).docs;
-          const ops=[...all.map(([i])=>b=>b.delete(doc(db,"users",i))),...tgDocs.map(t=>b=>b.delete(doc(db,"stores",s,"targets",t.id))),b=>b.delete(doc(db,"stores",s))];
+          tgDocs.forEach(t=>ops.push(b=>b.delete(doc(db,"stores",s,"targets",t.id))));
+          for(const [uId] of all){
+            const ds=(await getDocs(collection(db,"users",uId,"data"))).docs;
+            ds.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uId,"data",d.id))));
+          }
           await chunkCommit(ops);
-        },"danger full sm",true));
-    }));
+        }
+      });
+      const delStoreBtn=confirmBtn("🗑️ Store delete","Store delete karein?",upper(s)+" ke saare users & targets delete ho jayenge (sales subcollections & Auth logins Firebase Console se hatane honge).",async()=>{
+        const tgDocs=(await getDocs(collection(db,"stores",s,"targets"))).docs;
+        const ops=[...all.map(([i])=>b=>b.delete(doc(db,"users",i))),...tgDocs.map(t=>b=>b.delete(doc(db,"stores",s,"targets",t.id))),b=>b.delete(doc(db,"stores",s))];
+        await chunkCommit(ops);
+      },"danger sm",true);
+      return card(upper(s),all.length+(all.length===1?" user":" users"),line("SM",sm?.name||"Koi SM nahi"),line("Users",all.length),add(el("div",null,"row"),resetStoreBtn,delStoreBtn));
+    });
+    const dz=card("⚠️ Danger Zone — Poori Website Data Reset","Admin Password",
+      el("p","Purana data saaf karke website ko bilkul fresh banana ho to yahan se karein. Super Admin login (admins/*) safe rahega. Pehle Full Backup zaroor le lein!","mut small"),
+      (()=>{
+        const b=el("button","⚠️ Poori Website Data Reset karein","danger full");b.type="button";
+        b.onclick=()=>openResetModal({
+          title:"Poori Website Data Reset",
+          msg:"Jo boxes checked hain wahi data permanently delete hoga. Super Admin login safe rahega. Firebase Auth accounts Console → Auth se alag hatane hote hain.",
+          phrase:"RESET ALL",
+          showOpts:true,
+          onExecute:async()=>{
+            const doSales=$("rcSales").checked,doTargets=$("rcTargets").checked,doFb=$("rcFb").checked,doStores=$("rcStores").checked,doUsers=$("rcUsers").checked;
+            const ops=[];
+            if(doSales){
+              const uSnap=await getDocs(collection(db,"users"));
+              for(const uDoc of uSnap.docs){
+                const ds=await getDocs(collection(db,"users",uDoc.id,"data"));
+                ds.docs.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uDoc.id,"data",d.id))));
+              }
+            }
+            if(doTargets){
+              const sSnap=await getDocs(collection(db,"stores"));
+              for(const sDoc of sSnap.docs){
+                const ts=await getDocs(collection(db,"stores",sDoc.id,"targets"));
+                ts.docs.forEach(t=>ops.push(b=>b.delete(doc(db,"stores",sDoc.id,"targets",t.id))));
+              }
+            }
+            if(doFb){
+              const fSnap=await getDocs(collection(db,"feedback"));
+              fSnap.docs.forEach(fd=>ops.push(b=>b.delete(doc(db,"feedback",fd.id))));
+            }
+            if(doUsers){
+              const uSnap=await getDocs(collection(db,"users"));
+              uSnap.docs.forEach(uDoc=>ops.push(b=>b.delete(doc(db,"users",uDoc.id))));
+            }
+            if(doStores){
+              const sSnap=await getDocs(collection(db,"stores"));
+              sSnap.docs.forEach(sDoc=>ops.push(b=>b.delete(doc(db,"stores",sDoc.id))));
+            }
+            if(!ops.length)return;
+            await chunkCommit(ops);
+          }
+        });
+        return b;
+      })()
+    );
+    dz.classList.add("full-span","danger-zone");
+    out.push(f,...storeCards,dz);
   }else if(A.tab==="fb"){
     const done=A.fb.filter(f=>f.status==="done");
     out.push(storageCard());
@@ -2156,7 +2550,18 @@ function userCard(i,x){
   };
   const fix=add(el("details"),el("summary",nice(A.date)+" ki sales theek karein"),sf);
   const d=add(el("details"),el("summary","Manage karein"),el("label","Store","lbl"),sel2,el("label","Role","lbl"),role,give,del,fix);
-  const c=card(x.name,stText,line(upper(x.storeId),ROLE[x.role]),el("div",x.mobile,"mut small"),d);
+  const extra=[];
+  if(x.status==="pending"){
+    const ap=el("button","✅ Approve","p sm"),rj=el("button","Reject","danger sm");
+    ap.onclick=async()=>{ap.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"approved"});toast("✅ "+x.name+" approve ho gaye");await loadAdmin(true)}catch(e){say(e);ap.disabled=false}};
+    rj.onclick=async()=>{
+      if(!await askConfirm("Request reject karein?",x.name+" ("+ROLE[x.role]+") ki request reject karein?","Reject karein",true))return;
+      rj.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"rejected"});toast("Request reject ho gayi");await loadAdmin(true)}catch(e){say(e);rj.disabled=false}
+    };
+    const pr=add(el("div",null,"row"),ap,rj);pr.style.marginTop="8px";
+    extra.push(pr);
+  }
+  const c=card(x.name,stText,line(upper(x.storeId),ROLE[x.role]),el("div",x.mobile,"mut small"),...extra,d);
   c.querySelector("h2 .badge").className="badge "+stCls;
   return c;
 }

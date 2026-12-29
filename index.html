@@ -163,7 +163,7 @@ document.querySelectorAll(".lo").forEach(b=>b.onclick=async()=>{await signOut(au
 for(const i of ["rm","pm"])$(i).addEventListener("input",()=>$(i).value=$(i).value.replace(/\D/g,"").slice(0,10));
 const cleanName=s=>s.toUpperCase().replace(/[^A-Z0-9()& -]/g," ").trim().replace(/ +/g," "),slug=n=>n.toLowerCase().replace(/ /g,"-");
 const pick=()=>{const sm=$("rr").value==="SM";$("rs").hidden=sm;$("ns").hidden=!sm;$("rs").required=!sm;$("ns").required=sm};$("rr").onchange=pick;
-async function register(){gate("pf","Apni details bharein");pick();try{const s=await getDocs(collection(db,"stores"));$("rs").replaceChildren(new Option("Apna store chunein",""),...s.docs.map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id)))}catch(e){say(e)}}
+async function register(){gate("pf","Apni details bharein");pick();try{const s=await getDocs(collection(db,"stores"));$("rs").replaceChildren(new Option("Apna store chunein",""),...s.docs.filter(d=>d.data().name).map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id)))}catch(e){say(e)}}
 $("pf").onsubmit=async ev=>{ev.preventDefault();const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim();
  try{let storeId=$("rs").value;
   if(!/^[0-9]{10}$/.test(mobile)){toast("Mobile number 10 digit ka likhein.");return}
@@ -180,6 +180,7 @@ let off;
 onAuthStateChanged(auth,async u=>{off?.();if(!u){gate("lf","Login karein");return}
  try{if((await getDoc(doc(db,"admins",u.uid))).exists()){startAdmin();return}}catch{}
  if(!u.emailVerified){gate("wait","");$("wh").textContent="📧 Email verify karein";$("wp").textContent=u.email+" par link bheja hai (spam bhi dekhein). Link dabakar yahan wapas aayein.";$("again").hidden=true;$("vdone").hidden=$("vsend").hidden=false;return}
+ try{const r=await u.getIdTokenResult?.();if(r&&!r.claims.email_verified)await u.getIdToken(true)}catch{}
  off=onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
   if(s.metadata.hasPendingWrites)return;
   if(!s.exists()){if(s.metadata.fromCache)return;if(started){location.reload();return}register();return}
@@ -194,7 +195,7 @@ onAuthStateChanged(auth,async u=>{off?.();if(!u){gate("lf","Login karein");retur
 // ---------- start ----------
 async function start(id){
  started=true;uid=id;home=sid=me.storeId;
- storeName=homeName=(await getDoc(doc(db,"stores",home))).data().name.toUpperCase();
+ storeName=homeName=((await getDoc(doc(db,"stores",home))).data()?.name||home).toUpperCase();
 
  watchMine();
  if(me.role==="TECH"){X.forEach(addRow);$("adldQ").parentElement.firstChild.firstChild.textContent="ADLD"}else addRow(X[3]);
@@ -292,11 +293,12 @@ function entry(){
  const c=$("cal"),miss=new Set(missing());c.replaceChildren(..."SMTWTFS".split("").map(x=>el("b",x)));
  for(let i=0;i<view.getDay();i++)c.append(el("span"));
  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
- for(let i=1;i<=n;i++){const d=mk()+"-"+p2(i),b=el("button",i,(d===sel?"sel":"")+(miss.has(d)?" miss":""));b.type="button";if(myDays[d]){const t=money(myDays[d]);b.append(el("small",t>=1000?Math.round(t/100)/10+"k":t||"✓"))}b.onclick=()=>{sel=d;fill();render()};c.append(b)}
+ for(let i=1;i<=n;i++){const d=mk()+"-"+p2(i),b=el("button",i,(d===sel?"sel":"")+(miss.has(d)?" miss":""));b.type="button";if(myDays[d]){const t=money(myDays[d]);b.append(el("small",t>=1000?Math.round(t/100)/10+"k":t||"✓"))}b.onclick=()=>{sel=d;fill();render()};b.disabled=d>key(new Date());c.append(b)}
  $("dh").textContent=nice(sel)+" ki sales";$("dt").textContent="Din ka total: "+rs(money(myDays[sel]))}
 $("f").oninput=()=>{sync();dirty=true;$("save").textContent="Save karein"};
 $("zero").onclick=()=>{shown().forEach(i=>{if($(i).value==="")$(i).value="0"});sync();dirty=true};
-$("f").onsubmit=async ev=>{ev.preventDefault();const d={};shown().forEach(i=>d[i]=Number($(i).value)||0);$("save").disabled=true;
+$("f").onsubmit=async ev=>{ev.preventDefault();if(sel>key(new Date())){toast("Aane wali date ki entry nahi ho sakti.");return}
+ if(!navigator.onLine){toast("Internet band hai. Net chalu karke Save karein.");return}const d={};shown().forEach(i=>d[i]=Number($(i).value)||0);$("save").disabled=true;
  try{await setDoc(doc(db,"users",uid,"data",sel),d);dirty=false;$("save").textContent="Save ho gaya ✓";toast("✅ "+nice(sel)+" ki sales save ho gayi");myDays[sel]=d;askShare()}catch(e){say(e)}$("save").disabled=false};
 
 // ---------- report (target nahi aata) ----------
@@ -328,7 +330,7 @@ function picture(t,title){
   g.fillStyle=r.head?"#fff":"#15201f";g.font=(big?"700 ":"400 ")+"28px system-ui,sans-serif";const ty=y+(big?39:32);
   if(r.i>0&&!r.head){g.fillText(r.x.slice(0,r.i).trim(),32,ty,420);g.textAlign="right";g.fillText(r.x.slice(r.i+3).trim(),W-32,ty,300);g.textAlign="left"}else g.fillText(r.x,32,ty,W-64);y+=H}
  $("pic").src=c.toDataURL("image/png");blob=null;c.toBlob(b=>blob=b,"image/png")}
-$("rd").value=sel;$("rd").onchange=()=>{$("out").hidden=true;need($("rd").value)};
+$("rd").max=key(new Date());$("rd").value=sel;$("rd").onchange=()=>{$("out").hidden=true;need($("rd").value)};
 $("wd").onclick=()=>{if(!myDays[$("rd").value]){toast("Is date ki sales pehle Daily Entry mein Save karein.");return}me.role==="TECH"?techReport():report(myDays,homeName)};
 $("trep").onclick=()=>{const all=merged();if(!all[$("rd").value]){toast("Is date ki koi entry nahi hai.");return}report(all,storeName+" (Poori team)")};
 $("shi").onclick=async()=>{if(!blob)return;const name="sales-report-"+$("rd").value+".png",file=new File([blob],name,{type:"image/png"});
@@ -419,7 +421,7 @@ async function startAdmin(){
 async function loadAdmin(){
  $("abody").replaceChildren(el("p","Data load ho raha hai…","mut"));
  try{const [s,u]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users"))]);
-  A.fb=(await getDocs(collection(db,"feedback"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);A.stores=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));A.users=Object.fromEntries(u.docs.map(d=>[d.id,d.data()]));
+  A.fb=(await getDocs(collection(db,"feedback"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);A.stores=Object.fromEntries(s.docs.filter(d=>d.data().name).map(d=>[d.id,d.data()]));A.users=Object.fromEntries(u.docs.map(d=>[d.id,d.data()]));
   await Promise.all([...Object.entries(A.users).map(async([i,x])=>{const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",A.date.slice(0,7)+"-01"),where(documentId(),"<=",A.date.slice(0,7)+"-31")));x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]))}),
    ...Object.keys(A.stores).map(async i=>{const t=await getDoc(doc(db,"stores",i,"targets",A.date.slice(0,7)));A.targets[i]=t.exists()?t.data():{}})]);
   drawAdmin()}catch(e){say(e);$("abody").replaceChildren(el("p","Data load nahi hua. Rules Publish hue hain?","mut"))}
@@ -483,7 +485,7 @@ function userCard(i,x){
  const status={approved:"Active",pending:"Approval baaki",waiting:"⚠️ Admin ka faisla baaki",rejected:"Mana kiya hua"}[x.status];
  const sel2=el("select");sel2.setAttribute("aria-label","Naya store");sel2.replaceChildren(new Option("Store chunein",""),...Object.keys(A.stores).map(s=>new Option(upper(s),s)));
  const role=el("select");role.setAttribute("aria-label","Naya role");role.replaceChildren(...Object.entries(ROLE).map(([v,l])=>new Option(l,v)));role.value=x.role;
- const give=sure("Store / role dein",async()=>{const s=sel2.value,r=role.value;if(!s)throw{code:"store-chunein"};
+ const give=sure("Store / role dein",async()=>{const s=sel2.value,r=role.value;if(!s){throw{code:"Pehle store chunein"}}
   const b=writeBatch(db),cur=A.stores[s].smUid;
   if(r==="SM"&&cur&&cur!==i&&A.users[cur])throw{code:"is store mein pehle se SM hai"};
   for(const [sid,st] of Object.entries(A.stores))if(st.smUid===i&&(sid!==s||r!=="SM"))b.update(doc(db,"stores",sid),{smUid:"",smName:""});

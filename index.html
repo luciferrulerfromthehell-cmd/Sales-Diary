@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Sales Diary — Mobile retail daily sales entry, targets, team performance, and WhatsApp report sharing.">
 <meta name="theme-color" content="#0a7c66" id="metaTheme">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
 <title>Sales Diary — Daily Sales &amp; Team Tracker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -304,7 +305,7 @@ h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:
 }
 .dr-user>div:last-child{min-width:0;flex:1}
 .dr-user b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-user small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-user small{display:block;font-size:11.5px;line-height:1.35;color:var(--mut);word-break:break-word}
 #drawer nav{padding:12px 10px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px}
 #drawer nav button{
   width:100%;justify-content:flex-start;border:0;background:transparent;
@@ -544,6 +545,110 @@ details>*:not(summary){margin-top:8px}
 .danger-zone{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
 .danger-zone h2{color:var(--bad)}
 
+/* Geo Camera */
+.cam-card{padding:12px}
+.cam-stage{
+  position:relative;width:100%;aspect-ratio:3/4;max-height:66vh;
+  border-radius:18px;overflow:hidden;background:#071113;margin-bottom:12px;
+}
+.cam-stage video,.cam-stage img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.cam-stage video.mirror{transform:scaleX(-1)}
+.cam-top{
+  position:absolute;top:10px;left:10px;right:10px;z-index:8;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.cam-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:rgba(7,17,19,.72);color:#fff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);
+}
+.cam-pill.ok{background:rgba(10,124,102,.88)}
+.cam-pill.warn{background:rgba(196,122,7,.9)}
+.cam-pill.bad{background:rgba(207,46,57,.92)}
+.cam-top-btns{display:flex;gap:6px}
+.cam-top-btns button{
+  padding:6px 10px;font-size:12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(7,17,19,.72);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.cam-top-btns button:hover:not(:disabled),.cam-top-btns button:focus-visible{
+  background:rgba(10,124,102,.92);color:#fff;border-color:rgba(255,255,255,.45);outline:none;
+}
+.cam-overlay{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:4;
+  padding:11px 13px;border-radius:14px;
+  background:rgba(7,17,19,.76);color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.42;
+}
+.cam-overlay b{font-size:13.5px;display:block;margin-bottom:2px}
+.cam-overlay .co-sub{opacity:.88}
+.cam-overlay .co-meta{opacity:.78;font-size:11px;margin-top:3px;font-variant-numeric:tabular-nums}
+.cam-block{
+  position:absolute;inset:0;z-index:6;display:grid;place-content:center;text-align:center;
+  padding:20px;background:rgba(12,18,20,.88);color:#fff;gap:10px;
+}
+.cam-shutter-wrap{display:flex;justify-content:center;align-items:center;gap:14px}
+.cam-shutter{
+  width:68px;height:68px;border-radius:50%;padding:0;border:4px solid var(--acc);
+  background:var(--card);box-shadow:var(--shadow);position:relative;
+}
+.cam-shutter::after{content:"";width:50px;height:50px;border-radius:50%;background:var(--g);display:block;transition:transform .12s}
+.cam-shutter:active:not(:disabled)::after{transform:scale(.9)}
+.cam-shutter:disabled{opacity:.4}
+.sec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.sec-chip{
+  font-size:11.5px;font-weight:600;padding:6px 9px;border-radius:10px;
+  background:var(--card-2);border:1px solid var(--line);color:var(--fg-2);
+}
+.sec-chip.ok{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+.sec-chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.sec-chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.geo-box{
+  padding:11px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);
+  margin:8px 0 10px;font-size:12.5px;line-height:1.45;
+}
+/* Hybrid AI Sahayak */
+.ai-fab{
+  position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:26;
+  height:44px;padding:0 15px;border-radius:999px;border:0;background:var(--g);color:#fff;
+  font-weight:700;font-size:13.5px;box-shadow:0 8px 22px rgba(10,124,102,.35);gap:6px;
+}
+.ai-fab:hover:not(:disabled){filter:brightness(1.06);background:var(--g);color:#fff}
+.ai-wrap{display:flex;flex-direction:column;gap:10px}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ai-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chips button{
+  flex:0 0 auto;padding:6px 11px;font-size:12px;font-weight:600;border-radius:999px;
+  background:var(--card-2);border:1px solid var(--line);color:var(--fg-2);
+}
+.ai-chips button:hover:not(:disabled){background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
+.ai-msgs{
+  display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:56vh;overflow-y:auto;
+  padding:12px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--line);
+}
+.ai-msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
+.ai-msg.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:4px}
+.ai-msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--fg);border-bottom-left-radius:4px;box-shadow:var(--shadow-sm)}
+.ai-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;font-weight:700;color:var(--mut)}
+.ai-body{white-space:pre-wrap}
+.ai-srcs{display:flex;flex-direction:column;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.ai-src{
+  display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:10px;
+  background:var(--card-2);border:1px solid var(--line);font-size:12px;
+}
+.ai-src a{color:var(--acc);font-weight:700;text-decoration:none;font-size:11.5px}
+.ai-src a:hover{text-decoration:underline}
+.ai-bar{display:flex;gap:7px;align-items:center;margin-top:2px}
+.ai-bar input{flex:1;min-width:0}
+.ai-bar button{height:44px;min-width:44px;padding:0 12px;flex:0 0 auto;border-radius:12px}
+.ai-speak{padding:2px 8px;height:24px;min-width:0;font-size:11px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--fg-2)}
+.ai-mic.on{background:var(--bad)!important;color:#fff!important;border-color:transparent!important}
+.chk-row{display:flex;align-items:flex-start;gap:10px;margin:8px 0 12px;font-size:13px;font-weight:600;color:var(--fg);cursor:pointer}
+.chk-row input[type="checkbox"]{width:18px;height:18px;flex:0 0 auto;margin:2px 0 0;padding:0;accent-color:var(--acc)}
+
 /* Animations */
 .anim>*{animation:up .4s cubic-bezier(.22,1,.36,1) both}
 .anim>*:nth-child(2){animation-delay:.05s}
@@ -572,6 +677,10 @@ details>*:not(summary){margin-top:8px}
   [data-p="entry"]>.note,[data-p="report"]>.note{grid-column:1/-1}
   #abody>div.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
   [data-p="report"],[data-p="team"],[data-p="alerts"]{max-width:680px;margin:auto}
+  [data-p="ai"]{max-width:740px;margin:auto}
+  .ai-chips{flex-wrap:wrap;overflow-x:visible}
+  [data-p="cam"]{max-width:500px;margin:auto}
+  .ai-fab{right:24px;bottom:24px}
   #mbar{max-width:440px}
   .donut-wrap{flex-direction:row;align-items:center}
   #toast{bottom:24px;left:calc(50% + 128px)}
@@ -642,6 +751,9 @@ details>*:not(summary){margin-top:8px}
         <label class="lbl">10-digit Mobile number
           <input id="rm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required>
         </label>
+        <label class="lbl">Employee ID (optional — Geo Camera mein dikhega)
+          <input id="re" placeholder="Jaise: EMP-1042" maxlength="30" autocapitalize="characters">
+        </label>
         <label class="lbl">Aapka Role
           <select id="rr" aria-label="Role">
             <option value="BP">BP (Brand Promoter)</option>
@@ -707,6 +819,8 @@ details>*:not(summary){margin-top:8px}
     <nav>
       <button data-go="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Dashboard</span></button>
       <button data-go="entry" id="nentry"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Daily Entry</span></button>
+      <button data-go="cam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Geo Camera</span></button>
+      <button data-go="ai"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2z"/><circle cx="19" cy="19" r="2"/></svg><span>AI Sahayak</span></button>
       <button data-go="report"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Report</span></button>
       <button data-go="targets" id="ntg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Targets</span></button>
       <button data-go="team"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Team</span></button>
@@ -754,6 +868,45 @@ details>*:not(summary){margin-top:8px}
       </div>
     </div>
 
+    <div data-p="cam" hidden>
+      <div class="card cam-card">
+        <div class="cam-stage">
+          <video id="camVid" class="mirror" autoplay playsinline muted></video>
+          <img id="camImg" alt="Captured geotagged photo" hidden>
+          <div class="cam-top">
+            <span class="cam-pill" id="camBadge">📍 GPS lock ho raha…</span>
+            <div class="cam-top-btns">
+              <button type="button" id="camMode" title="Store / Field mode">🏪 Store</button>
+              <button type="button" id="camFlip" title="Camera Flip">🔄</button>
+            </div>
+          </div>
+          <div class="cam-overlay" id="camOverlay">
+            <b id="coWho">Sales Diary</b>
+            <div class="co-sub" id="coAddr">Address fetch ho raha hai…</div>
+            <div class="co-meta" id="coMeta">Lat/Lng · Time · CHK</div>
+          </div>
+          <div class="cam-block" id="camBlock" hidden>
+            <div style="font-size:38px" id="cbIcon">📷</div>
+            <b id="cbTitle" style="font-size:16px">Camera / GPS Permission</b>
+            <p id="cbMsg" style="margin:0;opacity:.85;font-size:13px"></p>
+            <button type="button" class="p sm" id="cbRetry">Dobara Try Karein</button>
+          </div>
+        </div>
+        <div id="camLiveBtns" class="cam-shutter-wrap">
+          <button type="button" class="cam-shutter" id="camShot" aria-label="Photo click karein"></button>
+        </div>
+        <div id="camDoneBtns" hidden>
+          <div class="row wrap">
+            <button type="button" class="p" id="camShare">📤 WhatsApp Share</button>
+            <button type="button" class="soft" id="camSave">📥 Save Photo</button>
+          </div>
+          <button type="button" class="full" id="camRetake">🔄 Retake Photo</button>
+        </div>
+        <div class="sec-grid" id="camSecGrid"></div>
+        <p class="mut small" style="margin:8px 2px 0">Zero ads · Sirf live camera (no gallery upload) · Photo phone mein save hoti hai, Firebase storage 0 KB use hota hai.</p>
+      </div>
+    </div>
+
     <div data-p="report" hidden>
       <div class="note" id="smRepNote" hidden><span>ℹ️</span><span>"Meri report" aapki personal entry dikhayegi; "Poori store ki report" mein BP aur Technician ka total dikhega.</span></div>
       <div class="card">
@@ -774,7 +927,7 @@ details>*:not(summary){margin-top:8px}
           <p class="mut small" style="margin:8px 0">Button kaam na kare to image daba kar rakhein aur Share chunein.</p>
           <textarea id="txt" readonly rows="7"></textarea>
           <div class="row wrap">
-            <a id="wa" class="wa-btn" target="_blank" rel="noopener">WhatsApp text</a>
+            <a id="wa" class="wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp text</a>
             <button id="cp">📋 Copy text</button>
           </div>
         </div>
@@ -798,10 +951,38 @@ details>*:not(summary){margin-top:8px}
         </div>
         <label class="lbl">Naam<input id="pn" maxlength="60" required></label>
         <label class="lbl">Mobile<input id="pm" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+        <label class="lbl">Employee ID (optional — Geo Camera mein dikhega)<input id="pe" maxlength="30" placeholder="Jaise: EMP-1042" autocapitalize="characters"></label>
         <p class="mut small" id="pinfo" style="margin:4px 0 10px"></p>
         <button class="p full">Profile save karein</button>
       </form>
       <div>
+        <div class="card" id="storeGeoCard" hidden>
+          <h2>📍 Store Geo-Location <span class="badge" id="sgBadge">Not set</span></h2>
+          <p class="mut small" style="margin:-4px 0 10px">Store par khade hokar <b>1 click</b> dabayein — GPS location, address aur geofence apne aap fill aur save ho jayega.</p>
+          <button type="button" class="p full" id="sgPick" style="margin:0 0 10px">📍 Auto-Pick Current Store Location</button>
+          <div class="geo-box" id="sgInfo">Abhi store location set nahi hai.</div>
+          <div id="sgEditWrap">
+            <label class="lbl">Store Address
+              <input id="sgAddr" maxlength="220" placeholder="Auto-pick se bhar jayega (ya khud likhein)">
+            </label>
+            <div class="row">
+              <label class="lbl">Latitude<input id="sgLat" type="number" step="any" placeholder="28.6315"></label>
+              <label class="lbl">Longitude<input id="sgLng" type="number" step="any" placeholder="77.2167"></label>
+            </div>
+          </div>
+          <label class="lbl">Allowed Radius (Geofence)
+            <select id="sgRad">
+              <option value="100">100 meter (Strict)</option>
+              <option value="200" selected>200 meter (Recommended)</option>
+              <option value="300">300 meter</option>
+              <option value="500">500 meter (Mall / Big Complex)</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="button" class="soft sm" id="sgSaveRad">Save Location</button>
+            <button type="button" class="danger sm" id="sgClear" hidden>Clear Pin</button>
+          </div>
+        </div>
         <form class="card" id="emf">
           <h2>Email badlein</h2>
           <label class="lbl">Naya email<input id="ne" type="email" placeholder="naya@email.com" required></label>
@@ -821,11 +1002,12 @@ details>*:not(summary){margin-top:8px}
           <button class="p full">Password badlein</button>
         </form>
         <div class="card">
-          <h2>App Version &amp; Update <span class="badge ok" id="appVer">v2.0.0</span></h2>
-          <p class="mut small" id="updStatus" style="margin:-4px 0 10px">Online &amp; offline mode active. Naye updates app ke andar hi milenge.</p>
+          <h2>App Version &amp; Update <span class="badge ok" id="appVer">v2.3.1</span></h2>
+          <p class="mut small" id="updStatus" style="margin:-4px 0 8px">Online &amp; offline mode active. Naye updates app ke andar hi milenge.</p>
+          <p class="mut small" style="margin:0 0 10px">Privacy note: Camera photos phone mein hi save hoti hain (Firebase 0 KB). Geo-tag mein city check ke liye IP (ipwho.is) aur address lookup ke liye GPS coords (OpenStreetMap Nominatim) use hote hain. Logout par offline cache aur AI KB is device se clear ho jata hai.</p>
           <button type="button" class="soft full" id="chkUpd">🔄 Check for Update</button>
         </div>
-        <button class="danger full lo">Logout</button>
+        <button class="danger full lo">Logout from this device</button>
       </div>
     </div>
 
@@ -834,24 +1016,78 @@ details>*:not(summary){margin-top:8px}
     <div data-p="feedback" hidden>
       <form class="card" id="fbf">
         <h2>Feedback / Problem batayein</h2>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <label class="lbl" style="flex:1;min-width:140px">Category
+            <select id="fbCat">
+              <option value="Bug">🐞 Bug / Error</option>
+              <option value="Data issue">📊 Data issue</option>
+              <option value="Access or login">🔐 Access / Login</option>
+              <option value="Suggestion">💡 Suggestion</option>
+              <option value="Other">📝 Other</option>
+            </select>
+          </label>
+          <label class="lbl" style="flex:1;min-width:120px">Priority
+            <select id="fbPri">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </label>
+        </div>
         <label class="lbl">Aapka message
           <textarea id="fbt" rows="4" maxlength="1000" placeholder="Kya problem hai ya kya improve hona chahiye?" required></textarea>
         </label>
         <label class="lbl">Screenshot (optional)<input type="file" id="fbi" accept="image/*"></label>
+        <div id="fbPrevWrap" class="fb-prev" hidden>
+          <img id="fbPrevImg" alt="Screenshot preview">
+          <button type="button" class="sm danger" id="fbPrevRem">Screenshot hatayein</button>
+        </div>
         <label class="lbl">Video (optional)<input type="file" id="fbv" accept="video/*"></label>
-        <p class="mut small" style="margin:-2px 0 8px">Video app mein save nahi hota — bhejne ke baad WhatsApp par share karne ka button aayega.</p>
+        <p class="mut small" style="margin:-2px 0 8px">Video app mein save nahi hota — bhejne ke baad WhatsApp par share karne ka button aayega. App version aur coarse browser label auto attach hoga (IP/GPS/contacts nahi).</p>
         <button class="p full">Feedback bhejein</button>
         <button type="button" class="soft full" id="fbsv" hidden>🎥 Video WhatsApp par bhejein</button>
+        <p class="mut small" id="fbTicket" aria-live="polite" style="margin:8px 0 0"></p>
       </form>
       <div id="fbl"></div>
     </div>
+
+    <div data-p="ai" hidden>
+      <div class="card ai-wrap">
+        <div class="ai-head">
+          <div>
+            <h2 style="margin:0">🤖 AI Sahayak</h2>
+            <p class="mut small" id="aiSub" style="margin:2px 0 0">हिंदी · Hinglish · English | SOP + Live Sales Guide</p>
+          </div>
+          <span class="badge warn" id="aiMode">⚡ Offline Smart KB</span>
+        </div>
+        <div class="ai-chips" id="aiChips">
+          <button type="button">Aaj ki sale?</button>
+          <button type="button">ADLD claim process</button>
+          <button type="button">Buyback QC rules</button>
+          <button type="button">Bajaj Finserv EMI</button>
+          <button type="button">Marshall Q&amp;A</button>
+          <button type="button">Report kaise bheju?</button>
+        </div>
+        <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
+        <form class="ai-bar" id="aiForm">
+          <button type="button" class="ai-mic" id="aiMic" title="Bol kar poochhein (Hindi/Hinglish/English)">🎙️</button>
+          <input id="aiIn" maxlength="600" placeholder="हिंदी, Hinglish ya English mein poochhein…" autocomplete="off">
+          <button type="submit" class="p" id="aiSend" title="Bhejein">➤</button>
+        </form>
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="mut small" id="aiFoot">Protected KB · Sirf approved staff · Read-only</span>
+          <button type="button" class="sm" id="aiClear" style="flex:0 0 auto">Clear chat</button>
+        </div>
+      </div>
+    </div>
   </main>
+
+  <button type="button" class="ai-fab" id="aiFab" data-go="ai" title="AI Sahayak kholein">🤖 AI</button>
 
   <nav id="bnav" aria-label="Bottom Navigation">
     <button data-go="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Home</span></button>
     <button data-go="entry"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Entry</span></button>
+    <button data-go="cam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Geo Cam</span></button>
     <button data-go="report"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Report</span></button>
-    <button data-go="team"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Team</span></button>
     <button id="bmore"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>More</span></button>
   </nav>
 </div>
@@ -877,13 +1113,14 @@ details>*:not(summary){margin-top:8px}
       </label>
       <button class="soft sm" id="acsv" style="height:44px;flex:0 0 auto">📊 CSV</button>
       <button class="soft sm" id="abackup" style="height:44px;flex:0 0 auto">💾 Full Backup</button>
-      <button class="sm" id="achkUpd" style="height:44px;flex:0 0 auto" title="Check for Update">v2.0.0 ↻</button>
+      <button class="sm" id="achkUpd" style="height:44px;flex:0 0 auto" title="Check for Update">v2.3.1 ↻</button>
     </div>
     <div class="seg" id="atabs">
       <button data-t="over">Overview</button>
       <button data-t="stores">Stores</button>
       <button data-t="users">Users</button>
       <button data-t="fb">Feedback</button>
+      <button data-t="ai">AI KB</button>
     </div>
     <div id="abody"></div>
   </main>
@@ -953,10 +1190,10 @@ details>*:not(summary){margin-top:8px}
 
 <script type="module">
 import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail,deleteUser} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,getDoc,getDocFromServer,getDocs,getDocsFromServer,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId,serverTimestamp,terminate,clearIndexedDbPersistence} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const APP_VERSION="2.0.0";
+const APP_VERSION="2.3.1";
 const FB_CONFIG={apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"};
 const fb=initializeApp(FB_CONFIG);
 const auth=getAuth(fb);
@@ -967,7 +1204,13 @@ try{
   db=getFirestore(fb);
 }
 // TIP: Production mein apna real verified admin email use karein
-const ADMIN_EMAIL="superadmin@example.com";
+const ADMIN_EMAIL="luciferrulerfromthehell@gmail.com";
+// M4 fix: Optionally pin your exact Cloudflare Worker origin (e.g. "https://sales-diary-ai.yourname.workers.dev").
+const PINNED_WORKER_ORIGIN="";
+const isAllowedWorkerUrl=u=>{try{const p=new URL(String(u||"").trim());if(p.protocol!=="https:"||p.username||p.password)return false;if(PINNED_WORKER_ORIGIN)return p.origin===PINNED_WORKER_ORIGIN;return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev$/i.test(p.hostname)}catch{return false}};
+const CACHE_PREFIX="sales-diary-";
+let userTriggeredSwUpdate=false;
+const syncState={pendingWrites:0,lastSyncedAt:0,lastError:""};
 
 // ---------- Service Worker, Offline Indicator & In-App Updates ----------
 let swReg=null,pendingUpdate=null,reloadingForSw=false;
@@ -985,11 +1228,19 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
     });
   }).catch(()=>{});
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(!reloadingForSw){reloadingForSw=true;location.reload()}
+    // H6 fix: Never silently reload while user is active — only reload after explicit Update Now click.
+    if(!userTriggeredSwUpdate){
+      pendingUpdate={version:"latest",notes:"Naya version ready — jab free hon to Update Now dabayein."};
+      paintSysBanners();return;
+    }
+    if(!reloadingForSw&&navigator.onLine){reloadingForSw=true;location.reload()}
   });
 }
 
 async function applyAppUpdate(){
+  const busy=(typeof dirty!=="undefined"&&dirty)||(typeof tdirty!=="undefined"&&tdirty)||syncState.pendingWrites>0;
+  if(busy&&!await askConfirm("Unsaved / Pending Sync","Aapke unsaved changes ya pending sync writes hain. Update reload se pehle save/sync complete kar lein. Phir bhi reload karein?","Haan, update karein",true))return;
+  userTriggeredSwUpdate=true;
   toast("Update install ho raha hai…");
   try{
     if(swReg){
@@ -997,8 +1248,9 @@ async function applyAppUpdate(){
       if(swReg.waiting){swReg.waiting.postMessage("SKIP_WAITING");return}
     }
     if("caches" in window){
+      // S17 fix: Only clear caches with Sales Diary's own prefix!
       const ks=await caches.keys();
-      await Promise.all(ks.map(k=>caches.delete(k)));
+      await Promise.all(ks.filter(k=>k.startsWith(CACHE_PREFIX)).map(k=>caches.delete(k)));
     }
   }catch{}
   location.reload();
@@ -1006,13 +1258,24 @@ async function applyAppUpdate(){
 
 function paintSysBanners(){
   const offline=!navigator.onLine;
+  const syncTxt=syncState.lastSyncedAt?" · Last synced "+new Date(syncState.lastSyncedAt).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"";
   for(const slotId of ["appBanner","admBanner"]){
     const slot=document.getElementById(slotId);
     if(!slot)continue;
     slot.replaceChildren();
+    if(slotId==="admBanner"&&ADMIN_EMAIL==="superadmin@example.com"){
+      const wb=document.createElement("div");wb.className="sys-bar off";
+      wb.append(Object.assign(document.createElement("span"),{textContent:"⚠️ Config reminder: ADMIN_EMAIL abhi placeholder (superadmin@example.com) hai — live launch se pehle apna real verified admin email set karein."}));
+      slot.append(wb);
+    }
     if(offline){
       const b=document.createElement("div");b.className="sys-bar off";
-      const sp=document.createElement("span");sp.textContent="📶 Offline mode — local data dikh raha hai. Saves net aane par cloud se sync honge.";
+      const sp=document.createElement("span");
+      sp.textContent="📶 Internet nahi hai — local cache dikh raha hai"+(syncState.pendingWrites?" ("+syncState.pendingWrites+" sync pending)":"")+syncTxt;
+      b.append(sp);slot.append(b);
+    }else if(syncState.pendingWrites>0){
+      const b=document.createElement("div");b.className="sys-bar off";
+      const sp=document.createElement("span");sp.textContent="🔄 Sync pending: "+syncState.pendingWrites+" write device par saved — server se sync ho raha hai…";
       b.append(sp);slot.append(b);
     }
     if(pendingUpdate&&!offline){
@@ -1056,7 +1319,16 @@ async function checkForUpdate(manual=false){
   }
 }
 
-window.addEventListener("online",()=>{paintSysBanners();toast("✅ Online — data cloud se sync ho raha hai")});
+const SESS_KEY="sd_session";
+const loadSession=()=>{try{const x=JSON.parse(localStorage.getItem(SESS_KEY)||"null");return x&&x.uid?x:null}catch{return null}};
+const saveSession=obj=>{try{localStorage.setItem(SESS_KEY,JSON.stringify(obj))}catch{}};
+const clearSession=()=>{try{localStorage.removeItem(SESS_KEY)}catch{}};
+
+window.addEventListener("online",()=>{
+  paintSysBanners();
+  toast("✅ Online — data cloud se sync ho raha hai");
+  if(typeof adminStarted!=="undefined"&&adminStarted&&typeof A!=="undefined"&&!A.loadedAll&&typeof loadAdmin==="function")loadAdmin(true);
+});
 window.addEventListener("offline",()=>{paintSysBanners();toast("📶 Offline mode active — saves queued rahenge")});
 setTimeout(()=>{paintSysBanners();checkForUpdate(false)},1800);
 
@@ -1084,8 +1356,43 @@ const num=(o,k)=>Number(o?.[k])||0;
 const iq=(t,k)=>num(t,k)+(k.startsWith("adld")?["lr","dr","so"].reduce((s,x)=>s+num(t,x+k.slice(4)),0):0);
 const sumDays=(days,list)=>{const t={};for(const k of ids)t[k]=list.reduce((s,d)=>s+num(days[d],k),0);return t};
 const money=t=>C.reduce((s,c)=>s+(c[2]?iq(t,c[0]+"A"):0),0),pieces=t=>C.reduce((s,c)=>s+iq(t,c[0]+"Q"),0);
-const csvCell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-const downloadFile=(content,name,type)=>{const b=new Blob([content],{type}),a=el("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+const csvCell=v=>{
+  let s=String(v??"");
+  const isPureNum=/^-?\d+(\.\d+)?$/.test(s.trim());
+  if(!isPureNum&&(/^[\t\r]/.test(s)||/^[\s\x00-\x1f]*[=+\-@]/.test(s)))s="'"+s;
+  return `"${s.replace(/"/g,'""')}"`;
+};
+const safeUrl=u=>{const s=String(u||"").trim();return /^https:\/\//i.test(s)?s:""};
+const cleanCtrl=s=>String(s??"").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g," ").replace(/[ \t]{2,}/g," ").trim();
+const blobToBase64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const d=String(fr.result||"");res(d.includes(",")?d.split(",")[1]:d)};fr.onerror=rej;fr.readAsDataURL(b)});
+async function nativeSaveOrShareFile({blob,fileName,mimeType="application/octet-stream",text="",preferShare=false}){
+  const fs=window.Capacitor?.Plugins?.Filesystem,sh=window.Capacitor?.Plugins?.Share;
+  if(fs?.writeFile){
+    try{
+      const data=await blobToBase64(blob);
+      const dir=(!preferShare)?"DOCUMENTS":"CACHE";
+      let wr;
+      try{wr=await fs.writeFile({path:fileName,data,directory:dir,recursive:true})}
+      catch{wr=await fs.writeFile({path:fileName,data,directory:"CACHE",recursive:true})}
+      if((preferShare||dir!=="DOCUMENTS")&&sh?.share&&wr?.uri){
+        await sh.share({title:fileName,text:text||undefined,url:wr.uri,dialogTitle:"Share "+fileName});
+      }
+      return true;
+    }catch(e){
+      if(e?.name==="AbortError"||/cancel/i.test(String(e?.message||"")))return true;
+    }
+  }
+  if(preferShare){
+    try{
+      const file=new File([blob],fileName,{type:mimeType});
+      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],...(text?{text}:{})});return true}
+    }catch(e){if(e?.name==="AbortError")return true}
+  }
+  const a=el("a");a.href=URL.createObjectURL(blob);a.download=fileName;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  return false;
+}
+const downloadFile=(content,name,type)=>{const b=content instanceof Blob?content:new Blob([content],{type});void nativeSaveOrShareFile({blob:b,fileName:name,mimeType:type,preferShare:false})};
 const isImgData=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(s);
 
 let toastT;
@@ -1099,7 +1406,8 @@ const say=e=>{
     "auth/email-already-in-use":"Is email se account bana hua hai, Login karein.",
     "auth/weak-password":"Password kam se kam 6 akshar ka rakhein.",
     "auth/too-many-requests":"Bahut koshish ho gayi. Thodi der baad try karein.",
-    "auth/network-request-failed":"Internet check karein.",
+    "auth/network-request-failed":"Internet band hai — net on karke dobara koshish karein.",
+    "unavailable":"Internet band hai — local data dikh raha hai, net aate hi sync ho jayega.",
     "permission-denied":"Permission nahi mili. Naye Firebase rules Publish hue hain?"
   };
   const m=map[e?.code]||"Kuch galat hua: "+(e?.code||e?.message||"dobara koshish karein");
@@ -1169,11 +1477,15 @@ const canEdit=()=>me.role==="SM"&&sid===home;
 const daysOf=(id,minDate=from)=>query(collection(db,"users",id,"data"),where(documentId(),">=",minDate));
 function watchMine(onReady){
   stopMine?.();let first=true;
-  stopMine=onSnapshot(daysOf(uid),s=>{
+  stopMine=onSnapshot(daysOf(uid),{includeMetadataChanges:true},s=>{
+    const pending=s.docs.filter(x=>x.metadata?.hasPendingWrites).length;
+    syncState.pendingWrites=pending;
+    if(!s.metadata?.fromCache&&pending===0)syncState.lastSyncedAt=Date.now();
     myDays=Object.fromEntries(s.docs.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.id)).map(x=>[x.id,x.data()]));
+    paintSysBanners();
     if(!dirty)fill();render();
     if(first){first=false;onReady?.()}
-  },e=>{say(e);if(first){first=false;onReady?.()}});
+  },e=>{syncState.lastError=e?.code||"sync-error";say(e);if(first){first=false;onReady?.()}});
 }
 function need(date){
   if(!date)return Promise.resolve();
@@ -1205,6 +1517,7 @@ $("lf").onsubmit=async ev=>{
   ev.preventDefault();const up=ev.submitter?.name==="up";
   try{
     const typed=$("em").value.trim(),boss=typed.toUpperCase()==="SUPERADMIN";
+    if(!navigator.onLine){throw{userMsg:"Internet band hai — naya login/signup ke liye net zaroori hai. Agar pehle se login thay to refresh karne par app bina net ke hi khuli rahegi."}}
     if(up&&boss){throw{userMsg:"SUPERADMIN account app se nahi banta."}}
     if(!boss&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)){throw{userMsg:"Sahi email address likhein."}}
     const btn=ev.submitter;if(btn)btn.disabled=true;
@@ -1215,14 +1528,41 @@ $("lf").onsubmit=async ev=>{
   }catch(e){say(e)}
 };
 $("fp").onclick=async()=>{
+  if(!navigator.onLine){toast("Internet band hai — reset link bhejne ke liye internet chahiye.");return}
   const raw=$("em").value.trim();
   if(!raw){toast("Pehle upar email likhein.");return}
   const email=raw.toUpperCase()==="SUPERADMIN"?ADMIN_EMAIL:raw;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Sahi email address likhein.");return}
   try{await sendPasswordResetEmail(auth,email);toast("Reset link email par gaya hai (spam bhi dekhein).")}catch(e){say(e)}
 };
+async function clearPrivateLocalCache(wipeFirestore=false){
+  clearSession();
+  try{if(typeof idbDel==="function"){await idbDel("kb_bundle");await idbDel("ai_cfg")}}catch{}
+  if(typeof AI!=="undefined"){AI.kbMeta=null;AI.chunks=[];AI.videos=[];AI.loadedVer="";AI.cfg={enabled:false,proxyUrl:"",kbVersion:""};AI.history=[];AI.inited=false}
+  try{sessionStorage.removeItem("sd_ipcity")}catch{}
+  if(wipeFirestore){
+    try{await terminate(db)}catch{}
+    try{await clearIndexedDbPersistence(db)}catch{}
+  }
+}
+function resetUserState(){
+  off?.();off=null;
+  stopStoreDoc?.();stopStoreDoc=null;
+  stopMine?.();stopMine=null;
+  stopTeam?.();stopTeam=null;
+  stopTg?.();stopTg=null;
+  for(const i in subs){subs[i]?.();delete subs[i]}
+  stopGeoCam?.();
+  started=false;adminStarted=false;uid=null;me=null;home=sid=null;homeName=storeName="";storeGeo=null;
+  myDays={};members={};tg={};fbList=null;fbVideo=null;dirty=false;tdirty=false;
+  syncState.pendingWrites=0;syncState.lastSyncedAt=0;syncState.lastError="";
+  if(typeof AI!=="undefined"){AI.history=[];AI.inited=false;if($("aiMsgs"))$("aiMsgs").replaceChildren()}
+  if($("fbl"))$("fbl").replaceChildren();
+}
 document.querySelectorAll(".lo").forEach(b=>b.onclick=async()=>{
-  try{await signOut(auth);location.reload()}catch(e){say(e)}
+  if(!navigator.onLine&&!await askConfirm("Offline Logout?","Abhi internet band hai! Logout karne se offline cached data aur AI KB is device se clear ho jayega, aur net aane tak dobara login nahi kar payenge. Phir bhi logout karein?","Haan, logout",true))return;
+  if(syncState.pendingWrites>0&&!await askConfirm("Pending Sync!","Kuch entries abhi server se sync nahi hui hain. Logout karne se is device ka cache saaf ho jayega. Phir bhi logout karein?","Haan, logout",true))return;
+  try{resetUserState();await clearPrivateLocalCache(true);await signOut(auth);location.reload()}catch(e){say(e)}
 });
 for(const i of ["rm","pm"])$(i).addEventListener("input",()=>$(i).value=$(i).value.replace(/\D/g,"").slice(0,10));
 const cleanName=s=>s.toUpperCase().replace(/[^A-Z0-9()& -]/g," ").trim().replace(/ +/g," ");
@@ -1237,33 +1577,36 @@ $("rr").onchange=pick;
 async function register(){
   gate("pf","");pick();
   try{
-    const s=await getDocs(collection(db,"stores"));
-    const opts=s.docs.filter(d=>d.data().name).sort((a,b)=>a.data().name.localeCompare(b.data().name))
-      .map(d=>new Option(d.data().name.toUpperCase()+(d.data().smName?" (SM: "+d.data().smName+")":""),d.id));
-    $("rs").replaceChildren(new Option(opts.length?"Apna store chunein":"Abhi koi store nahi bana hai", ""),...opts);
+    // S7 fix: Read minimal /storeDirectory (no geo, no smUid, no manager personal data).
+    let opts=[];
+    const s=await getDocs(collection(db,"storeDirectory"));
+    opts=s.docs.filter(d=>d.data().name).sort((a,b)=>a.data().name.localeCompare(b.data().name))
+      .map(d=>new Option(d.data().name.toUpperCase()+(d.data().hasSm?" (SM assigned)":""),d.id));
+    $("rs").replaceChildren(new Option(opts.length?"Apna store chunein":"Abhi store directory khali hai — Super Admin se sync karwayein", ""),...opts);
   }catch(e){say(e)}
 }
 $("pf").onsubmit=async ev=>{
   ev.preventDefault();
-  const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim();
+  const id=auth.currentUser.uid,role=$("rr").value,name=$("rn").value.trim(),mobile=$("rm").value.trim(),empId=$("re").value.trim().toUpperCase();
   const btn=ev.submitter;if(btn)btn.disabled=true;
   try{
     let storeId=$("rs").value;
     if(!name)throw{userMsg:"Apna naam likhein."};
     if(!/^[0-9]{10}$/.test(mobile))throw{userMsg:"Mobile number 10 digit ka likhein."};
+    if(empId&&!/^[A-Za-z0-9/_ -]{1,30}$/.test(empId))throw{userMsg:"Employee ID mein sirf letters, numbers, -, / allowed hain."};
     if(role==="SM"){
       const sn=cleanName($("ns").value);
       if(!sn||!/[A-Z0-9]/.test(sn))throw{userMsg:"Sahi store naam likhein (kam se kam ek akshar/number)."};
       storeId=slug(sn);
-      const ref=doc(db,"stores",storeId);
-      if((await getDoc(ref)).exists())throw{userMsg:"Ye store pehle se hai. Uske liye Super Admin se baat karein."};
-      const b=writeBatch(db);
-      b.set(ref,{name:sn,smUid:id,smName:name});
-      b.set(doc(db,"users",id),{name,mobile,role,storeId,status:"approved",since:key(new Date())});
-      await b.commit();return;
+      const dirRef=doc(db,"storeDirectory",storeId);
+      if((await getDocFromServer(dirRef)).exists())throw{userMsg:"Ye store pehle se hai. Uske liye Super Admin se baat karein."};
+      // C1 fix: New SM/store signup waits for Super Admin approval before store or KB access is granted.
+      const uObj={name,mobile,role,storeId,pendingStoreName:sn,status:"pending",since:key(new Date())};if(empId)uObj.empId=empId;
+      await setDoc(doc(db,"users",id),uObj);return;
     }
     if(!storeId)throw{userMsg:"Apna store chunein."};
-    await setDoc(doc(db,"users",id),{name,mobile,role,storeId,status:"pending",since:key(new Date())});
+    const uObj={name,mobile,role,storeId,status:"pending",since:key(new Date())};if(empId)uObj.empId=empId;
+    await setDoc(doc(db,"users",id),uObj);
   }catch(e){say(e)}finally{if(btn)btn.disabled=false}
 };
 $("vdone").onclick=async()=>{
@@ -1279,50 +1622,108 @@ $("again").onclick=async()=>{
   try{await deleteDoc(doc(db,"users",auth.currentUser.uid))}catch(e){say(e)}
 };
 
-let off,adminStarted=false;
+let off,adminStarted=false,lastUid=null;
 onAuthStateChanged(auth,async u=>{
-  off?.();
-  if(!u){gate("lf","");return}
-  try{
-    if((await getDoc(doc(db,"admins",u.uid))).exists()){
-      if(!adminStarted){adminStarted=true;startAdmin()}
-      return;
-    }
-  }catch(e){
-    if(e?.code==="unavailable"||e?.code==="auth/network-request-failed"){say(e);gate("lf","Internet check karke reload karein.");return}
+  // S16 fix: Account switch clears all listeners & previous user-bound state immediately
+  if((u?.uid||null)!==lastUid){
+    if(lastUid!==null){await clearPrivateLocalCache();resetUserState()}
+    lastUid=u?.uid||null;
   }
-  if(!u.emailVerified){
-    try{await u.reload()}catch{}
+  off?.();
+  if(!u){if(navigator.onLine)clearPrivateLocalCache();gate("lf","");return}
+  const sess=loadSession();
+  let isAdm=false;
+  try{
+    isAdm=(await getDoc(doc(db,"admins",u.uid))).exists();
+  }catch(e){
+    if(e?.code==="unavailable"||e?.code==="auth/network-request-failed"||!navigator.onLine){
+      // Offline par logout/login screen mat dikhao — cached session hint se sirf UI continue karo
+      if(sess?.uid===u.uid&&sess.isAdmin)isAdm=true;
+    }
+  }
+  if(isAdm){
+    saveSession({uid:u.uid,isAdmin:true});
+    if(!adminStarted){adminStarted=true;startAdmin()}
+    return;
+  }
+  const cachedApproved=sess?.uid===u.uid&&sess.me?.status==="approved";
+  if(!u.emailVerified&&!(cachedApproved&&!navigator.onLine)){
+    if(navigator.onLine){try{await u.reload()}catch{}}
     if(!u.emailVerified){
       gate("wait","");$("wh").textContent="📧 Email verify karein";
       $("wp").textContent=u.email+" par link bheja hai (spam folder bhi dekhein). Link dabakar wapas aayein.";
       $("again").hidden=true;$("vdone").hidden=$("vsend").hidden=false;return;
     }
   }
-  try{const r=await u.getIdTokenResult?.();if(r&&!r.claims.email_verified)await u.getIdToken(true)}catch{}
+  if(navigator.onLine){
+    try{const r=await u.getIdTokenResult?.();if(r&&!r.claims.email_verified)await u.getIdToken(true)}catch{}
+  }
   off=onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
-    if(s.metadata.hasPendingWrites)return;
-    if(!s.exists()){if(s.metadata.fromCache)return;if(started){location.reload();return}register();return}
+    if(!s.exists()){
+      if(s.metadata.fromCache){
+        if(!started&&cachedApproved){me=sess.me;start(u.uid).catch(say)}
+        else if(!started&&!navigator.onLine){
+          gate("wait","");
+          $("wh").textContent="📶 Internet band hai";
+          $("wp").textContent="Aap abhi bhi logged in hain (logout nahi hue). Pehli baar profile cache karne ke liye internet on karein — net aate hi app khud khul jayegi.";
+          $("again").hidden=$("vdone").hidden=$("vsend").hidden=true;
+        }
+        return;
+      }
+      if(started){resetUserState();clearPrivateLocalCache(true).finally(()=>location.reload());return}
+      register();return;
+    }
     const data=s.data();
     if(data.status==="approved"){
       if(started){
-        if(data.role!==me.role||data.storeId!==me.storeId){location.reload();return}
-        me=data;profileUI();render();
-      }else{me=data;start(u.uid).catch(say)}
+        if(!s.metadata.hasPendingWrites&&(data.role!==me.role||data.storeId!==me.storeId)){resetUserState();clearPrivateLocalCache(true).finally(()=>location.reload());return}
+        me=data;saveSession({uid:u.uid,isAdmin:false,me:data,storeName:homeName||"",storeGeo});profileUI();render();
+      }else{
+        me=data;saveSession({uid:u.uid,isAdmin:false,me:data,storeName:sess?.uid===u.uid?sess.storeName:"",storeGeo:sess?.uid===u.uid?sess.storeGeo:null});start(u.uid).catch(say);
+      }
       return;
     }
-    if(started){location.reload();return}
-    gate("wait","");const no=data.status==="rejected",hold=data.status==="waiting";
-    $("wh").textContent=hold?"⏳ Super Admin ke faisle ka intezaar":no?"Request manzoor nahi hui":"⏳ SM ke approval ka intezaar";
-    $("wp").textContent=hold?"Store transfer ho gaya hai. Super Admin aapko naya store denge ya hatayenge.":no?"Sahi store chunkar dobara register karein.":"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi.";
+    if(s.metadata.hasPendingWrites)return;
+    if(started){resetUserState();clearPrivateLocalCache(true).finally(()=>location.reload());return}
+    void clearPrivateLocalCache(false);
+    gate("wait","");const no=data.status==="rejected",hold=data.status==="waiting",isNewSm=data.role==="SM"&&!!data.pendingStoreName;
+    $("wh").textContent=hold?"⏳ Super Admin ke faisle ka intezaar":no?"Request manzoor nahi hui":isNewSm?"⏳ Super Admin approval ka intezaar":"⏳ SM ke approval ka intezaar";
+    $("wp").textContent=hold?"Store transfer ho gaya hai. Super Admin aapko naya store denge ya hatayenge.":no?"Sahi store chunkar dobara register karein.":isNewSm?("Naya store '" + data.pendingStoreName + "' aur SM access Super Admin approve karte hi khul jayega."):"Apne SM se Team page mein Approve karwayein. Approve hote hi app khul jayegi.";
     $("again").hidden=hold;$("vdone").hidden=$("vsend").hidden=true;
-  },say);
+  },e=>{
+    if(!started&&cachedApproved&&(e?.code==="unavailable"||!navigator.onLine)){
+      me=sess.me;start(u.uid).catch(say);return;
+    }
+    say(e);
+  });
 });
 
 // ---------- Start App ----------
+let storeGeo=null,stopStoreDoc;
+function watchStoreDoc(){
+  stopStoreDoc?.();
+  stopStoreDoc=onSnapshot(doc(db,"stores",home),s=>{
+    if(s.exists()){
+      const d=s.data();
+      storeName=homeName=(d.name||home).toUpperCase();
+      storeGeo=d.geo||null;
+      if(uid&&me)saveSession({uid,isAdmin:false,me,storeName:homeName,storeGeo});
+      renderStoreGeoUI();
+    }
+  },()=>{});
+}
 async function start(id){
   started=true;uid=id;home=sid=me.storeId;
-  storeName=homeName=((await getDoc(doc(db,"stores",home))).data()?.name||home).toUpperCase();
+  const sess=loadSession();
+  let sd={};
+  try{
+    const snap=await getDoc(doc(db,"stores",home));
+    if(snap.exists())sd=snap.data()||{};
+  }catch{}
+  storeName=homeName=(sd.name||(sess?.uid===id&&sess.storeName)||home).toUpperCase();
+  storeGeo=sd.geo||(sess?.uid===id?sess.storeGeo:null)||null;
+  saveSession({uid:id,isAdmin:false,me,storeName:homeName,storeGeo});
+  watchStoreDoc();
   watchMine();
   buildEntryFields();
   if(me.role==="SM"){
@@ -1358,21 +1759,25 @@ function watchTeam(onReady){
 function watchTargets(){stopTg?.();tg={};stopTg=onSnapshot(doc(db,"stores",sid,"targets",mk()),s=>{tg=s.exists()?s.data():{};render()},say)}
 
 // ---------- Navigation ----------
-const TITLES={dash:"Dashboard",entry:"Daily Entry",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
+const TITLES={dash:"Dashboard",entry:"Daily Entry",cam:"Geo Camera",ai:"AI Sahayak",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
 let animT;
 async function go(p){
   if(page==="entry"&&p!=="entry"&&dirty){
     if(!await askConfirm("Unsaved changes hain","Aapne Daily Entry save nahi ki hai. Page chhodne par changes hat jayenge.","Chhod dein",true))return;
     dirty=false;fill();
   }
+  if(page==="cam"&&p!=="cam")stopGeoCam();
   page=p;tdirty=false;drawer(false);
   $("title").textContent=TITLES[p];
   $("tsub").textContent=(storeName||"")+(me?" · "+ROLE[me.role]:"");
   document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!==p);
   document.querySelectorAll("#drawer [data-go],#bnav [data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===p));
+  $("aiFab").hidden=p==="ai"||p==="cam";
   $("mbar").hidden=!["dash","entry","targets"].includes(p);
   $("out").hidden=true;
   render();
+  if(p==="cam")openGeoCam();
+  if(p==="ai")openAiChat();
   const box=pg(p);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
   clearTimeout(animT);animT=setTimeout(()=>box.classList.remove("anim"),1200);
   scrollTo(0,0);
@@ -1537,9 +1942,10 @@ function dash(){
     add(el("div",null,"kpi"),el("span",isNow?"Din baaki":"Status"),el("b",isNow?daysLeft(false)+" din":mk()<curMk()?"Completed":"Upcoming"))
   );
   const acts=el("div",null,"hero-actions");
-  const b1=el("button","+ Entry bharein","hi");b1.onclick=()=>{const t=new Date();switchMonth(new Date(t.getFullYear(),t.getMonth(),1),key(t)).then(()=>go("entry"))};
-  const b2=el("button","📤 Report share");b2.onclick=()=>go("report");
-  acts.append(b1,b2);
+  const b1=el("button","+ Entry","hi");b1.onclick=()=>{const t=new Date();switchMonth(new Date(t.getFullYear(),t.getMonth(),1),key(t)).then(()=>go("entry"))};
+  const b2=el("button","📷 Geo Cam");b2.onclick=()=>go("cam");
+  const b3=el("button","📤 Report");b3.onclick=()=>go("report");
+  acts.append(b1,b2,b3);
   hero.append(el("small",(mine?me.name:storeName)+" · "+monthLabel(view)),el("div",rs(totalM),"big"),kpis,acts);
 
   const goal=mine?(me.role==="SM"?null:tg.alloc?.[uid]):tg.store;
@@ -1662,19 +2068,33 @@ $("f").onsubmit=async ev=>{
   $("save").disabled=true;
   const writeP=setDoc(doc(db,"users",uid,"data",sel),d);
   if(!navigator.onLine){
-    writeP.catch(e=>say(e));
+    syncState.pendingWrites=Math.max(1,syncState.pendingWrites+1);paintSysBanners();
+    writeP.then(()=>{syncState.pendingWrites=Math.max(0,syncState.pendingWrites-1);syncState.lastSyncedAt=Date.now();paintSysBanners()})
+      .catch(e=>{syncState.lastError=e?.code||"write-error";say(e)});
     dirty=false;myDays[sel]=d;fill();render();
-    toast("📶 Offline save ho gaya — net aane par cloud se sync hoga");
+    toast("📶 Device par save — sync pending (net aane par server se sync hoga)");
     $("save").disabled=false;
     await askShare();
     return;
   }
   try{
-    await writeP;
-    dirty=false;myDays[sel]=d;fill();render();
-    toast("✅ "+nice(sel)+" ki sales save ho gayi");
-    await askShare();
-  }catch(e){say(e)}
+    let tm;
+    const timed=await Promise.race([writeP.then(()=>"ok"),new Promise(r=>{tm=setTimeout(()=>r("timeout"),5000)})]);
+    clearTimeout(tm);
+    if(timed==="timeout"){
+      syncState.pendingWrites=Math.max(1,syncState.pendingWrites+1);paintSysBanners();
+      writeP.then(()=>{syncState.pendingWrites=Math.max(0,syncState.pendingWrites-1);syncState.lastSyncedAt=Date.now();paintSysBanners()})
+        .catch(e=>{syncState.pendingWrites=Math.max(0,syncState.pendingWrites-1);syncState.lastError=e?.code||"write-error";paintSysBanners();say(e)});
+      dirty=false;myDays[sel]=d;fill();render();
+      toast("📶 Slow net — device par save hua, sync pending");
+      await askShare();
+    }else{
+      syncState.lastSyncedAt=Date.now();paintSysBanners();
+      dirty=false;myDays[sel]=d;fill();render();
+      toast("✅ Server par save ho gaya: "+nice(sel));
+      await askShare();
+    }
+  }catch(e){syncState.lastError=e?.code||"write-error";say(e)}
   $("save").disabled=false;
 };
 
@@ -1832,9 +2252,7 @@ $("trep").onclick=async()=>{
 };
 $("shi").onclick=async()=>{
   if(!blob){toast("Image abhi ban rahi hai, 1 second baad try karein.");return}
-  const name="sales-report-"+$("rd").value+".png",file=new File([blob],name,{type:"image/png"});
-  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==="AbortError")return}
-  const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+  await nativeSaveOrShareFile({blob,fileName:"sales-report-"+$("rd").value+".png",mimeType:"image/png",preferShare:true});
 };
 $("csvBtn").onclick=()=>{
   if(!lastReport)return;
@@ -1924,7 +2342,8 @@ function team(){
   box.replaceChildren(card(storeName,pendingCount?pendingCount+" pending":list.length+" members",
     ...(list.length?list.map(([i,m])=>{
       const av=el("div",null,"av s");avatar(av,m);
-      const tel=el("a",m.mobile);tel.href="tel:"+m.mobile;
+      const mob=String(m.mobile||"").replace(/\D/g,"");
+      const tel=el("a",m.mobile||"–");if(mob)tel.href="tel:"+mob;
       const meta=el("div",null,"mut small");meta.append(ROLE[m.role]+" · ",tel);
       const top=el("div",null,"row auto");top.style.gap="6px";
       top.append(el("b",m.name),el("span",m.status==="pending"?"Pending":"Active",m.status==="pending"?"badge warn":"badge ok"));
@@ -1953,7 +2372,7 @@ function team(){
             acts.append(pr);
           }
           const dl=el("button","🗑️ Hatayein","danger sm");dl.onclick=async()=>{
-            if(!await askConfirm("Team se hatayein?",m.name+" ko store se delete kar dein? Unki sales store total se hat jayengi.","Delete karein",true))return;
+            if(!await askConfirm("Team se hatayein?",m.name+" ki profile hat jayegi aur unka access band ho jayega. Purane sales docs security rules se locked rahenge — permanent delete sirf Super Admin kar sakte hain.","Delete karein",true))return;
             try{await deleteDoc(doc(db,"users",i));toast("Team se delete ho gaya.")}catch(e){say(e)}
           };
           acts.append(dl);
@@ -1975,7 +2394,18 @@ function alerts(){
 
 // ---------- Feedback ----------
 let fbList=null,fbVideo=null;
-const when=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const FB_STATUS_LABEL={open:["New","warn"],in_progress:["In progress",""],done:["Resolved","ok"]};
+const coarseDeviceLabel=()=>{
+  const ua=navigator.userAgent||"";
+  const os=/Android/i.test(ua)?"Android":/iPhone|iPad|iPod/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac/i.test(ua)?"macOS":"Other";
+  const br=/Edg/i.test(ua)?"Edge":/Chrome/i.test(ua)?"Chrome":/Firefox/i.test(ua)?"Firefox":/Safari/i.test(ua)?"Safari":"Browser";
+  return(os+" · "+br+(window.Capacitor?" (APK)":"")).slice(0,80);
+};
+const when=t=>{
+  if(!t)return"–";
+  const ms=typeof t==="number"?t:(typeof t?.toMillis==="function"?t.toMillis():Date.now());
+  return new Date(ms).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+};
 const shot=f=>new Promise((ok,no)=>{
   if(!f){ok("");return}
   const img=new Image(),url=URL.createObjectURL(f);
@@ -1997,21 +2427,37 @@ const shot=f=>new Promise((ok,no)=>{
   img.onerror=()=>{URL.revokeObjectURL(url);no({userMsg:"Screenshot file nahi khuli."})};
   img.src=url;
 });
+if($("fbi")){
+  $("fbi").onchange=()=>{
+    const f=$("fbi").files?.[0];
+    if(!f){$("fbPrevWrap").hidden=true;return}
+    shot(f).then(data=>{$("fbPrevImg").src=data;$("fbPrevWrap").hidden=false})
+      .catch(e=>{$("fbi").value="";$("fbPrevWrap").hidden=true;say(e)});
+  };
+  $("fbPrevRem").onclick=()=>{$("fbi").value="";$("fbPrevImg").removeAttribute("src");$("fbPrevWrap").hidden=true};
+}
 function fbItem(f){
+  const [stLabel,stCls]=FB_STATUS_LABEL[f.status]||[f.status||"New","warn"];
+  const meta=el("div",null,"fb-meta-row");
+  if(f.ticketId)meta.append(el("span","#"+f.ticketId,"badge"));
+  if(f.category)meta.append(el("span",f.category,"badge"));
+  if(f.priority==="Urgent")meta.append(el("span","Urgent","badge bad"));
+  meta.append(el("span",stLabel,"badge "+stCls));
   const head=el("div",null,"row auto");head.style.justifyContent="space-between";head.style.marginBottom="6px";
-  head.append(el("span",when(f.at),"mut small"),el("span",f.status==="done"?"Theek ho gaya":"Pending",f.status==="done"?"badge ok":"badge warn"));
-  const k=[head,el("p",f.text)];
+  head.append(el("span",when(f.createdAt||f.at)+(f.appVersion?" · v"+f.appVersion:""),"mut small"),el("span",f.device||"","mut small"));
+  const k=[meta,head,el("p",f.text)];
   if(isImgData(f.image)){
     const i=el("img");i.src=f.image;i.alt="Screenshot";i.style.cssText="max-width:100%;border-radius:12px;border:1px solid var(--line)";
     k.push(add(el("details"),el("summary","Screenshot dekhein"),i));
   }
   if(f.video)k.push(el("div","🎥 Video attached (WhatsApp par share hua)","mut small"));
+  if(f.adminNote)k.push(add(el("div",null,"fb-note"),el("b","Admin reply: "),el("span",f.adminNote)));
   return k;
 }
 async function loadMine(){
   try{
     const s=await getDocs(query(collection(db,"feedback"),where("uid","==",uid)));
-    fbList=s.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);feedback();
+    fbList=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));feedback();
   }catch(e){fbList=null;say(e)}
 }
 function feedback(){
@@ -2023,9 +2469,19 @@ $("fbf").onsubmit=async ev=>{
   try{
     const image=await shot($("fbi").files[0]);fbVideo=$("fbv").files[0]||null;
     const text=$("fbt").value.trim();if(!text)throw{userMsg:"Apna message likhein."};
-    await setDoc(doc(db,"feedback",Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
-      {uid,name:me.name,role:me.role,store:homeName,text,image,video:!!fbVideo,status:"open",at:Date.now()});
-    $("fbf").reset();$("fbsv").hidden=!fbVideo;toast("✅ Feedback bhej diya");loadMine();
+    const category=$("fbCat").value||"Other";
+    const priority=$("fbPri").value==="Urgent"?"Urgent":"Normal";
+    const ticketId="SD-"+Date.now().toString(36).toUpperCase().slice(-5);
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    await setDoc(doc(db,"feedback",id),{
+      uid,name:me.name,role:me.role,storeId:home,store:homeName,
+      text,image,video:!!fbVideo,status:"open",
+      category,priority,ticketId,appVersion:APP_VERSION,device:coarseDeviceLabel(),
+      at:Date.now(),createdAt:serverTimestamp(),adminNote:""
+    });
+    $("fbf").reset();$("fbPrevWrap").hidden=true;$("fbsv").hidden=!fbVideo;
+    $("fbTicket").textContent="✅ Ticket #"+ticketId+" submit ho gaya (Status: New).";
+    toast("✅ Feedback #"+ticketId+" bhej diya");loadMine();
   }catch(e){say(e)}finally{if(btn)btn.disabled=false}
 };
 $("fbsv").onclick=async()=>{
@@ -2040,10 +2496,114 @@ $("fbsv").onclick=async()=>{
 let photo="",photoChanged=false;
 function profileUI(reset){
   avatar($("dav"),me);avatar($("pav"),me);
-  $("dname").textContent=me.name;$("drole").textContent=ROLE[me.role]+" · "+homeName;
-  if(reset){$("pn").value=me.name;$("pm").value=me.mobile;photo=me.photo||"";photoChanged=false}
+  $("dname").textContent=me.name;$("drole").textContent=ROLE[me.role]+" · "+homeName+(me.empId?" · "+me.empId:"");
+  if(reset){$("pn").value=me.name;$("pm").value=me.mobile;$("pe").value=me.empId||"";photo=me.photo||"";photoChanged=false}
   $("pinfo").textContent="Role: "+ROLE[me.role]+" · Store: "+homeName+" · Email: "+(auth.currentUser.email||"");
+  renderStoreGeoUI();
 }
+function renderStoreGeoUI(){
+  const cardEl=$("storeGeoCard");if(!cardEl||!me)return;
+  cardEl.hidden=false;
+  const isSm=me.role==="SM";
+  const hasGeo=isStoreGeoValid(storeGeo);
+  // M9 fix: SM can tag the store pin ONCE initially; moving/clearing a saved pin is Super Admin only.
+  const canSmTag=isSm&&!hasGeo;
+  $("sgPick").hidden=!canSmTag;
+  $("sgSaveRad").hidden=!canSmTag;
+  $("sgEditWrap").hidden=!canSmTag;
+  $("sgRad").disabled=!canSmTag;
+  $("sgClear").hidden=true;
+  if(hasGeo){
+    $("sgBadge").textContent="Tagged (Locked)";$("sgBadge").className="badge ok";
+    $("sgRad").value=String(storeGeo.radius||200);
+    $("sgAddr").value=storeGeo.address||"";
+    $("sgLat").value=String(storeGeo.lat);
+    $("sgLng").value=String(storeGeo.lng);
+    $("sgInfo").textContent=(storeGeo.address||"Store pin saved")+" · ("+storeGeo.lat.toFixed(5)+", "+storeGeo.lng.toFixed(5)+") · Radius: "+(storeGeo.radius||200)+"m"+(isSm?" · Pin locked (change ke liye Super Admin se kahein)":"");
+  }else{
+    $("sgBadge").textContent="Not set";$("sgBadge").className="badge warn";
+    $("sgAddr").value="";$("sgLat").value="";$("sgLng").value="";
+    $("sgInfo").textContent=isSm?"Abhi store location set nahi hai. Upar 'Auto-Pick' dabayein (ya neeche direct fill karein).":"Store location abhi SM ne tag nahi ki hai.";
+  }
+}
+const haversineM=(lat1,lon1,lat2,lon2)=>{
+  const R=6371000,rad=x=>x*Math.PI/180;
+  const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+};
+async function reverseGeocode(lat,lng){
+  if(!navigator.onLine)return"";
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),4000);
+  try{
+    const res=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lng),{signal:ctrl.signal});
+    if(!res.ok)return"";
+    const j=await res.json();
+    const a=j.address||{};
+    const parts=[a.suburb||a.neighbourhood||a.road,a.city||a.town||a.village||a.state_district,a.state,a.postcode].filter(Boolean);
+    return(parts.join(", ")||j.display_name||"").slice(0,220);
+  }catch{return""}finally{clearTimeout(tm)}
+}
+function getFreshGpsOnce(){
+  return new Promise((res,rej)=>{
+    if(!navigator.geolocation){rej({userMsg:"Is device mein GPS available nahi hai."});return}
+    navigator.geolocation.getCurrentPosition(pos=>res(pos),err=>{
+      const m={1:"Location permission allow karein.",2:"GPS signal nahi mila — bahar/khuli jagah try karein.",3:"GPS timeout — dobara try karein."}[err.code]||"Location nahi mili.";
+      rej({userMsg:m});
+    },{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+  });
+}
+async function pickStoreGeo(storeId,btn){
+  btn.disabled=true;const old=btn.textContent;btn.textContent="📍 GPS lock ho raha hai…";
+  try{
+    // Level 2 native mock check if running inside Capacitor APK
+    const nat=window.Capacitor?.Plugins?.GeoSecurity;
+    let lat,lng,acc=0;
+    if(nat?.getVerifiedLocation){
+      const r=await nat.getVerifiedLocation();
+      if(r?.mockDetected)throw{userMsg:"🚫 Fake GPS detect hua! Fake GPS app band karke store tag karein."};
+      if(r?.fresh===false||!Number.isFinite(Number(r?.lat))||!Number.isFinite(Number(r?.lng)))throw{userMsg:"⚠️ Fresh native GPS fix nahi mila — khuli jagah retry karein."};
+      lat=Number(r.lat);lng=Number(r.lng);acc=Number(r.accuracy)||0;
+    }else{
+      const pos=await getFreshGpsOnce();
+      lat=pos.coords.latitude;lng=pos.coords.longitude;acc=pos.coords.accuracy||0;
+    }
+    btn.textContent="🗺️ Address nikal raha hai…";
+    const address=((await reverseGeocode(lat,lng))||("Lat "+lat.toFixed(5)+", Lng "+lng.toFixed(5))).slice(0,240);
+    const radEl=storeId===home&&!$("app").hidden?$("sgRad"):null;
+    const radius=Math.max(50,Math.min(5000,Number(radEl?.value)||200));
+    const geo={lat:Number(lat.toFixed(6)),lng:Number(lng.toFixed(6)),radius,address,updatedAt:Date.now()};
+    await updateDoc(doc(db,"stores",storeId),{geo});
+    toast("✅ Store location tag ho gayi! (±"+Math.round(acc)+"m)");
+    return geo;
+  }catch(e){say(e);return null}
+  finally{btn.disabled=false;btn.textContent=old}
+}
+$("sgPick").onclick=async()=>{if(me.role==="SM"&&!isStoreGeoValid(storeGeo)){const g=await pickStoreGeo(home,$("sgPick"));if(g){storeGeo=g;renderStoreGeoUI()}}};
+$("sgSaveRad").onclick=async()=>{
+  if(me.role!=="SM"||isStoreGeoValid(storeGeo))return;
+  const lat=Number($("sgLat").value),lng=Number($("sgLng").value);
+  const address=$("sgAddr").value.trim().slice(0,240);
+  const radius=Math.max(50,Math.min(5000,Number($("sgRad").value)||200));
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180||(lat===0&&lng===0)){
+    toast("Pehle 'Auto-Pick' dabayein ya sahi Latitude/Longitude bharein.");return;
+  }
+  try{
+    const geo={lat:Number(lat.toFixed(6)),lng:Number(lng.toFixed(6)),radius,address:address||("Lat "+lat.toFixed(5)+", Lng "+lng.toFixed(5)),updatedAt:Date.now()};
+    await updateDoc(doc(db,"stores",home),{geo});storeGeo=geo;renderStoreGeoUI();
+    toast("✅ Store location & radius save ho gaya!");
+  }catch(e){say(e)}
+};
+$("sgClear").onclick=async()=>{
+  if(me.role!=="SM"||!storeGeo)return;
+  if(!await askConfirm("Store location hatayein?","Geofence badge temporarily off ho jayega.","Haan, hatayein",true))return;
+  try{
+    await updateDoc(doc(db,"stores",home),{geo:{lat:0,lng:0,radius:200,address:"",updatedAt:Date.now()}});
+    // Clean empty marker treated as unset
+    storeGeo=null;renderStoreGeoUI();toast("Store location clear ho gayi.");
+  }catch(e){say(e)}
+};
+
 $("ph").onchange=()=>{
   const f=$("ph").files[0];if(!f)return;
   const img=new Image(),url=URL.createObjectURL(f);
@@ -2061,10 +2621,11 @@ $("ph").onchange=()=>{
 };
 $("prf").onsubmit=async ev=>{
   ev.preventDefault();
-  const name=$("pn").value.trim(),mobile=$("pm").value.trim();
+  const name=$("pn").value.trim(),mobile=$("pm").value.trim(),empId=$("pe").value.trim().toUpperCase();
   if(!name){toast("Naam likhein.");return}
   if(!/^[0-9]{10}$/.test(mobile)){toast("10 digit mobile number likhein.");return}
-  const d={name,mobile};if(photoChanged&&photo)d.photo=photo;
+  if(empId&&!/^[A-Za-z0-9/_ -]{1,30}$/.test(empId)){toast("Employee ID mein sirf letters, numbers, -, / allowed hain.");return}
+  const d={name,mobile,empId};if(photoChanged&&photo)d.photo=photo;
   const btn=ev.submitter;if(btn)btn.disabled=true;
   try{
     if(me.role==="SM"){
@@ -2073,6 +2634,338 @@ $("prf").onsubmit=async ev=>{
     photoChanged=false;toast("✅ Profile save ho gayi");
   }catch(e){say(e)}finally{if(btn)btn.disabled=false}
 };
+
+// ---------- Geo Camera (Level 1 Anti-Spoof + Level 2 Native Capacitor Hook) ----------
+const CAM={
+  stream:null,watchId:null,facing:"user",mode:"store",
+  samples:[],lat:null,lng:null,acc:null,addr:"",ipCity:"",
+  serverOffset:0,trustedTime:false,mockBlocked:false,natVerified:false,natError:"",
+  suspicious:false,suspReason:"",ipMismatch:false,distM:null,chkCode:"",photoBlob:null,timer:null,gen:0
+};
+const isStoreGeoValid=g=>g&&Number.isFinite(g.lat)&&Number.isFinite(g.lng)&&!(g.lat===0&&g.lng===0);
+async function syncServerTime(){
+  if(!navigator.onLine){CAM.trustedTime=false;CAM.serverOffset=0;return}
+  try{
+    const res=await fetch("./version.json?_="+Date.now(),{method:"HEAD",cache:"no-store"});
+    const dt=res.headers.get("date");
+    if(dt){CAM.serverOffset=new Date(dt).getTime()-Date.now();CAM.trustedTime=true}
+  }catch{CAM.trustedTime=false}
+}
+async function checkIpCity(){
+  try{
+    const cached=sessionStorage.getItem("sd_ipcity");
+    if(cached!==null){CAM.ipCity=cached;return}
+  }catch{}
+  if(!navigator.onLine)return;
+  let city="";
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),3500);
+  try{
+    const res=await fetch("https://ipwho.is/",{signal:ctrl.signal});
+    if(res.ok){
+      const j=await res.json();
+      if(j?.success!==false)city=[j.city,j.region].filter(Boolean).join(", ");
+    }
+  }catch{}finally{clearTimeout(tm)}
+  CAM.ipCity=city;
+  try{sessionStorage.setItem("sd_ipcity",city)}catch{}
+}
+async function makeChkCode(str){
+  try{
+    if(crypto?.subtle){
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("SD-GEO-V1|"+str));
+      const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+      return hex.slice(0,4)+"-"+hex.slice(4,8);
+    }
+  }catch{}
+  let h=2166136261;
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  const s=(h>>>0).toString(16).toUpperCase().padStart(8,"0");
+  return s.slice(0,4)+"-"+s.slice(4,8);
+}
+function fmtStampTime(){
+  const d=new Date(Date.now()+(CAM.trustedTime?CAM.serverOffset:0));
+  return d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+}
+function evalCamSecurity(){
+  CAM.suspicious=false;CAM.suspReason="";CAM.ipMismatch=false;CAM.distM=null;
+  if(CAM.samples.length){
+    const last=CAM.samples.at(-1);
+    if(last.acc<=1){CAM.suspicious=true;CAM.suspReason="Low/fake accuracy (±"+last.acc.toFixed(1)+"m)"}
+    if(CAM.samples.length>=2){
+      const prev=CAM.samples.at(-2),dtS=Math.max(1,(last.ts-prev.ts)/1000);
+      const jumpM=haversineM(prev.lat,prev.lng,last.lat,last.lng);
+      if(jumpM/dtS>35){CAM.suspicious=true;CAM.suspReason="Sudden GPS jump"}
+      // L5 fix: Avoid flagging stationary indoor phones with normal accuracy; flag only suspiciously identical ultra-precise fixes.
+      if(CAM.samples.length>=4&&last.acc<=5&&CAM.samples.every(s=>s.lat===last.lat&&s.lng===last.lng&&s.acc===last.acc)){
+        CAM.suspicious=true;CAM.suspReason="Repeated identical GPS fix";
+      }
+    }
+  }
+  if(CAM.lat!=null&&isStoreGeoValid(storeGeo)){
+    CAM.distM=Math.round(haversineM(CAM.lat,CAM.lng,storeGeo.lat,storeGeo.lng));
+  }
+  if(CAM.ipCity&&CAM.addr){
+    const ipTok=CAM.ipCity.toLowerCase().split(",")[0].trim();
+    if(ipTok.length>3&&!CAM.addr.toLowerCase().includes(ipTok))CAM.ipMismatch=true;
+  }
+}
+function getCamStatus(){
+  if(CAM.mockBlocked)return{cls:"bad",text:"🚫 MOCK GPS SIGNAL"};
+  if(CAM.lat==null)return{cls:"warn",text:"📍 GPS lock ho raha…"};
+  if(CAM.suspicious)return{cls:"warn",text:"⚠️ Suspicious GPS"};
+  const natOk=!!(CAM.natVerified&&!CAM.mockBlocked&&CAM.acc!=null&&CAM.acc<=60);
+  if(CAM.mode==="field")return{cls:"ok",text:(natOk?"🛵 FIELD GEO-TAG":"🛵 FIELD (BEST-EFFORT)")+(CAM.distM!=null?" · "+fmtDist(CAM.distM):"")};
+  if(CAM.distM!=null){
+    const r=storeGeo.radius||200;
+    if(CAM.distM<=r){
+      return natOk
+        ?{cls:"ok",text:"✅ INSIDE STORE (Native OK) · "+fmtDist(CAM.distM)}
+        :{cls:"warn",text:"📍 INSIDE STORE (Web Geo-Tag) · "+fmtDist(CAM.distM)};
+    }
+    return{cls:"bad",text:"⚠️ OUTSIDE STORE · "+fmtDist(CAM.distM)};
+  }
+  return{cls:"warn",text:"📍 GPS ±"+Math.round(CAM.acc||0)+"m (Pin unset)"};
+}
+const fmtDist=m=>m>=1000?(m/1000).toFixed(1)+" km":m+"m";
+async function paintCamOverlay(){
+  if(!me||page!=="cam")return;
+  evalCamSecurity();
+  const st=getCamStatus();
+  const badge=$("camBadge");badge.textContent=st.text;badge.className="cam-pill "+st.cls;
+  $("camMode").textContent=CAM.mode==="store"?"🏪 Store":"🛵 Field";
+  const whoLine=me.name+(me.empId?" ("+me.empId+")":"")+" · "+ROLE[me.role]+" · "+homeName;
+  $("coWho").textContent=whoLine;
+  $("coAddr").textContent=CAM.addr||(CAM.lat!=null?"Lat "+CAM.lat.toFixed(5)+", Lng "+CAM.lng.toFixed(5):"GPS signal ka intezaar…");
+  const tsStr=fmtStampTime()+(CAM.trustedTime?" (Server)":" (Device)");
+  const chkRaw=whoLine+"|"+(CAM.lat?.toFixed(5)||0)+"|"+(CAM.lng?.toFixed(5)||0)+"|"+tsStr.slice(0,17);
+  CAM.chkCode=await makeChkCode(chkRaw);
+  $("coMeta").textContent=(CAM.lat!=null?CAM.lat.toFixed(5)+", "+CAM.lng.toFixed(5)+" (±"+Math.round(CAM.acc||0)+"m) · ":"")+tsStr+" · TAG:"+CAM.chkCode;
+
+  // Security chips below camera (honest assurance labels)
+  const natOn=!!window.Capacitor?.Plugins?.GeoSecurity;
+  const natChip=natOn
+    ?(CAM.natError?["bad","⚠️ Native Check Error: "+CAM.natError]:CAM.natVerified?["ok","🛡️ Native Mock Check: Passed (Device-Side)"]:["warn","🛡️ Native Mock Check: Pending"])
+    :["warn","ℹ️ Web Geo-Tag Mode (not OS-verified)"];
+  const chips=[
+    natChip,
+    [CAM.trustedTime?"ok":"warn",CAM.trustedTime?"🕐 Server Time Synced":"🕐 Device Time (Offline)"],
+    [CAM.suspicious?"warn":(CAM.lat!=null?"ok":""),CAM.suspicious?"⚠️ "+CAM.suspReason:(CAM.lat!=null?"📡 Fresh GPS OK":"📡 Sampling GPS…")],
+    [CAM.ipMismatch?"warn":(CAM.ipCity?"ok":""),CAM.ipMismatch?"🌐 IP/GPS Mismatch (verify)":(CAM.ipCity?"🌐 Network: "+CAM.ipCity:"🌐 Network check…")]
+  ];
+  $("camSecGrid").replaceChildren(...chips.map(([cls,txt])=>el("div",txt,"sec-chip "+cls)));
+  $("camShot").disabled=CAM.mockBlocked||!CAM.stream||(natOn&&(!CAM.natVerified||!!CAM.natError));
+}
+async function startCamStream(myGen=CAM.gen){
+  stopCamStream();
+  $("camBlock").hidden=true;
+  $("camVid").hidden=false;$("camImg").hidden=true;
+  $("camLiveBtns").hidden=false;$("camDoneBtns").hidden=true;
+  $("camVid").classList.toggle("mirror",CAM.facing==="user");
+  if(!navigator.mediaDevices?.getUserMedia){
+    $("camBlock").hidden=false;$("cbIcon").textContent="⚠️";
+    $("cbTitle").textContent="Camera supported nahi hai";
+    $("cbMsg").textContent="HTTPS par Chrome/Safari ya Sales Diary APK use karein.";
+    return;
+  }
+  try{
+    const strm=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing,width:{ideal:1080},height:{ideal:1440}},audio:false});
+    // M7 fix: If user left camera page while waiting for permission, immediately stop stray tracks.
+    if(myGen!==CAM.gen||page!=="cam"){strm.getTracks().forEach(t=>t.stop());return}
+    CAM.stream=strm;
+    $("camVid").srcObject=CAM.stream;
+    await $("camVid").play().catch(()=>{});
+    if(myGen!==CAM.gen||page!=="cam"){stopCamStream();return}
+    paintCamOverlay();
+  }catch{
+    if(myGen!==CAM.gen||page!=="cam")return;
+    $("camBlock").hidden=false;$("cbIcon").textContent="📷";
+    $("cbTitle").textContent="Camera Permission chahiye";
+    $("cbMsg").textContent="Browser/App settings mein Camera allow karke 'Dobara Try Karein' dabayein.";
+  }
+}
+function stopCamStream(){
+  if(CAM.stream){CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null}
+}
+async function startGpsWatch(myGen=CAM.gen){
+  if(CAM.watchId!=null){navigator.geolocation?.clearWatch(CAM.watchId);CAM.watchId=null}
+  CAM.samples=[];CAM.lat=null;CAM.lng=null;CAM.acc=null;CAM.addr="";CAM.mockBlocked=false;CAM.natVerified=false;CAM.natError="";
+  // H2 fix: When native Capacitor GeoSecurity plugin exists, FAIL CLOSED — never fall back to or overwrite with web GPS!
+  const nat=window.Capacitor?.Plugins?.GeoSecurity;
+  if(nat?.getVerifiedLocation){
+    try{
+      const r=await nat.getVerifiedLocation();
+      if(myGen!==CAM.gen||page!=="cam")return;
+      if(r?.mockDetected){
+        CAM.mockBlocked=true;
+        $("camBlock").hidden=false;$("cbIcon").textContent="🚫";
+        $("cbTitle").textContent="Mock / Fake GPS Signal Detected!";
+        $("cbMsg").textContent="Is device par Mock/Fake Location active dikha raha hai. Use band karke Dobara Try Karein.";
+        paintCamOverlay();return;
+      }
+      if(!Number.isFinite(Number(r?.lat))||!Number.isFinite(Number(r?.lng))||r?.fresh===false){
+        CAM.natVerified=false;CAM.natError="Stale/missing native GPS fix";
+        $("camBlock").hidden=false;$("cbIcon").textContent="📍";
+        $("cbTitle").textContent="Fresh GPS Fix Nahi Mila";
+        $("cbMsg").textContent="Precise location ON karke khuli jagah mein 'Dobara Try Karein' dabayein.";
+        paintCamOverlay();return;
+      }
+      CAM.lat=Number(r.lat);CAM.lng=Number(r.lng);CAM.acc=Number(r.accuracy)||0;
+      CAM.natVerified=true;CAM.natError="";
+      CAM.samples.push({lat:CAM.lat,lng:CAM.lng,acc:CAM.acc,ts:Number(r.timestamp)||Date.now()});
+      reverseGeocode(CAM.lat,CAM.lng).then(a=>{if(a&&myGen===CAM.gen&&page==="cam"){CAM.addr=a;paintCamOverlay()}});
+      paintCamOverlay();
+    }catch(e){
+      if(myGen!==CAM.gen||page!=="cam")return;
+      CAM.natVerified=false;CAM.natError=String(e?.message||"unavailable").slice(0,64);
+      $("camBlock").hidden=false;$("cbIcon").textContent="⚠️";
+      $("cbTitle").textContent="Native GPS Check Fail";
+      $("cbMsg").textContent=CAM.natError+" — App Settings mein Precise Location ON karke Dobara Try Karein.";
+      paintCamOverlay();
+    }
+    return;
+  }
+  if(!navigator.geolocation){paintCamOverlay();return}
+  let geoFetched=false;
+  CAM.watchId=navigator.geolocation.watchPosition(pos=>{
+    if(myGen!==CAM.gen||page!=="cam")return;
+    const c=pos.coords;
+    if(Date.now()-pos.timestamp>30000)return;
+    CAM.lat=c.latitude;CAM.lng=c.longitude;CAM.acc=c.accuracy||0;
+    CAM.samples.push({lat:CAM.lat,lng:CAM.lng,acc:CAM.acc,ts:pos.timestamp||Date.now()});
+    if(CAM.samples.length>4)CAM.samples.shift();
+    if(!geoFetched){geoFetched=true;reverseGeocode(CAM.lat,CAM.lng).then(a=>{if(a&&myGen===CAM.gen&&page==="cam"){CAM.addr=a;paintCamOverlay()}})}
+    paintCamOverlay();
+  },()=>{if(myGen===CAM.gen)paintCamOverlay()},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+}
+async function openGeoCam(){
+  const myGen=++CAM.gen;
+  CAM.photoBlob=null;
+  syncServerTime().then(()=>{if(myGen===CAM.gen)paintCamOverlay()});
+  checkIpCity().then(()=>{if(myGen===CAM.gen)paintCamOverlay()});
+  await startCamStream(myGen);
+  if(myGen!==CAM.gen||page!=="cam")return;
+  startGpsWatch(myGen);
+  clearInterval(CAM.timer);
+  CAM.timer=setInterval(()=>{if(myGen===CAM.gen&&page==="cam")paintCamOverlay()},2000);
+}
+function stopGeoCam(){
+  CAM.gen++;
+  stopCamStream();
+  if(CAM.watchId!=null){navigator.geolocation?.clearWatch(CAM.watchId);CAM.watchId=null}
+  clearInterval(CAM.timer);CAM.timer=null;
+}
+function wrapCanvasText(g,text,x,y,maxW,lh,maxLines=2){
+  const words=String(text||"").split(" ");let line="",lines=[];
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(g.measureText(test).width>maxW&&line){lines.push(line);line=w;if(lines.length>=maxLines-1)break}
+    else line=test;
+  }
+  lines.push(line);
+  lines.slice(0,maxLines).forEach((l,i)=>g.fillText(l,x,y+i*lh,maxW));
+  return lines.length;
+}
+async function captureGeoPhoto(){
+  if(CAM.mockBlocked){toast("🚫 Mock GPS band karein!");return}
+  const vid=$("camVid");if(!vid.videoWidth){toast("Camera ready ho raha hai…");return}
+  // Level 2 native re-check right at capture moment (fail-closed if plugin reports error/mock)
+  const nat=window.Capacitor?.Plugins?.GeoSecurity;
+  if(nat?.getVerifiedLocation){
+    try{
+      const r=await nat.getVerifiedLocation();
+      if(r?.mockDetected){CAM.mockBlocked=true;CAM.natVerified=false;paintCamOverlay();toast("🚫 Mock GPS Detected! Capture blocked.");return}
+      if(r?.fresh===false||!Number.isFinite(Number(r?.lat))||!Number.isFinite(Number(r?.lng))){CAM.natVerified=false;CAM.natError="Stale/missing native fix";paintCamOverlay();toast("⚠️ Fresh native GPS fix nahi mila — capture roka gaya.");return}
+      CAM.lat=Number(r.lat);CAM.lng=Number(r.lng);CAM.acc=Number(r.accuracy)||0;
+      CAM.natVerified=true;CAM.natError="";
+    }catch(e){
+      CAM.natVerified=false;CAM.natError=String(e?.message||"check failed").slice(0,64);
+      paintCamOverlay();
+      toast("🚫 Native GPS verify fail — capture roka gaya.");return;
+    }
+  }
+  await paintCamOverlay();
+  const vw=vid.videoWidth,vh=vid.videoHeight;
+  const W=Math.min(1080,vw),H=Math.round(vh*(W/vw));
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d");
+  // Un-mirror front camera so faces & geotag text look natural
+  g.save();
+  if(CAM.facing==="user"){g.translate(W,0);g.scale(-1,1)}
+  g.drawImage(vid,0,0,W,H);
+  g.restore();
+
+  // Bottom translucent Geotag Card
+  const pad=Math.round(W*0.032),cardW=W-pad*2,cardH=Math.round(Math.max(195,W*0.24));
+  const cx=pad,cy=H-cardH-pad;
+  g.fillStyle="rgba(7,17,19,0.80)";
+  g.beginPath();g.roundRect(cx,cy,cardW,cardH,Math.round(W*0.024));g.fill();
+  g.strokeStyle="rgba(255,255,255,0.22)";g.lineWidth=2;g.stroke();
+
+  // Status pill top-left inside photo
+  const st=getCamStatus();
+  g.font="700 "+Math.round(W*0.024)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  const pillW=Math.min(cardW*0.74,g.measureText(st.text).width+34),pillH=Math.round(W*0.048);
+  g.fillStyle=st.cls==="ok"?"rgba(10,124,102,0.92)":st.cls==="bad"?"rgba(207,46,57,0.92)":"rgba(196,122,7,0.92)";
+  g.beginPath();g.roundRect(pad,pad,pillW,pillH,pillH/2);g.fill();
+  g.fillStyle="#fff";g.fillText(st.text,pad+17,pad+pillH*0.66,pillW-24);
+
+  // Subtle brand mark top-right
+  g.textAlign="right";g.font="800 "+Math.round(W*0.022)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  g.fillStyle="rgba(255,255,255,0.85)";
+  g.fillText("Sales Diary Geo-Tag",W-pad,pad+pillH*0.66);
+  g.textAlign="left";
+
+  // Geotag Text Lines
+  const tx=cx+Math.round(W*0.03),mw=cardW-Math.round(W*0.06);
+  let ty=cy+Math.round(cardH*0.23);
+  g.fillStyle="#fff";g.font="800 "+Math.round(W*0.033)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  g.fillText(me.name+(me.empId?"  |  "+me.empId:""),tx,ty,mw);
+  ty+=Math.round(cardH*0.17);
+  g.fillStyle="#7ee6c8";g.font="700 "+Math.round(W*0.026)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  g.fillText(ROLE[me.role]+"  ·  "+homeName,tx,ty,mw);
+  ty+=Math.round(cardH*0.17);
+  g.fillStyle="rgba(255,255,255,0.92)";g.font="500 "+Math.round(W*0.022)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  const addrTxt=CAM.addr||(CAM.lat!=null?"Lat "+CAM.lat.toFixed(5)+", Lng "+CAM.lng.toFixed(5):"GPS unavailable");
+  const usedLines=wrapCanvasText(g,"📍 "+addrTxt,tx,ty,mw,Math.round(W*0.029),2);
+  ty+=Math.round(W*0.029)*usedLines+Math.round(cardH*0.05);
+  g.fillStyle="rgba(255,255,255,0.78)";g.font="600 "+Math.round(W*0.020)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  const flags=[CAM.trustedTime?"Server Time":"Device Time"];
+  if(CAM.suspicious)flags.push("⚠ Suspicious GPS");
+  if(CAM.ipMismatch)flags.push("⚠ IP Mismatch");
+  g.fillText((CAM.lat!=null?CAM.lat.toFixed(5)+", "+CAM.lng.toFixed(5)+" (±"+Math.round(CAM.acc||0)+"m)  ·  ":"")+fmtStampTime()+"  ·  "+flags.join(", "),tx,ty,mw);
+  ty+=Math.round(cardH*0.12);
+  g.fillStyle="rgba(255,255,255,0.65)";g.font="700 "+Math.round(W*0.017)+"px 'Plus Jakarta Sans',system-ui,sans-serif";
+  const footerNote=CAM.natVerified
+    ?("TAG: "+CAM.chkCode+"  |  Device-Side Mock Check Passed (Not Server-Signed)")
+    :("TAG: "+CAM.chkCode+"  |  Best-Effort Geo-Tag Photo (Not Server-Signed)");
+  g.fillText(footerNote,tx,Math.min(cy+cardH-12,ty),mw);
+
+  $("camImg").src=c.toDataURL("image/jpeg",0.9);
+  CAM.photoBlob=await new Promise(res=>c.toBlob(b=>res(b),"image/jpeg",0.9));
+  stopCamStream();
+  $("camVid").hidden=true;$("camImg").hidden=false;
+  $("camLiveBtns").hidden=true;$("camDoneBtns").hidden=false;
+  toast("📸 Geotag photo ready — Save ya WhatsApp share karein!");
+}
+$("camFlip").onclick=()=>{CAM.facing=CAM.facing==="user"?"environment":"user";startCamStream()};
+$("camMode").onclick=()=>{CAM.mode=CAM.mode==="store"?"field":"store";paintCamOverlay()};
+$("camShot").onclick=captureGeoPhoto;
+$("cbRetry").onclick=openGeoCam;
+$("camRetake").onclick=()=>{CAM.photoBlob=null;startCamStream()};
+$("camSave").onclick=async()=>{
+  if(!CAM.photoBlob)return;
+  const name="geotag-"+(me.empId||me.name).replace(/[^A-Za-z0-9_-]/g,"_")+"-"+key(new Date())+".jpg";
+  await nativeSaveOrShareFile({blob:CAM.photoBlob,fileName:name,mimeType:"image/jpeg",preferShare:false});
+  toast("📥 Photo phone mein save ho gayi!");
+};
+$("camShare").onclick=async()=>{
+  if(!CAM.photoBlob)return;
+  const name="geotag-"+key(new Date())+".jpg";
+  const cap=me.name+(me.empId?" ("+me.empId+")":"")+" · "+ROLE[me.role]+" · "+homeName+"\n"+getCamStatus().text+"\nTAG: "+CAM.chkCode+" (not server-signed)";
+  const shared=await nativeSaveOrShareFile({blob:CAM.photoBlob,fileName:name,mimeType:"image/jpeg",text:cap,preferShare:true});
+  if(!shared)toast("Photo download ho gayi — WhatsApp mein attach karke bhej dein.");
+};
+
 $("emf").onsubmit=async ev=>{
   ev.preventDefault();
   try{
@@ -2090,12 +2983,557 @@ $("pwf").onsubmit=async ev=>{
   }catch(e){say(e)}
 };
 
+// ---------- Hybrid AI Sahayak (Offline Smart KB + Online Gemini Proxy) ----------
+const AI={
+  kbMeta:null,chunks:[],videos:[],cfg:{enabled:false,proxyUrl:"",kbVersion:""},
+  loadedVer:"",loading:false,history:[],rec:null,listening:false,inited:false
+};
+const AI_IDB="sd_kb_db",AI_STORE="kv";
+const idbOpen=()=>new Promise((res,rej)=>{
+  if(!("indexedDB" in window))return rej(new Error("no-idb"));
+  const r=indexedDB.open(AI_IDB,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore(AI_STORE);
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+});
+const idbGet=async k=>{try{const d=await idbOpen();return await new Promise(r=>{const q=d.transaction(AI_STORE,"readonly").objectStore(AI_STORE).get(k);q.onsuccess=()=>r(q.result??null);q.onerror=()=>r(null)})}catch{return null}};
+const idbSet=async(k,v)=>{try{const d=await idbOpen();return await new Promise(r=>{const tx=d.transaction(AI_STORE,"readwrite");tx.objectStore(AI_STORE).put(v,k);tx.oncomplete=()=>r(true);tx.onerror=()=>r(false);tx.onabort=()=>r(false)})}catch{return false}};
+const idbDel=async k=>{try{const d=await idbOpen();return await new Promise(r=>{const tx=d.transaction(AI_STORE,"readwrite");tx.objectStore(AI_STORE).delete(k);tx.oncomplete=()=>r(true);tx.onerror=()=>r(false);tx.onabort=()=>r(false)})}catch{return false}};
+
+// Built-in Sales Diary App Guide (always available offline even before KB upload)
+const APP_GUIDE=[
+  {title:"Daily Entry kaise bharein?",topic:"Sales Diary Guide",year:"2026",text:"Left menu ya bottom bar mein 'Entry' kholein → Date chunein → har category ke Pieces aur Amount bharein (0 pieces par amount auto-lock rehta hai) → Save dabayein. Internet band ho to entry offline queue mein save hoti hai aur net aate hi cloud se sync ho jati hai."},
+  {title:"WhatsApp Report kaise bhejein?",topic:"Sales Diary Guide",year:"2026",text:"'Report' page kholein → TODAY ya MTD aur Store/Apna/Team Member chunein → Copy text, WhatsApp share, ya Report Image button dabayein. Report bina ₹/comma ke exact format (e.g. 2/47656) mein banti hai."},
+  {title:"Targets kaise set aur distribute karein?",topic:"Sales Diary Guide",year:"2026",text:"SM 'Targets' page mein pehle Store Target set karein, phir members mein manually ya Equal Split se baantein. Targets har mahine alag save hote hain (mergeFields safe save)."},
+  {title:"Geo Camera kaise use karein?",topic:"Sales Diary Guide",year:"2026",text:"Menu ya Home par 'Geo Camera' kholein → instant front camera khulega (flip button se rear). Store/Field mode chunein → shutter dabayein → photo par Name, Role, Store, Emp ID, Date/Time, Lat/Lng, Address aur CHK code auto stamp hoga. Photo phone mein save hoti hai (Firebase storage 0 KB)."},
+  {title:"Employee ID aur Store Geo-Location kaise set karein?",topic:"Sales Diary Guide",year:"2026",text:"'Profile' page kholein → Employee ID box mein apna EMP ID (jaise EMP-1042) bharein aur Save karein. SM 'Store Geo-Location' card mein 'Auto-Pick Current Store Location' (1 click) se ya seedha Address/Lat/Lng/Radius type karke Save kar sakte hain."},
+  {title:"Offline mode & logout safety",topic:"Sales Diary Guide",year:"2026",text:"Sales Diary v2.1.1+ mein internet band hone ya page refresh karne par aap logout nahi honge. Cached data dikhta hai aur naye saves net aate hi sync hote hain. Naye login ke liye internet zaroori hai isliye field mein bina zaroorat logout na karein."},
+  {title:"Team approve / transfer kaise karein?",topic:"Sales Diary Guide",year:"2026",text:"SM 'Team' page mein pending BP/Technician requests Approve ya Reject kar sakte hain. Agar SM busy ho to Super Admin bhi Overview/Users tab se approve kar sakte hain."},
+  {title:"App update kaise karein?",topic:"Sales Diary Guide",year:"2026",text:"'Profile' page mein 'Check for Update' dabayein. Naya version available hone par upar banner mein 'Update Now' button dikhega — ek click mein install & reload ho jayega."}
+];
+
+// Trilingual synonym groups (Hindi Devanagari <-> Hinglish <-> English)
+const AI_SYN=[
+  ["वारंटी","गारंटी","पॉलिसी","एसओपी","warranty","warenty","sop","policy","rules","rule","guideline","guidelines"],
+  ["बायबैक","बेचना","बेचने","एक्सचेंज","buyback","bb","sell","exchange","trade","switch"],
+  ["क्यूसी","चेक","ग्रेडिंग","qc","quality","check","grade","grading","inspection","pdi"],
+  ["एडीएलडी","क्लेम","नुकसान","टूट","डैमेज","स्क्रीन","adld","claim","damage","broken","screen","theft","liquid","protection"],
+  ["ईएमआई","किस्त","फाइनेंस","बजाज","emi","kist","finance","bajaj","finserv","mobikwik","zest","card","merchant","loan"],
+  ["लैपटॉप","कंप्यूटर","मैकबुक","laptop","macbook","computer","notebook"],
+  ["घड़ी","वॉच","स्मार्टवॉच","watch","apple","smartwatch","iwatch"],
+  ["स्पीकर","मार्शल","marshall","kilburn","emberton","acton","stanmore","speaker","audio"],
+  ["कैमरा","डीएसएलआर","गोप्रो","प्लेस्टेशन","एक्सबॉक्स","gopro","dslr","camera","playstation","ps4","ps5","xbox","console"],
+  ["एक्सेसरीज","चार्जर","कवर","केबल","इयरबड","टेम्पट","accessories","accessory","acc","tempt","charger","cable","earbud","adapter"],
+  ["रिपेयर","सर्विस","पैक","repair","service","pack","doorstep","local","spare","part"],
+  ["हैप्पी","हैपी","गिफ्ट","कार्ड","happy","card","gift","voucher"],
+  ["अटेंडेंस","छुट्टी","सैलरी","पेरोल","पीपल","attendance","leave","salary","payroll","peoplestrong","hr"],
+  ["ऑर्डर","शॉपिफाई","ऑनलाइन","डिस्पैच","shopify","online","order","dispatch","delivery","courier"],
+  ["रिटेल","पैनल","बिलिंग","इन्वॉइस","डिजीवर्स","पोर्टर","retail","panel","billing","invoice","digiverse","porter"],
+  ["जॉइनिंग","किट","joining","kit","emd","onboarding"],
+  ["पेमेंट","पैसा","पैसे","यूपीआई","रिफंड","payment","pay","upi","cash","refund","scenario","scenarios"],
+  ["फॉर्म","शीट","व्हाट्सएप","लिंक","form","sheet","whatsapp","group","link"],
+  ["वीडियो","विज्ञापन","video","videos","ad","ads","training"],
+  ["एंट्री","सेल","बिक्री","entry","sale","sales","today","aaj","mtd"],
+  ["टारगेट","target","targets","goal","alloc","split"],
+  ["रिपोर्ट","report","share","format"],
+  ["कैमरा","जियो","लोकेशन","geo","camera","selfie","gps","spoof","pin"],
+  ["आईडी","एम्प्लॉई","emp","empid","employee","profile"],
+  ["प्राइस","कीमत","डिस्काउंट","ऑफर","price","cost","discount","offer","margin","pitch"],
+  ["समस्या","दिक्कत","प्रॉब्लम","problem","issue","error","help","solution","samadhan","kaise","how","kya","what","process","steps"]
+];
+const AI_STOP=new Set(["hai","hain","ka","ki","ke","ko","me","mein","se","par","pe","or","aur","ya","bhi","to","toh","ne","hi","na","ye","wo","woh","kuch","koi","kar","kare","karna","karein","karke","ho","hota","hoti","hote","tha","thi","the","is","are","was","were","be","been","a","an","the","of","to","in","for","on","at","by","with","from","as","and","or","that","this","it","can","will","my","our","your","mera","meri","mere","hamara","aap","aapka","mujhe","batao","bataiye","bata","chahiye","pls","please","sir","bhai","kya","kaise"]);
+
+const normTxt=s=>String(s||"").toLowerCase().replace(/[^\p{L}\p{N}\s/-]/gu," ").replace(/\s+/g," ").trim();
+const aiTokens=s=>normTxt(s).split(/\s+/).filter(w=>w.length>=2&&!AI_STOP.has(w));
+const expandTokens=toks=>{
+  const out=new Set(toks);
+  for(const t of toks){
+    for(const grp of AI_SYN){
+      if(grp.includes(t))for(const w of grp)if(w.length>=2&&!AI_STOP.has(w))out.add(w);
+    }
+  }
+  return [...out];
+};
+const detectScript=s=>/[\u0900-\u097F]/.test(s)?"hi":/\b(kaise|kya|mera|meri|aaj|batao|bata|kare|karein|hoga|nahi|hai|mein|kitna|chahiye|bheju|sakta|dikh|gaya)\b/i.test(s)?"hinglish":"en";
+
+function aiStatusUI(){
+  const mode=$("aiMode"),sub=$("aiSub"),foot=$("aiFoot");
+  if(!mode)return;
+  const hasProxy=!!(AI.cfg.enabled&&AI.cfg.proxyUrl&&isAllowedWorkerUrl(AI.cfg.proxyUrl));
+  if(hasProxy&&navigator.onLine){mode.textContent="🟢 Hybrid (Gemini AI + KB)";mode.className="badge ok"}
+  else if(AI.chunks.length){mode.textContent="⚡ Offline Smart KB";mode.className="badge warn"}
+  else{mode.textContent="⚡ App Guide + Live Data";mode.className="badge warn"}
+  if(sub)sub.textContent=`हिंदी · Hinglish · English | KB: ${AI.kbMeta?.docCount||0} docs, ${AI.videos.length} videos`;
+  if(foot)foot.textContent=AI.kbMeta?.version?`Protected KB v${AI.kbMeta.version} · Sirf approved staff · Read-only`:"App Guide ready · Super Admin AI KB tab se company JSON upload karein";
+}
+
+async function loadKb(force=false){
+  if(AI.loading)return;
+  AI.loading=true;
+  try{
+    // 1. Load cached KB immediately from IndexedDB so offline search is instant
+    if(!AI.chunks.length&&!force){
+      const cached=await idbGet("kb_bundle");
+      if(cached?.meta){
+        AI.kbMeta=cached.meta;AI.chunks=cached.chunks||[];AI.videos=cached.videos||[];AI.loadedVer=cached.meta.version||"";
+      }
+      const cCfg=await idbGet("ai_cfg");
+      if(cCfg)AI.cfg=cCfg;
+      aiStatusUI();
+    }
+    if(!navigator.onLine)return;
+    // 2. Check config/ai & kb/meta directly from SERVER (H1: catches Admin Clear KB & revoked access immediately)
+    try{
+      const cs=await getDocFromServer(doc(db,"config","ai"));
+      if(cs.exists()){AI.cfg={enabled:!!cs.data().enabled,proxyUrl:String(cs.data().proxyUrl||"").trim(),kbVersion:String(cs.data().kbVersion||"")};await idbSet("ai_cfg",AI.cfg)}
+    }catch(ce){
+      if(ce?.code==="permission-denied"){AI.cfg={enabled:false,proxyUrl:"",kbVersion:""};await idbDel("ai_cfg")}
+    }
+    let meta=null,serverChecked=false;
+    try{
+      const ms=await getDocFromServer(doc(db,"kb","meta"));
+      serverChecked=true;
+      if(ms.exists())meta=ms.data();
+    }catch(meErr){
+      if(meErr?.code==="permission-denied"){
+        AI.kbMeta=null;AI.chunks=[];AI.videos=[];AI.loadedVer="";await idbDel("kb_bundle");
+        return;
+      }
+    }
+    if(meta&&meta.version&&(force||meta.version!==AI.loadedVer||!AI.chunks.length)){
+      const count=Number(meta.bundleCount)||0;
+      const prefix=String(meta.bundlePrefix||"b_");
+      const chunks=[],videos=[];
+      for(let i=0;i<count;i++){
+        const bs=await getDocFromServer(doc(db,"kb",prefix+String(i).padStart(3,"0")));
+        if(bs.exists()){
+          const bd=bs.data();
+          if(Array.isArray(bd.chunks))chunks.push(...bd.chunks);
+          if(Array.isArray(bd.videos))videos.push(...bd.videos);
+        }else{
+          throw new Error("KB bundle missing: "+prefix+String(i).padStart(3,"0"));
+        }
+      }
+      AI.kbMeta=meta;AI.chunks=chunks;AI.videos=videos;AI.loadedVer=meta.version;
+      const cachedOk=await idbSet("kb_bundle",{meta,chunks,videos});
+      if(!cachedOk&&force)toast("⚠️ KB online load hua, par phone offline cache quota full tha.");
+    }else if(serverChecked&&!meta){
+      AI.kbMeta=null;AI.chunks=[];AI.videos=[];AI.loadedVer="";await idbDel("kb_bundle");
+    }
+  }catch(e){if(force)say(e)}finally{AI.loading=false;aiStatusUI()}
+}
+
+function buildLiveStatsSummary(){
+  if(!me)return"";
+  const todayK=key(new Date()),curM=curMk();
+  const mineToday=sumDays(myDays,[todayK]);
+  const mineMtdList=Object.keys(myDays).filter(d=>d.startsWith(curM));
+  const mineMtd=sumDays(myDays,mineMtdList);
+  const mg=merged();
+  const storeToday=sumDays(mg,[todayK]);
+  const storeMtdList=Object.keys(mg).filter(d=>d.startsWith(curM));
+  const storeMtd=sumDays(mg,storeMtdList);
+  const stTg=tg?.store||{};
+  const myTg=tg?.alloc?.[uid]||{};
+  const lines=[
+    `User: ${me.name} | Role: ${ROLE[me.role]} | Store: ${homeName||sid}`+(me.empId?` | Emp ID: ${me.empId}`:""),
+    `Today (${todayK}) Mine: ${pieces(mineToday)} pcs, ₹${Math.round(money(mineToday))} (PP:${iq(mineToday,"ppQ")}/${iq(mineToday,"ppA")}, Lap:${iq(mineToday,"lapQ")}/${iq(mineToday,"lapA")}, SW:${iq(mineToday,"swQ")}/${iq(mineToday,"swA")}, Acc:${iq(mineToday,"accQ")}/${iq(mineToday,"accA")}, BB:${iq(mineToday,"bbQ")}, EW:${iq(mineToday,"ewQ")}/${iq(mineToday,"ewA")}, ADLD:${iq(mineToday,"adldQ")}/${iq(mineToday,"adldA")}, GR:${iq(mineToday,"grQ")})`,
+    `MTD (${curM}) Mine: ${pieces(mineMtd)} pcs, ₹${Math.round(money(mineMtd))} (${mineMtdList.length} days saved)`,
+    `Today Store (${homeName}): ${pieces(storeToday)} pcs, ₹${Math.round(money(storeToday))}`,
+    `MTD Store (${homeName}): ${pieces(storeMtd)} pcs, ₹${Math.round(money(storeMtd))}`,
+    `Store Geo: ${isStoreGeoValid(storeGeo)?`Tagged (±${storeGeo.radius||150}m)`:`Not set`}`
+  ];
+  if(Object.keys(stTg).length){
+    const tgAmt=C.reduce((s,c)=>s+(c[2]?num(stTg,c[0]+"A"):0),0);
+    if(tgAmt>0)lines.push(`Store Target Amount (${curM}): ₹${Math.round(tgAmt)} | Remaining: ₹${Math.max(0,Math.round(tgAmt-money(storeMtd)))}`);
+  }
+  if(Object.keys(myTg).length){
+    const mtAmt=C.reduce((s,c)=>s+(c[2]?num(myTg,c[0]+"A"):0),0);
+    if(mtAmt>0)lines.push(`My Target Amount (${curM}): ₹${Math.round(mtAmt)} | Remaining: ₹${Math.max(0,Math.round(mtAmt-money(mineMtd)))}`);
+  }
+  return lines.join("\n");
+}
+
+function tryLiveAppAnswer(q){
+  const n=normTxt(q),lang=detectScript(q);
+  if(!me)return null;
+  const isSaleQ=/(aaj|today|mera|meri|my|store|mtd|mahine|month).{0,24}(sale|sales|बिक्री|सेल|total|kitna|kitni|amount|pcs|count)/.test(n)||/^(aaj ki sale|today sale|mera mtd|store mtd|store total|target)/.test(n);
+  const isTargetQ=/(target|टारगेट|bacha|remaining|goal)/.test(n)&&/(mera|meri|my|store|kitna|kitni|mtd|aaj|today|how)/.test(n);
+  const isEmpQ=/(mera|my|apna).{0,15}(emp|employee|id|आईडी)/.test(n);
+  if(!isSaleQ&&!isTargetQ&&!isEmpQ)return null;
+  const todayK=key(new Date()),curM=curMk();
+  const mineT=sumDays(myDays,[todayK]),mineM=sumDays(myDays,Object.keys(myDays).filter(d=>d.startsWith(curM)));
+  const mg=merged(),stT=sumDays(mg,[todayK]),stM=sumDays(mg,Object.keys(mg).filter(d=>d.startsWith(curM)));
+  if(isEmpQ){
+    return{
+      mode:"Live App Data",
+      text:me.empId
+        ?(lang==="hi"?`आपकी Employee ID है: ${me.empId} (${ROLE[me.role]} · ${homeName})।`:`Aapki Employee ID hai: ${me.empId} (${ROLE[me.role]} · ${homeName}).`)
+        :(lang==="hi"?`आपकी Profile में अभी Employee ID सेट नहीं है। Profile पेज पर जाकर भरें और Save करें।`:`Aapki Profile mein abhi Employee ID set nahi hai. Profile page par jakar bharein aur Save karein.`),
+      sources:[],videos:[]
+    };
+  }
+  const stTgAmt=C.reduce((s,c)=>s+(c[2]?num(tg?.store,c[0]+"A"):0),0);
+  const myTgAmt=C.reduce((s,c)=>s+(c[2]?num(tg?.alloc?.[uid],c[0]+"A"):0),0);
+  const out=[];
+  if(lang==="hi"){
+    out.push(`📊 आज (${todayK}) आपकी सेल: ${pieces(mineT)} pcs · ₹${Math.round(money(mineT)).toLocaleString("en-IN")}`);
+    out.push(`📅 इस महीने (MTD) आपकी सेल: ${pieces(mineM)} pcs · ₹${Math.round(money(mineM)).toLocaleString("en-IN")}`);
+    out.push(`🏬 पूरे स्टोर (${homeName}) — आज: ${pieces(stT)} pcs · ₹${Math.round(money(stT)).toLocaleString("en-IN")} | MTD: ${pieces(stM)} pcs · ₹${Math.round(money(stM)).toLocaleString("en-IN")}`);
+    if(myTgAmt>0)out.push(`🎯 आपका टारगेट: ₹${Math.round(myTgAmt).toLocaleString("en-IN")} (बाकी: ₹${Math.max(0,Math.round(myTgAmt-money(mineM))).toLocaleString("en-IN")})`);
+    if(stTgAmt>0)out.push(`🏁 स्टोर टारगेट: ₹${Math.round(stTgAmt).toLocaleString("en-IN")} (बाकी: ₹${Math.max(0,Math.round(stTgAmt-money(stM))).toLocaleString("en-IN")})`);
+  }else if(lang==="en"){
+    out.push(`📊 Today (${todayK}) Your Sale: ${pieces(mineT)} pcs · ₹${Math.round(money(mineT)).toLocaleString("en-IN")}`);
+    out.push(`📅 MTD Your Sale: ${pieces(mineM)} pcs · ₹${Math.round(money(mineM)).toLocaleString("en-IN")}`);
+    out.push(`🏬 Store (${homeName}) — Today: ${pieces(stT)} pcs · ₹${Math.round(money(stT)).toLocaleString("en-IN")} | MTD: ${pieces(stM)} pcs · ₹${Math.round(money(stM)).toLocaleString("en-IN")}`);
+    if(myTgAmt>0)out.push(`🎯 Your Target: ₹${Math.round(myTgAmt).toLocaleString("en-IN")} (Remaining: ₹${Math.max(0,Math.round(myTgAmt-money(mineM))).toLocaleString("en-IN")})`);
+    if(stTgAmt>0)out.push(`🏁 Store Target: ₹${Math.round(stTgAmt).toLocaleString("en-IN")} (Remaining: ₹${Math.max(0,Math.round(stTgAmt-money(stM))).toLocaleString("en-IN")})`);
+  }else{
+    out.push(`📊 Aaj (${todayK}) aapki sale: ${pieces(mineT)} pcs · ₹${Math.round(money(mineT)).toLocaleString("en-IN")}`);
+    out.push(`📅 MTD aapki sale: ${pieces(mineM)} pcs · ₹${Math.round(money(mineM)).toLocaleString("en-IN")}`);
+    out.push(`🏬 Store (${homeName}) — Aaj: ${pieces(stT)} pcs · ₹${Math.round(money(stT)).toLocaleString("en-IN")} | MTD: ${pieces(stM)} pcs · ₹${Math.round(money(stM)).toLocaleString("en-IN")}`);
+    if(myTgAmt>0)out.push(`🎯 Aapka target: ₹${Math.round(myTgAmt).toLocaleString("en-IN")} (Baki: ₹${Math.max(0,Math.round(myTgAmt-money(mineM))).toLocaleString("en-IN")})`);
+    if(stTgAmt>0)out.push(`🏁 Store target: ₹${Math.round(stTgAmt).toLocaleString("en-IN")} (Baki: ₹${Math.max(0,Math.round(stTgAmt-money(stM))).toLocaleString("en-IN")})`);
+  }
+  return{mode:"Live App Data",text:out.join("\n"),sources:[],videos:[]};
+}
+
+function searchKb(q){
+  const rawToks=aiTokens(q);
+  const expToks=expandTokens(rawToks);
+  const qNorm=normTxt(q);
+  if(!expToks.length&&!qNorm)return{chunks:[],videos:[]};
+
+  const scoreItem=(title,topic,text,year)=>{
+    const tL=normTxt(title),tpL=normTxt(topic),xL=normTxt(text);
+    let sc=0;
+    if(qNorm.length>=4&&(tL.includes(qNorm)||xL.includes(qNorm)))sc+=14;
+    for(const w of rawToks){
+      if(tL.includes(w))sc+=9;
+      if(tpL.includes(w))sc+=7;
+      if(xL.includes(w)){
+        const m=xL.split(w).length-1;
+        sc+=Math.min(6,1.5+m*0.9);
+      }
+    }
+    for(const w of expToks){
+      if(rawToks.includes(w))continue;
+      if(tL.includes(w))sc+=4.2;
+      if(tpL.includes(w))sc+=3.2;
+      if(xL.includes(w))sc+=1.4;
+    }
+    if(sc>0&&Number(year)>=2025)sc+=1.2;
+    else if(sc>0&&Number(year)>=2024)sc+=0.5;
+    return sc;
+  };
+
+  const pool=[...APP_GUIDE.map(g=>({t:g.title,f:g.topic,y:g.year,x:g.text,u:"",g:true})),...AI.chunks];
+  const scored=[];
+  for(const c of pool){
+    const sc=scoreItem(c.t||"",c.f||"",c.x||"",c.y||"");
+    if(sc>=2.8)scored.push({sc,c});
+  }
+  scored.sort((a,b)=>b.sc-a.sc);
+  // Diversify slightly so one huge doc doesn't dominate all slots
+  const picked=[],seenTitle={};
+  for(const item of scored){
+    const k=item.c.t||"";
+    if((seenTitle[k]||0)>=2)continue;
+    seenTitle[k]=(seenTitle[k]||0)+1;
+    picked.push(item.c);
+    if(picked.length>=6)break;
+  }
+
+  const vScored=[];
+  for(const v of AI.videos){
+    const sc=scoreItem(v.t||"",v.f||"",v.k||"",v.y||"");
+    if(sc>=4)vScored.push({sc,v});
+  }
+  vScored.sort((a,b)=>b.sc-a.sc);
+  return{chunks:picked,videos:vScored.slice(0,3).map(z=>z.v)};
+}
+
+function buildOfflineReply(q,res){
+  const lang=detectScript(q);
+  if(!res.chunks.length&&!res.videos.length){
+    return lang==="hi"
+      ?"इस सवाल से जुड़ा सीधा जवाब अभी Knowledge Base में नहीं मिला। थोड़ा छोटा/साफ़ शब्द लिखकर पूछें (जैसे: ADLD, Buyback, Bajaj EMI, Marshall, Warranty, Retail Panel)।"
+      :lang==="en"
+      ?"No exact match was found in the Knowledge Base. Try shorter keywords like ADLD, Buyback, Bajaj EMI, Marshall, Warranty, Service Pack, or Retail Panel."
+      :"Is sawaal se seedha match abhi Knowledge Base mein nahi mila. Chhote keywords likhkar try karein (jaise: ADLD, Buyback, Bajaj EMI, Marshall, Warranty, Service Pack, Retail Panel).";
+  }
+  const top=res.chunks[0];
+  const body=(top?.x||"").trim().slice(0,580);
+  const oldNote=(top?.y&&Number(top.y)<=2023)
+    ?(lang==="hi"?`\n\n⚠️ नोट: यह दस्तावेज़ ${top.y} का है — कृपया लेटेस्ट पॉलिसी कन्फर्म कर लें।`:`\n\n⚠️ Note: Ye document ${top.y} ka hai — latest policy update confirm kar lein.`)
+    :"";
+  if(top)return`${top.t}\n\n${body}${body.length>=580?"…":""}${oldNote}`;
+  return lang==="hi"?"नीचे इस विषय के संबंधित ट्रेनिंग वीडियो दिए गए हैं।":"Niche is topic ke matching training videos diye gaye hain:";
+}
+
+function speakText(txt){
+  if(!("speechSynthesis" in window)){toast("Is phone/browser mein voice read-aloud support nahi hai.");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(String(txt||"").slice(0,600));
+  u.lang=/[\u0900-\u097F]/.test(txt)?"hi-IN":"en-IN";
+  u.rate=1;
+  speechSynthesis.speak(u);
+}
+
+function appendAiMsg(role,text,meta={}){
+  const box=$("aiMsgs");if(!box)return;
+  const wrap=el("div",null,"ai-msg "+role);
+  if(role==="a"){
+    const top=el("div",null,"ai-meta");
+    top.append(el("span",meta.mode||"AI Sahayak"));
+    const sp=el("button","🔊 Suno","ai-speak");sp.type="button";
+    sp.onclick=()=>speakText(text);
+    top.append(sp);wrap.append(top);
+  }
+  wrap.append(el("div",cleanCtrl(text),"ai-body"));
+  if(role==="a"&&((meta.sources?.length)||(meta.videos?.length))){
+    const sbox=el("div",null,"ai-srcs");
+    for(const s of (meta.sources||[])){
+      const card=el("div",null,"ai-src");
+      const warn=s.y&&Number(s.y)<=2023?" ⚠️ (Old "+s.y+")":(s.y?" · "+s.y:"");
+      card.append(el("b",(s.g?"📘 ":"📄 ")+cleanCtrl(s.t)+warn));
+      card.append(el("span",cleanCtrl(s.f||""),"mut"));
+      const su=safeUrl(s.u);
+      if(su){const a=el("a","Drive par kholein ↗");a.href=su;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
+      sbox.append(card);
+    }
+    for(const v of (meta.videos||[])){
+      const card=el("div",null,"ai-src");
+      card.append(el("b","🎥 "+cleanCtrl(v.t)+(v.y?" · "+v.y:"")));
+      card.append(el("span",cleanCtrl(v.f||"Training Video"),"mut"));
+      const vu=safeUrl(v.u);
+      if(vu){const a=el("a","Video dekhein ↗");a.href=vu;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
+      sbox.append(card);
+    }
+    wrap.append(sbox);
+  }
+  box.append(wrap);box.scrollTop=box.scrollHeight;
+  return wrap;
+}
+
+async function askAi(rawQ){
+  const q=String(rawQ||"").trim();if(!q)return;
+  const prevHistory=AI.history.slice(-6);
+  appendAiMsg("u",q);
+  AI.history.push({role:"user",text:q});
+  $("aiIn").value="";
+  const sendBtn=$("aiSend");sendBtn.disabled=true;
+  const think=appendAiMsg("a","Soch raha hoon…",{mode:"⏳ Searching"});
+  try{
+    const live=tryLiveAppAnswer(q);
+    if(live){
+      think.remove();
+      appendAiMsg("a",live.text,{mode:live.mode});
+      AI.history.push({role:"assistant",text:live.text});
+      return;
+    }
+    const found=searchKb(q);
+    const hasProxy=!!(AI.cfg.enabled&&AI.cfg.proxyUrl&&isAllowedWorkerUrl(AI.cfg.proxyUrl));
+    if(hasProxy&&navigator.onLine){
+      const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),15000);
+      try{
+        const tok=auth.currentUser?await auth.currentUser.getIdToken():"";
+        const res=await fetch(AI.cfg.proxyUrl,{
+          method:"POST",
+          signal:ctrl.signal,
+          headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},
+          body:JSON.stringify({
+            question:q,
+            role:me?`${ROLE[me.role]} at ${homeName}`:"Staff",
+            appStats:buildLiveStatsSummary(),
+            contextChunks:found.chunks.map(c=>({title:c.t,topic:c.f,year:c.y,text:c.x})),
+            history:prevHistory
+          })
+        });
+        const j=await res.json().catch(()=>null);
+        if(res.ok&&j?.answer){
+          think.remove();
+          appendAiMsg("a",j.answer,{mode:"🟢 Gemini AI",sources:found.chunks.slice(0,4),videos:found.videos});
+          AI.history.push({role:"assistant",text:j.answer});
+          return;
+        }
+      }catch{}finally{clearTimeout(tm)}
+    }
+    const offTxt=buildOfflineReply(q,found);
+    think.remove();
+    appendAiMsg("a",offTxt,{mode:"⚡ Offline Smart KB",sources:found.chunks.slice(0,4),videos:found.videos});
+    AI.history.push({role:"assistant",text:offTxt});
+  }finally{sendBtn.disabled=false}
+}
+
+function openAiChat(){
+  if(!AI.inited){
+    AI.inited=true;
+    appendAiMsg("a","Namaste 👋 Main hoon AI Sahayak! हिंदी, Hinglish ya English — kisi bhi language mein apni sale, report, app guide ya company SOP/product problem poochh sakte ho.\n\nExample: 'ADLD claim process', 'Buyback QC', 'Aaj ki sale?', 'Marshall Q&A'",{mode:"🤖 Ready"});
+  }
+  loadKb(false);
+  aiStatusUI();
+}
+$("aiForm").onsubmit=e=>{e.preventDefault();askAi($("aiIn").value)};
+$("aiChips").onclick=e=>{if(e.target.tagName==="BUTTON")askAi(e.target.textContent)};
+$("aiClear").onclick=()=>{AI.history=[];$("aiMsgs").replaceChildren();AI.inited=false;openAiChat()};
+$("aiMic").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Is browser/device mein voice mic support nahi hai — keyboard mic use karein.");return}
+  if(AI.listening&&AI.rec){AI.rec.stop();return}
+  try{
+    const rec=new SR();rec.lang="hi-IN";rec.interimResults=false;rec.maxAlternatives=1;
+    AI.rec=rec;AI.listening=true;$("aiMic").classList.add("on");
+    toast("🎙️ Bolna shuru karein…");
+    rec.onresult=ev=>{const tx=ev.results?.[0]?.[0]?.transcript||"";if(tx){$("aiIn").value=tx;askAi(tx)}};
+    rec.onerror=()=>toast("Voice samajh nahi aayi — dobara koshish karein.");
+    rec.onend=()=>{AI.listening=false;$("aiMic").classList.remove("on")};
+    rec.start();
+  }catch{AI.listening=false;$("aiMic").classList.remove("on")}
+};
+
+// Super Admin: AI KB Upload & Gemini Proxy Settings Card
+function adminAiCard(){
+  const cardBox=el("div",null,"full-span");
+  const st=el("div",null,"card");
+  st.append(el("h2","🤖 Hybrid AI — Knowledge Base (Protected Firestore)"));
+  const info=el("p","Status check ho raha hai…","mut small");
+  st.append(info);
+  const paintInfo=async()=>{
+    await loadKb(false);
+    if(AI.kbMeta){
+      info.textContent=`✅ Loaded v${AI.kbMeta.version} · ${AI.kbMeta.docCount||0} docs · ${AI.kbMeta.chunkCount||0} searchable chunks · ${AI.kbMeta.videoCount||0} video links · ${AI.kbMeta.bundleCount||0} bundle docs · ~${Math.round((AI.kbMeta.byteSize||0)/1024)} KB Firestore storage (Sirf approved logged-in staff read kar sakta hai).`;
+    }else{
+      info.textContent="Abhi koi Company Knowledge Base upload nahi hua hai. Niche 'sales-diary-kb-private.json' select karke 1 click mein upload karein.";
+    }
+  };
+  paintInfo();
+
+  const fileLab=el("label","Knowledge Base JSON chunein (sales-diary-kb-private.json)","lbl");
+  const fInp=el("input");fInp.type="file";fInp.accept=".json,application/json";
+  fileLab.append(fInp);
+  const upBtn=el("button","📤 Upload / Update AI Knowledge Base","p full");upBtn.type="button";
+  upBtn.onclick=async()=>{
+    const f=fInp.files?.[0];if(!f){toast("Pehle sales-diary-kb-private.json file chunein.");return}
+    upBtn.disabled=true;
+    try{
+      const raw=JSON.parse(await f.text());
+      const chunks=(Array.isArray(raw.chunks)?raw.chunks:[]).map(c=>({
+        t:cleanCtrl(c?.t||"").slice(0,140),
+        f:cleanCtrl(c?.f||"").slice(0,100),
+        y:cleanCtrl(c?.y||"").slice(0,10),
+        x:cleanCtrl(c?.x||"").slice(0,2500),
+        u:safeUrl(c?.u)
+      })).filter(c=>c.t&&c.x);
+      const videos=(Array.isArray(raw.videos)?raw.videos:[]).map(v=>({
+        t:cleanCtrl(v?.t||"").slice(0,140),
+        f:cleanCtrl(v?.f||"").slice(0,100),
+        y:cleanCtrl(v?.y||"").slice(0,10),
+        k:cleanCtrl(v?.k||"").slice(0,240),
+        u:safeUrl(v?.u)
+      })).filter(v=>v.t&&v.u);
+      if(!chunks.length&&!videos.length)throw{userMsg:"Valid KB JSON nahi hai (chunks/videos khali hain)."};
+      // L4 fix: Pack chunks & videos using real UTF-8 byte length (<= 430 KB per doc — safe for Hindi Devanagari!)
+      const enc=new TextEncoder();
+      const utf8Bytes=o=>enc.encode(JSON.stringify(o)).length;
+      const bundles=[];
+      let curChunks=[],curVideos=[],curLen=0;
+      const pushCur=()=>{if(curChunks.length||curVideos.length){bundles.push({chunks:curChunks,videos:curVideos});curChunks=[];curVideos=[];curLen=0}};
+      for(const c of chunks){
+        const sz=utf8Bytes(c)+2;
+        if(curLen+sz>430000)pushCur();
+        curChunks.push(c);curLen+=sz;
+      }
+      for(const v of videos){
+        const sz=utf8Bytes(v)+2;
+        if(curLen+sz>430000)pushCur();
+        curVideos.push(v);curLen+=sz;
+      }
+      pushCur();
+      if(bundles.length>25)throw{userMsg:"KB file bahut badi hai (> 10 MB). Chhota KB JSON upload karein."};
+      const oldMetaSnap=await getDoc(doc(db,"kb","meta")).catch(()=>null);
+      const oldMeta=oldMetaSnap?.exists()?oldMetaSnap.data():null;
+      const oldCount=oldMeta?(Number(oldMeta.bundleCount)||0):0;
+      const oldPrefix=oldMeta?String(oldMeta.bundlePrefix||"b_"):"b_";
+      const verRaw=cleanCtrl(raw.version||new Date().toISOString().slice(0,16).replace(/[-:T]/g,"")).slice(0,28);
+      const verSlug=verRaw.replace(/[^A-Za-z0-9_-]/g,"")||String(Date.now());
+      const ns="v_"+verSlug+"_"+Date.now().toString(36).slice(-4)+"_";
+      let byteSize=0;
+      for(let i=0;i<bundles.length;i++){
+        const payload=bundles[i];
+        byteSize+=utf8Bytes(payload);
+        await setDoc(doc(db,"kb",ns+String(i).padStart(3,"0")),payload);
+      }
+      // Verify all newly uploaded bundle docs exist before switching metadata pointer
+      for(let i=0;i<bundles.length;i++){
+        const check=await getDoc(doc(db,"kb",ns+String(i).padStart(3,"0")));
+        if(!check.exists())throw{userMsg:"Upload verify fail hua — purana KB safe rakha gaya hai."};
+      }
+      const meta={
+        version:String(verRaw),bundlePrefix:ns,bundleCount:bundles.length,
+        docCount:Number(raw.docCount||raw.stats?.okDocs||0),
+        chunkCount:chunks.length,videoCount:videos.length,
+        byteSize,updatedAt:Date.now()
+      };
+      // Atomic metadata switch!
+      await setDoc(doc(db,"kb","meta"),meta);
+      await setDoc(doc(db,"config","ai"),{...AI.cfg,kbVersion:meta.version,updatedAt:Date.now()},{mergeFields:["kbVersion","updatedAt"]});
+      // Clean old version docs ONLY AFTER meta switch succeeded
+      if(oldPrefix!==ns){
+        for(let i=0;i<oldCount;i++){
+          await deleteDoc(doc(db,"kb",oldPrefix+String(i).padStart(3,"0"))).catch(()=>{});
+        }
+      }
+      await loadKb(true);
+      toast(`✅ Atomic AI KB uploaded! ${bundles.length} bundles (~${Math.round(byteSize/1024)} KB)`);
+      paintInfo();
+    }catch(e){say(e)}finally{upBtn.disabled=false}
+  };
+  const clrBtn=confirmBtn("🗑️ Clear AI Knowledge Base","AI KB hatayein?","Firestore se saare uploaded KB bundles delete honge. App Guide & Live Data phir bhi chalenge.",async()=>{
+    const oldMetaSnap=await getDoc(doc(db,"kb","meta")).catch(()=>null);
+    const oldMeta=oldMetaSnap?.exists()?oldMetaSnap.data():null;
+    const oldCount=oldMeta?(Number(oldMeta.bundleCount)||0):0;
+    const oldPrefix=oldMeta?String(oldMeta.bundlePrefix||"b_"):"b_";
+    await deleteDoc(doc(db,"kb","meta")).catch(()=>{});
+    await setDoc(doc(db,"config","ai"),{kbVersion:"",updatedAt:Date.now()},{mergeFields:["kbVersion","updatedAt"]}).catch(()=>{});
+    for(let i=0;i<oldCount;i++)await deleteDoc(doc(db,"kb",oldPrefix+String(i).padStart(3,"0"))).catch(()=>{});
+    await idbDel("kb_bundle");AI.kbMeta=null;AI.chunks=[];AI.videos=[];AI.loadedVer="";
+    paintInfo();
+  },"danger full sm",true);
+  st.append(fileLab,upBtn,el("div",null,"row"),clrBtn);
+
+  // Proxy settings card (NO API key stored in Firestore!)
+  const px=el("div",null,"card");
+  px.append(el("h2","🟢 Online Gemini AI Proxy (Optional)"));
+  px.append(el("p","GEMINI_API_KEY kabhi bhi yahan ya GitHub HTML mein mat dalna! Cloudflare Worker URL pin karein (sirf *.workers.dev ya PINNED_WORKER_ORIGIN). Compliance note (M15): company SOP/stats online Gemini par bhejne se pehle company approval & paid tier zaroori hai — warna Offline Smart KB chalu rakhein.","mut small"));
+  const enRow=el("label",null,"chk-row");
+  const enCb=el("input");enCb.type="checkbox";enCb.checked=!!AI.cfg.enabled;
+  enRow.append(enCb,el("span","Online Gemini AI enable karein (offline hone par auto-fallback KB)"));
+  const uLab=el("label","Cloudflare Worker Proxy URL","lbl");
+  const uInp=el("input");uInp.type="url";uInp.placeholder="https://sales-diary-ai.yourname.workers.dev";uInp.value=AI.cfg.proxyUrl||"";
+  uLab.append(uInp);
+  const savePx=el("button","Save AI Settings","p full");savePx.type="button";
+  savePx.onclick=async()=>{
+    const proxyUrl=uInp.value.trim();
+    if(enCb.checked&&!isAllowedWorkerUrl(proxyUrl)){toast(PINNED_WORKER_ORIGIN?("Sirf pinned Worker origin allowed hai: "+PINNED_WORKER_ORIGIN):"Valid https://*.workers.dev Worker URL likhein.");return}
+    savePx.disabled=true;
+    try{
+      const data={enabled:enCb.checked,proxyUrl,updatedAt:Date.now()};
+      await setDoc(doc(db,"config","ai"),data,{mergeFields:["enabled","proxyUrl","updatedAt"]});
+      AI.cfg={...AI.cfg,...data};await idbSet("ai_cfg",AI.cfg);
+      toast("✅ AI proxy settings save ho gayi");
+    }catch(e){say(e)}finally{savePx.disabled=false}
+  };
+  px.append(enRow,uLab,savePx);
+  cardBox.append(st,px);
+  return cardBox;
+}
+
 // ---------- Super Admin ----------
 $("chkUpd").onclick=()=>checkForUpdate(true);
 $("achkUpd").onclick=()=>checkForUpdate(true);
 $("rBackup").onclick=()=>backupAllJson();
 
-const A={stores:{},users:{},targets:{},fb:[],tab:"over",open:"",date:key(new Date()),month:"",q:"",statusFilter:"all",loadedAll:false};
+const A={stores:{},users:{},targets:{},fb:[],tab:"over",open:"",date:key(new Date()),month:"",q:"",statusFilter:"all",fbFilter:"all",fbCat:"all",fbQ:"",loadedAll:false};
 async function startAdmin(){
   gate("","");$("gate").hidden=true;$("admin").hidden=false;$("ad").value=A.date;
   $("achkUpd").textContent="v"+APP_VERSION+" ↻";
@@ -2118,18 +3556,19 @@ async function backupAllJson(){
   if(!navigator.onLine){toast("Full Backup ke liye internet zaroori hai.");return}
   toast("Backup ban raha hai… please wait");
   try{
-    const [sSnap,uSnap,fSnap]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users")),getDocs(collection(db,"feedback"))]);
+    // M5 fix: Read live server state so offline cache never produces an incomplete backup.
+    const [sSnap,uSnap,fSnap]=await Promise.all([getDocsFromServer(collection(db,"stores")),getDocsFromServer(collection(db,"users")),getDocsFromServer(collection(db,"feedback"))]);
     const stores=Object.fromEntries(sSnap.docs.map(d=>[d.id,d.data()]));
     const users=Object.fromEntries(uSnap.docs.map(d=>[d.id,d.data()]));
     const feedback=Object.fromEntries(fSnap.docs.map(d=>[d.id,d.data()]));
     const targets={},sales={};
     await Promise.all([
       ...Object.keys(stores).map(async sidKey=>{
-        const ts=await getDocs(collection(db,"stores",sidKey,"targets"));
+        const ts=await getDocsFromServer(collection(db,"stores",sidKey,"targets"));
         targets[sidKey]=Object.fromEntries(ts.docs.map(t=>[t.id,t.data()]));
       }),
       ...Object.keys(users).map(async uId=>{
-        const ds=await getDocs(collection(db,"users",uId,"data"));
+        const ds=await getDocsFromServer(collection(db,"users",uId,"data"));
         sales[uId]=Object.fromEntries(ds.docs.map(d=>[d.id,d.data()]));
       })
     ]);
@@ -2167,9 +3606,9 @@ function openResetModal({title,msg,phrase,showOpts=false,onExecute}){
     try{
       await verifyAdminPassword(pw);
       $("rgo").textContent="Reset ho raha…";
-      await onExecute();
+      const res=await onExecute(txt=>{$("rgo").textContent=txt});
       $("rpop").classList.remove("on");
-      toast("✅ Data reset ho gaya!");
+      toast(res?.msg||"✅ Data reset ho gaya!");
       await loadAdmin(true);
     }catch(e){
       const m=e?.userMsg||({"auth/network-request-failed":"Internet check karein."}[e?.code])||("Error: "+(e?.code||e?.message));
@@ -2181,15 +3620,14 @@ function openResetModal({title,msg,phrase,showOpts=false,onExecute}){
 async function createSmAuthUser(email,pw){
   const sec=initializeApp(FB_CONFIG,"admin-sm-"+Date.now());
   const secAuth=getAuth(sec);
-  try{
-    const cred=await createUserWithEmailAndPassword(secAuth,email,pw);
-    try{await sendEmailVerification(cred.user)}catch{}
-    const newUid=cred.user.uid;
-    await signOut(secAuth);
-    return newUid;
-  }finally{
-    try{await deleteApp(sec)}catch{}
-  }
+  const cred=await createUserWithEmailAndPassword(secAuth,email,pw);
+  let emailSent=true,verifyErr="";
+  try{await sendEmailVerification(cred.user)}catch(e){emailSent=false;verifyErr=e?.code||"send-failed"}
+  return{
+    newUid:cred.user.uid,emailSent,verifyErr,
+    async rollback(){try{await deleteUser(cred.user);return true}catch{return false}},
+    async close(){try{await signOut(secAuth)}catch{}try{await deleteApp(sec)}catch{}}
+  };
 }
 async function loadAdmin(full=true){
   const targetM=A.date.slice(0,7);
@@ -2199,22 +3637,30 @@ async function loadAdmin(full=true){
       const [s,u,f]=await Promise.all([getDocs(collection(db,"stores")),getDocs(collection(db,"users")),getDocs(collection(db,"feedback"))]);
       A.stores=Object.fromEntries(s.docs.filter(d=>d.data().name).map(d=>[d.id,d.data()]));
       A.users=Object.fromEntries(u.docs.map(d=>[d.id,{...d.data(),days:{}}]));
-      A.fb=f.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
+      A.fb=f.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
       A.loadedAll=true;
     }
     A.targets={};
     await Promise.all([
       ...Object.entries(A.users).map(async([i,x])=>{
-        const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",targetM+"-01"),where(documentId(),"<=",targetM+"-31")));
-        x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));
+        try{
+          const d=await getDocs(query(collection(db,"users",i,"data"),where(documentId(),">=",targetM+"-01"),where(documentId(),"<=",targetM+"-31")));
+          x.days=Object.fromEntries(d.docs.filter(y=>/^\d{4}-\d\d-\d\d$/.test(y.id)).map(y=>[y.id,y.data()]));
+        }catch{x.days=x.days||{}}
       }),
       ...Object.keys(A.stores).map(async i=>{
-        const t=await getDoc(doc(db,"stores",i,"targets",targetM));
-        A.targets[i]=t.exists()?t.data():{};
+        try{
+          const t=await getDoc(doc(db,"stores",i,"targets",targetM));
+          A.targets[i]=t.exists()?t.data():{};
+        }catch{A.targets[i]=A.targets[i]||{}}
       })
     ]);
     A.month=targetM;drawAdmin();
-  }catch(e){say(e);$("abody").replaceChildren(el("p","Data load nahi hua. Rules Publish hue hain?","mut full-span"))}
+  }catch(e){
+    say(e);
+    const msg=!navigator.onLine?"📶 Offline mode — is mahine ka cached data nahi mila. Net aate hi Reload dabayein.":"Data load nahi hua. Rules Publish hue hain?";
+    $("abody").replaceChildren(el("p",msg,"mut full-span"));
+  }
 }
 const upper=s=>(A.stores[s]?.name||s||"–").toUpperCase();
 const people=s=>Object.entries(A.users).filter(([,x])=>x.storeId===s&&x.status==="approved");
@@ -2222,8 +3668,22 @@ const monthOf=x=>sumDays(x.days||{},Object.keys(x.days||{}).filter(d=>d.startsWi
 const dayOf=x=>sumDays(x.days||{},counts(x,A.date)?[A.date]:[]);
 const totalObj=list=>list.reduce((t,o)=>{for(const k of ids)t[k]=num(t,k)+num(o,k);return t},{});
 const line=(a,b)=>add(el("div",null,"line"),el("span",a),el("b",b));
-const chunkCommit=async ops=>{
-  for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(fn=>fn(b));await b.commit()}
+const chunkCommit=async(ops,onProgress)=>{
+  let committed=0;
+  const totalBatches=Math.max(1,Math.ceil(ops.length/400));
+  for(let i=0;i<ops.length;i+=400){
+    const batchNo=Math.floor(i/400)+1;
+    onProgress?.(`Batch ${batchNo}/${totalBatches}…`);
+    const slice=ops.slice(i,i+400);
+    const b=writeBatch(db);slice.forEach(fn=>fn(b));
+    try{
+      await b.commit();
+      committed+=slice.length;
+    }catch(e){
+      throw{userMsg:`Partial failure: ${committed}/${ops.length} docs delete hue (${batchNo}/${totalBatches} batch fail). Dobara chalayein — remaining docs safely retry ho jayenge.`};
+    }
+  }
+  return{committed,total:ops.length};
 };
 const confirmBtn=(text,title,msg,fn,cls="sm",danger=false)=>{
   const b=el("button",text,cls);b.type="button";
@@ -2279,18 +3739,37 @@ function drawAdmin(){
     out.push(hero);
     if(pendingReqs.length){
       const pc=card("⏳ Pending Approval Requests",pendingReqs.length+" pending",
-        el("p","SM busy ho to Super Admin yahin se BP / Technician approve ya reject kar sakte hain.","mut small"),
+        el("p","SM busy ho to Super Admin yahin se BP / Technician ya naye Store SM requests approve/reject kar sakte hain.","mut small"),
         ...pendingReqs.map(([i,x])=>{
           const av=el("div",null,"av s");avatar(av,x);
-          const ap=el("button","✅ Approve","p sm");
-          ap.onclick=async()=>{ap.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"approved"});toast("✅ "+x.name+" approve ho gaye");await loadAdmin(true)}catch(e){say(e);ap.disabled=false}};
+          const isNewSm=x.role==="SM"&&!!x.pendingStoreName;
+          const ap=el("button",isNewSm?"✅ Store & SM Approve":"✅ Approve","p sm");
+          ap.onclick=async()=>{
+            ap.disabled=true;
+            try{
+              if(isNewSm){
+                const stSnap=await getDocFromServer(doc(db,"stores",x.storeId));
+                if(stSnap.exists())throw{userMsg:"Store '"+x.pendingStoreName+"' pehle se hai — pehle user ka Store/Role manually check karein."};
+                const b=writeBatch(db);
+                b.set(doc(db,"stores",x.storeId),{name:x.pendingStoreName,smUid:i,smName:x.name});
+                b.set(doc(db,"storeDirectory",x.storeId),{name:x.pendingStoreName,hasSm:true});
+                b.update(doc(db,"users",i),{status:"approved"});
+                await b.commit();
+                toast("✅ Naya Store & SM ("+x.name+") approve ho gaye!");
+              }else{
+                await updateDoc(doc(db,"users",i),{status:"approved"});
+                toast("✅ "+x.name+" approve ho gaye");
+              }
+              await loadAdmin(true);
+            }catch(e){say(e);ap.disabled=false}
+          };
           const rj=el("button","Reject","danger sm");
           rj.onclick=async()=>{
-            if(!await askConfirm("Request reject karein?",x.name+" ("+ROLE[x.role]+") ki "+upper(x.storeId)+" request reject karein?","Reject karein",true))return;
+            if(!await askConfirm("Request reject karein?",x.name+" ("+ROLE[x.role]+") ki "+(isNewSm?x.pendingStoreName:upper(x.storeId))+" request reject karein?","Reject karein",true))return;
             rj.disabled=true;try{await updateDoc(doc(db,"users",i),{status:"rejected"});toast("Request reject ho gayi");await loadAdmin(true)}catch(e){say(e);rj.disabled=false}
           };
           const acts=add(el("div",null,"row auto wrap"),ap,rj);acts.style.marginTop="8px";
-          const info=add(el("div",null,"mem-body"),el("b",x.name+" · "+ROLE[x.role]),el("div",upper(x.storeId)+" · "+x.mobile,"mut small"),acts);
+          const info=add(el("div",null,"mem-body"),el("b",x.name+" · "+ROLE[x.role]+(isNewSm?" (Naya Store)":"")),el("div",(isNewSm?x.pendingStoreName:upper(x.storeId))+" · "+x.mobile,"mut small"),acts);
           return add(el("div",null,"mem"),av,info);
         })
       );
@@ -2379,15 +3858,16 @@ function drawAdmin(){
       e.preventDefault();
       const n=cleanName(inp.value),id=slug(n),md=smMode.value;
       if(!n||!/[A-Z0-9]/.test(n)){toast("Sahi store naam likhein.");return}
-      if(A.stores[id]){toast("Ye store pehle se hai.");return}
       sBtn.disabled=true;
       try{
+        if((await getDocFromServer(doc(db,"stores",id))).exists())throw{userMsg:"Ye store pehle se hai (server check)."};
         if(md==="exist"){
           const pickUid=existSel.value;if(!pickUid)throw{userMsg:"Existing user chunein."};
           const uObj=A.users[pickUid];
           const b=writeBatch(db);
-          for(const [sk,st] of Object.entries(A.stores))if(st.smUid===pickUid)b.update(doc(db,"stores",sk),{smUid:"",smName:""});
+          for(const [sk,st] of Object.entries(A.stores))if(st.smUid===pickUid){b.update(doc(db,"stores",sk),{smUid:"",smName:""});b.set(doc(db,"storeDirectory",sk),{name:st.name,hasSm:false})}
           b.set(doc(db,"stores",id),{name:n,smUid:pickUid,smName:uObj.name});
+          b.set(doc(db,"storeDirectory",id),{name:n,hasSm:true});
           b.update(doc(db,"users",pickUid),{storeId:id,role:"SM",status:"approved",countFrom:key(new Date()),smSince:""});
           await b.commit();
           toast("✅ Store ban gaya & "+uObj.name+" ko SM assign kar diya!");
@@ -2397,19 +3877,41 @@ function drawAdmin(){
           if(!/^[0-9]{10}$/.test(sm))throw{userMsg:"10 digit SM mobile number likhein."};
           if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(se))throw{userMsg:"Sahi SM email likhein."};
           if(sp.length<6)throw{userMsg:"SM password kam se kam 6 akshar ka rakhein."};
-          const newUid=await createSmAuthUser(se,sp);
-          const b=writeBatch(db);
-          b.set(doc(db,"stores",id),{name:n,smUid:newUid,smName:sn});
-          b.set(doc(db,"users",newUid),{name:sn,mobile:sm,role:"SM",storeId:id,status:"approved",since:key(new Date())});
-          await b.commit();
-          toast("✅ Store & naya SM account ("+sn+") ban gaya!");
+          const created=await createSmAuthUser(se,sp);
+          try{
+            const b=writeBatch(db);
+            b.set(doc(db,"stores",id),{name:n,smUid:created.newUid,smName:sn});
+            b.set(doc(db,"storeDirectory",id),{name:n,hasSm:true});
+            b.set(doc(db,"users",created.newUid),{name:sn,mobile:sm,role:"SM",storeId:id,status:"approved",since:key(new Date())});
+            await b.commit();
+          }catch(fsErr){
+            const rolledBack=await created.rollback();
+            throw{userMsg:rolledBack?("Firestore save fail ("+(fsErr?.code||"error")+") — Auth account automatically rollback kar diya gaya."):("⚠️ Auth account ("+se+", UID: "+created.newUid+") ban gaya tha par Firestore save & rollback fail hua ("+(fsErr?.code||"error")+"). Console → Auth se ye email hatayein.")};
+          }finally{await created.close()}
+          toast(created.emailSent
+            ?("✅ Store & naya SM ("+sn+") ban gaya! Verification email bhej di.")
+            :("⚠️ Store & SM ban gaya, par verification email fail ("+created.verifyErr+") — SM login karke 'Dobara bhejein' dabayein."));
         }else{
-          await setDoc(doc(db,"stores",id),{name:n,smUid:"",smName:""});
+          const b=writeBatch(db);
+          b.set(doc(db,"stores",id),{name:n,smUid:"",smName:""});
+          b.set(doc(db,"storeDirectory",id),{name:n,hasSm:false});
+          await b.commit();
           toast("✅ Store ban gaya");
         }
         await loadAdmin(true);
       }catch(x){say(x)}finally{sBtn.disabled=false}
     };
+    const syncDirBtn=el("button","🔄 Sync Store Directory (Registration Dropdown)","soft full sm");syncDirBtn.type="button";
+    syncDirBtn.onclick=async()=>{
+      syncDirBtn.disabled=true;
+      try{
+        const ops=sids.map(sk=>b=>b.set(doc(db,"storeDirectory",sk),{name:A.stores[sk].name,hasSm:!!A.stores[sk].smUid}));
+        if(ops.length)await chunkCommit(ops);
+        toast("✅ Store directory sync ho gayi ("+ops.length+" stores)");
+      }catch(e){say(e)}finally{syncDirBtn.disabled=false}
+    };
+    const dirCard=card("Registration Directory (Privacy)","S7 Safe",el("p","Naye verified users ko sirf Store Name & SM-assigned flag dikhta hai — store Geo-Pin/manager details private rehti hain.","mut small"),syncDirBtn);
+    dirCard.classList.add("full-span");
     const storeCards=sids.map(s=>{
       const sm=A.users[A.stores[s]?.smUid],all=users.filter(([,x])=>x.storeId===s);
       const resetStoreBtn=el("button","🔄 Data Reset","soft sm");resetStoreBtn.type="button";
@@ -2417,7 +3919,7 @@ function drawAdmin(){
         title:upper(s)+" — Data Reset",
         msg:"Sirf is store ka saara sales data ("+all.length+" users) aur saare monthly targets delete honge. Store name, SM aur users safe rahenge.",
         phrase:"RESET",
-        onExecute:async()=>{
+        onExecute:async onProg=>{
           const ops=[];
           const tgDocs=(await getDocs(collection(db,"stores",s,"targets"))).docs;
           tgDocs.forEach(t=>ops.push(b=>b.delete(doc(db,"stores",s,"targets",t.id))));
@@ -2425,37 +3927,61 @@ function drawAdmin(){
             const ds=(await getDocs(collection(db,"users",uId,"data"))).docs;
             ds.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uId,"data",d.id))));
           }
-          await chunkCommit(ops);
+          const r=await chunkCommit(ops,onProg);
+          return{msg:"✅ Store reset complete ("+r.committed+" docs deleted)."};
         }
       });
-      const delStoreBtn=confirmBtn("🗑️ Store delete","Store delete karein?",upper(s)+" ke saare users & targets delete ho jayenge (sales subcollections & Auth logins Firebase Console se hatane honge).",async()=>{
-        const tgDocs=(await getDocs(collection(db,"stores",s,"targets"))).docs;
-        const ops=[...all.map(([i])=>b=>b.delete(doc(db,"users",i))),...tgDocs.map(t=>b=>b.delete(doc(db,"stores",s,"targets",t.id))),b=>b.delete(doc(db,"stores",s))];
-        await chunkCommit(ops);
-      },"danger sm",true);
-      return card(upper(s),all.length+(all.length===1?" user":" users"),line("SM",sm?.name||"Koi SM nahi"),line("Users",all.length),add(el("div",null,"row"),resetStoreBtn,delStoreBtn));
+      const delStoreBtn=el("button","🗑️ Store delete","danger sm");delStoreBtn.type="button";
+      delStoreBtn.onclick=()=>openResetModal({
+        title:upper(s)+" — Store Delete",
+        msg:"Store, saare targets, fresh server query se mile saare users, unka sales data aur directory entry permanently delete honge (Firebase Auth logins Console se alag hatane honge).",
+        phrase:"DELETE STORE",
+        onExecute:async onProg=>{
+          const [tgSnap,uStoreSnap]=await Promise.all([
+            getDocsFromServer(collection(db,"stores",s,"targets")),
+            getDocsFromServer(query(collection(db,"users"),where("storeId","==",s)))
+          ]);
+          const ops=[...tgSnap.docs.map(t=>b=>b.delete(doc(db,"stores",s,"targets",t.id)))];
+          for(const uDoc of uStoreSnap.docs){
+            const ds=await getDocsFromServer(collection(db,"users",uDoc.id,"data"));
+            ds.docs.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uDoc.id,"data",d.id))));
+            ops.push(b=>b.delete(doc(db,"users",uDoc.id)));
+          }
+          ops.push(b=>b.delete(doc(db,"stores",s)));
+          ops.push(b=>b.delete(doc(db,"storeDirectory",s)));
+          const r=await chunkCommit(ops,onProg);
+          return{msg:"✅ Store deleted ("+r.committed+" docs)."};
+        }
+      });
+      const g=A.stores[s]?.geo,hasG=isStoreGeoValid(g);
+      const geoBtn=el("button",hasG?"📍 Update Pin":"📍 Tag Geo","soft full sm");geoBtn.type="button";geoBtn.style.marginBottom="8px";
+      geoBtn.onclick=async()=>{const ng=await pickStoreGeo(s,geoBtn);if(ng){A.stores[s].geo=ng;drawAdmin()}};
+      return card(upper(s),all.length+(all.length===1?" user":" users"),line("SM",sm?.name||"Koi SM nahi"),line("Users",all.length),line("Geo-Pin",hasG?"✅ Tagged ("+(g.radius||200)+"m)":"Not set"),geoBtn,add(el("div",null,"row"),resetStoreBtn,delStoreBtn));
     });
     const dz=card("⚠️ Danger Zone — Poori Website Data Reset","Admin Password",
-      el("p","Purana data saaf karke website ko bilkul fresh banana ho to yahan se karein. Super Admin login (admins/*) safe rahega. Pehle Full Backup zaroor le lein!","mut small"),
+      el("p","Purana data saaf karke website ko bilkul fresh banana ho to yahan se karein. Super Admin login (admins/*) aur AI KB safe rahenge. Pehle Full Backup zaroor le lein!","mut small"),
       (()=>{
         const b=el("button","⚠️ Poori Website Data Reset karein","danger full");b.type="button";
         b.onclick=()=>openResetModal({
           title:"Poori Website Data Reset",
-          msg:"Jo boxes checked hain wahi data permanently delete hoga. Super Admin login safe rahega. Firebase Auth accounts Console → Auth se alag hatane hote hain.",
+          msg:"Jo boxes checked hain wahi data permanently delete hoga. Dependency rule: Stores delete karne par Users & Targets bhi checked hone chahiye; Users delete karne par Sales bhi checked hona chahiye. Super Admin login aur AI KB safe rahenge.",
           phrase:"RESET ALL",
           showOpts:true,
-          onExecute:async()=>{
+          onExecute:async onProg=>{
             const doSales=$("rcSales").checked,doTargets=$("rcTargets").checked,doFb=$("rcFb").checked,doStores=$("rcStores").checked,doUsers=$("rcUsers").checked;
+            if(!doSales&&!doTargets&&!doFb&&!doStores&&!doUsers)throw{userMsg:"Kam se kam ek data option select karein."};
+            if(doUsers&&!doSales)throw{userMsg:"Users hatane ke liye 'Sales entries' bhi check karein (taaki orphaned sales data na bache)."};
+            if(doStores&&(!doTargets||!doUsers||!doSales))throw{userMsg:"Stores hatane ke liye Targets, Users aur Sales teenon check karein (consistent reset)."};
             const ops=[];
-            if(doSales){
-              const uSnap=await getDocs(collection(db,"users"));
+            const uSnap=(doSales||doUsers)?await getDocs(collection(db,"users")):null;
+            const sSnap=(doTargets||doStores)?await getDocs(collection(db,"stores")):null;
+            if(doSales&&uSnap){
               for(const uDoc of uSnap.docs){
                 const ds=await getDocs(collection(db,"users",uDoc.id,"data"));
                 ds.docs.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uDoc.id,"data",d.id))));
               }
             }
-            if(doTargets){
-              const sSnap=await getDocs(collection(db,"stores"));
+            if(doTargets&&sSnap){
               for(const sDoc of sSnap.docs){
                 const ts=await getDocs(collection(db,"stores",sDoc.id,"targets"));
                 ts.docs.forEach(t=>ops.push(b=>b.delete(doc(db,"stores",sDoc.id,"targets",t.id))));
@@ -2465,43 +3991,84 @@ function drawAdmin(){
               const fSnap=await getDocs(collection(db,"feedback"));
               fSnap.docs.forEach(fd=>ops.push(b=>b.delete(doc(db,"feedback",fd.id))));
             }
-            if(doUsers){
-              const uSnap=await getDocs(collection(db,"users"));
-              uSnap.docs.forEach(uDoc=>ops.push(b=>b.delete(doc(db,"users",uDoc.id))));
+            if(doUsers&&uSnap)uSnap.docs.forEach(uDoc=>ops.push(b=>b.delete(doc(db,"users",uDoc.id))));
+            if(doStores&&sSnap){
+              sSnap.docs.forEach(sDoc=>{
+                ops.push(b=>b.delete(doc(db,"stores",sDoc.id)));
+                ops.push(b=>b.delete(doc(db,"storeDirectory",sDoc.id)));
+              });
             }
-            if(doStores){
-              const sSnap=await getDocs(collection(db,"stores"));
-              sSnap.docs.forEach(sDoc=>ops.push(b=>b.delete(doc(db,"stores",sDoc.id))));
-            }
-            if(!ops.length)return;
-            await chunkCommit(ops);
+            if(!ops.length)return{msg:"Koi data delete karne ke liye nahi mila."};
+            const r=await chunkCommit(ops,onProg);
+            return{msg:"✅ Reset complete ("+r.committed+" docs deleted)."};
           }
         });
         return b;
       })()
     );
     dz.classList.add("full-span","danger-zone");
-    out.push(f,...storeCards,dz);
+    out.push(f,dirCard,...storeCards,dz);
   }else if(A.tab==="fb"){
     const done=A.fb.filter(f=>f.status==="done");
     out.push(storageCard());
-    if(done.length)out.push(confirmBtn("🧹 Theek ho chuke "+done.length+" feedback delete karein","Delete karein?",done.length+" resolved feedback permanently delete honge.",async()=>{for(const f of done)await deleteDoc(doc(db,"feedback",f.id))},"p full",true));
-    out.push(...(A.fb.length?A.fb.map(f=>card(f.name+" · "+f.store,ROLE[f.role]||f.role,...fbItem(f),
-      add(el("div",null,"row"),
-        confirmBtn(f.status==="done"?"Dobara kholein":"✅ Theek ho gaya","Status badlein?","Feedback status update karein?",()=>updateDoc(doc(db,"feedback",f.id),{status:f.status==="done"?"open":"done"}),"soft sm"),
-        confirmBtn("🗑️ Delete","Feedback delete karein?","Ye feedback permanently delete ho jayega.",()=>deleteDoc(doc(db,"feedback",f.id)),"danger sm",true)
-      ))):[card("Feedback",null,el("p","Abhi koi feedback nahi.","mut"))]));
+    A.fbFilter??="all";A.fbCat??="all";A.fbQ??="";
+    const fChips=el("div",null,"chips");
+    for(const [k,l] of [["all","Sab ("+A.fb.length+")"],["open","New"],["in_progress","In progress"],["done","Resolved"]]){
+      const b=el("button",l,"chip"+(A.fbFilter===k?" on":""));b.onclick=()=>{A.fbFilter=k;paintFb()};fChips.append(b);
+    }
+    const fRow=el("div",null,"row full-span");fRow.style.flexWrap="wrap";fRow.style.marginBottom="10px";
+    const catSel=el("select");catSel.style.flex="1";catSel.style.minWidth="140px";
+    catSel.replaceChildren(new Option("All Categories","all"),...["Bug","Data issue","Access or login","Suggestion","Other"].map(c=>new Option(c,c)));
+    catSel.value=A.fbCat;
+    const fSearch=el("input");fSearch.placeholder="Ticket ID, naam, store ya text dhoondein…";fSearch.value=A.fbQ;fSearch.style.flex="2";fSearch.style.minWidth="180px";fSearch.style.marginBottom="0";
+    fRow.append(catSel,fSearch);
+    const fbBox=el("div",null,"grid2");
+    const paintFb=()=>{
+      [...fChips.children].forEach((ch,idx)=>ch.classList.toggle("on",["all","open","in_progress","done"][idx]===A.fbFilter));
+      const q=A.fbQ.toLowerCase().trim();
+      const filtered=A.fb.filter(f=>{
+        if(A.fbFilter!=="all"&&(f.status||"open")!==A.fbFilter)return false;
+        if(A.fbCat!=="all"&&(f.category||"Other")!==A.fbCat)return false;
+        if(q&&![f.ticketId,f.name,f.store,f.text,f.adminNote].join(" ").toLowerCase().includes(q))return false;
+        return true;
+      });
+      fbBox.replaceChildren(...(filtered.length?filtered.map(f=>{
+        const noteInp=el("input");noteInp.maxLength=500;noteInp.placeholder="Employee ko short reply / action note…";noteInp.value=f.adminNote||"";
+        const stSel=el("select");
+        stSel.replaceChildren(new Option("New","open"),new Option("In progress","in_progress"),new Option("Resolved","done"));
+        stSel.value=f.status||"open";
+        const svBtn=el("button","Save Status / Reply","p sm");svBtn.type="button";
+        svBtn.onclick=async()=>{
+          svBtn.disabled=true;
+          try{
+            await updateDoc(doc(db,"feedback",f.id),{status:stSel.value,adminNote:noteInp.value.trim(),updatedAt:Date.now()});
+            toast("✅ Feedback updated");await loadAdmin(true);
+          }catch(e){say(e);svBtn.disabled=false}
+        };
+        const dlBtn=confirmBtn("🗑️ Delete","Feedback delete karein?","Ye feedback permanently delete ho jayega.",()=>deleteDoc(doc(db,"feedback",f.id)),"danger sm",true);
+        return card(f.name+" · "+f.store,ROLE[f.role]||f.role,...fbItem(f),
+          add(el("label","Status","lbl"),stSel),
+          add(el("label","Admin Note (employee ko dikhega)","lbl"),noteInp),
+          add(el("div",null,"row"),svBtn,dlBtn));
+      }):[card("Feedback",null,el("p","Is filter mein koi feedback nahi mila.","mut"))]));
+    };
+    catSel.onchange=()=>{A.fbCat=catSel.value;paintFb()};
+    fSearch.oninput=()=>{A.fbQ=fSearch.value;paintFb()};
+    if(done.length)out.push(confirmBtn("🧹 Resolved "+done.length+" feedback delete karein","Delete karein?",done.length+" resolved feedback permanently delete honge.",async()=>{await chunkCommit(done.map(f=>b=>b.delete(doc(db,"feedback",f.id))))},"p full",true));
+    paintFb();out.push(fChips,fRow,fbBox);
+  }else if(A.tab==="ai"){
+    out.push(adminAiCard());
   }else{
     const chips=el("div",null,"chips");
     for(const [k,l] of [["all","Sab ("+users.length+")"],["waiting","Waiting"],["pending","Pending"],["approved","Active"],["rejected","Rejected"]]){
       const b=el("button",l,"chip"+(A.statusFilter===k?" on":""));b.onclick=()=>{A.statusFilter=k;paint()};chips.append(b);
     }
-    const search=el("input");search.placeholder="Naam, mobile ya store se dhoondein…";search.value=A.q;
+    const search=el("input");search.placeholder="Naam, Emp ID, mobile ya store se dhoondein…";search.value=A.q;
     const listBox=el("div",null,"grid2");
     const paint=()=>{
       [...chips.children].forEach((ch,idx)=>ch.classList.toggle("on",["all","waiting","pending","approved","rejected"][idx]===A.statusFilter));
       const q=A.q.toLowerCase().trim();
-      const filtered=users.filter(([,x])=>(A.statusFilter==="all"||x.status===A.statusFilter)&&([x.name,x.mobile,upper(x.storeId)].join(" ").toLowerCase().includes(q)))
+      const filtered=users.filter(([,x])=>(A.statusFilter==="all"||x.status===A.statusFilter)&&([x.name,x.empId,x.mobile,upper(x.storeId)].join(" ").toLowerCase().includes(q)))
         .sort((a,b)=>(a[1].status==="waiting"?0:a[1].status==="pending"?1:2)-(b[1].status==="waiting"?0:b[1].status==="pending"?1:2));
       listBox.replaceChildren(...(filtered.length?filtered.map(([i,x])=>userCard(i,x)):[el("p","Koi user nahi mila.","mut")]));
     };
@@ -2518,20 +4085,32 @@ function userCard(i,x){
   if(A.stores[x.storeId])sel2.value=x.storeId;
   const role=el("select");role.setAttribute("aria-label","Naya role");
   role.replaceChildren(...Object.entries(ROLE).map(([v,l])=>new Option(l,v)));role.value=x.role;
-  const give=confirmBtn("Store / role update","Update karein?",x.name+" ka store/role update kar dein?",async()=>{
-    const s=sel2.value,r=role.value;if(!s)throw{userMsg:"Pehle store chunein."};
+  const empInp=el("input");empInp.maxLength=30;empInp.placeholder="Jaise: EMP-1042";empInp.value=x.empId||"";empInp.style.textTransform="uppercase";
+  const give=confirmBtn("Store / role / Emp ID update","Update karein?",x.name+" ka store/role/Emp ID update kar dein?",async()=>{
+    const s=sel2.value,r=role.value,empId=empInp.value.trim().toUpperCase();
+    if(!s)throw{userMsg:"Pehle store chunein."};
+    if(empId&&!/^[A-Za-z0-9/_ -]{1,30}$/.test(empId))throw{userMsg:"Employee ID mein sirf letters, numbers, -, / allowed hain."};
     const cur=A.stores[s]?.smUid;
     if(r==="SM"&&cur&&cur!==i&&A.users[cur])throw{userMsg:"Is store mein pehle se SM hai ("+A.users[cur].name+")."};
     const b=writeBatch(db);
-    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i&&(sidKey!==s||r!=="SM"))b.update(doc(db,"stores",sidKey),{smUid:"",smName:""});
-    if(r==="SM")b.update(doc(db,"stores",s),{smUid:i,smName:x.name});
-    const d={storeId:s,role:r,status:"approved"};if(s!==x.storeId||r!==x.role){d.countFrom=key(new Date());d.smSince=""}
+    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i&&(sidKey!==s||r!=="SM")){b.update(doc(db,"stores",sidKey),{smUid:"",smName:""});b.set(doc(db,"storeDirectory",sidKey),{name:st.name,hasSm:false})}
+    if(r==="SM"){b.update(doc(db,"stores",s),{smUid:i,smName:x.name});b.set(doc(db,"storeDirectory",s),{name:A.stores[s].name,hasSm:true})}
+    // M13 fix: Reset countFrom ONLY when store changes; on same-store BP->SM keep prior sales counted via smSince.
+    const d={storeId:s,role:r,status:"approved",empId};
+    if(s!==x.storeId){d.countFrom=key(new Date());d.smSince=""}
+    else if(r!==x.role){d.smSince=(r==="SM"&&x.role==="BP")?key(new Date()):""}
     b.update(doc(db,"users",i),d);await b.commit();
   },"p full sm");
-  const del=confirmBtn("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),"User delete karein?",x.name+" ki profile delete hogi (unke purane sales docs & Firebase Auth login Console se hatane honge).",async()=>{
-    const b=writeBatch(db);
-    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i)b.update(doc(db,"stores",sidKey),{smUid:"",smName:""});
-    b.delete(doc(db,"users",i));await b.commit();
+  const del=confirmBtn("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),"User delete karein?",x.name+" ki profile aur unke purane sales docs permanently delete honge (Firebase Auth login Console se hatana hoga).",async()=>{
+    // L10 fix: Recursively purge users/{uid}/data/* so re-registration never resurrects old sales.
+    const ds=await getDocsFromServer(collection(db,"users",i,"data"));
+    const ops=ds.docs.map(d=>b=>b.delete(doc(db,"users",i,"data",d.id)));
+    for(const [sidKey,st] of Object.entries(A.stores))if(st.smUid===i){
+      ops.push(b=>b.update(doc(db,"stores",sidKey),{smUid:"",smName:""}));
+      ops.push(b=>b.set(doc(db,"storeDirectory",sidKey),{name:st.name,hasSm:false}));
+    }
+    ops.push(b=>b.delete(doc(db,"users",i)));
+    await chunkCommit(ops);
   },"danger full sm",true);
   const sf=el("form"),cur=x.days?.[A.date]||{};
   const ks=ids.filter(k=>x.role==="TECH"||!/^(lr|dr|so)/.test(k));
@@ -2549,7 +4128,7 @@ function userCard(i,x){
     try{await setDoc(doc(db,"users",i,"data",A.date),read(sf));toast("✅ Sales save ho gayi");await loadAdmin(false)}catch(z){say(z)}
   };
   const fix=add(el("details"),el("summary",nice(A.date)+" ki sales theek karein"),sf);
-  const d=add(el("details"),el("summary","Manage karein"),el("label","Store","lbl"),sel2,el("label","Role","lbl"),role,give,del,fix);
+  const d=add(el("details"),el("summary","Manage karein"),el("label","Store","lbl"),sel2,el("label","Role","lbl"),role,el("label","Employee ID","lbl"),empInp,give,del,fix);
   const extra=[];
   if(x.status==="pending"){
     const ap=el("button","✅ Approve","p sm"),rj=el("button","Reject","danger sm");
@@ -2561,7 +4140,7 @@ function userCard(i,x){
     const pr=add(el("div",null,"row"),ap,rj);pr.style.marginTop="8px";
     extra.push(pr);
   }
-  const c=card(x.name,stText,line(upper(x.storeId),ROLE[x.role]),el("div",x.mobile,"mut small"),...extra,d);
+  const c=card(x.name,stText,line(upper(x.storeId),ROLE[x.role]),el("div",x.mobile+(x.empId?" · "+x.empId:""),"mut small"),...extra,d);
   c.querySelector("h2 .badge").className="badge "+stCls;
   return c;
 }

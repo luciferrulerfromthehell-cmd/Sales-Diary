@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
-  "date": "2026-12-29",
-  "notes": "Offline mode + auto cloud sync, in-app Check for Update, compact feedback screenshots, Full JSON Backup, Admin store SM selector/creator, Admin pending approvals, password-protected Store & Full Website data reset."
+  "version": "2.3.1",
+  "date": "2026-12-30",
+  "notes": "Security hardening round: pending SM store approval, store geo-pin lock after initial setup, full cache/Firestore wipe on logout/removal, fail-closed native GPS, manual SW Update Now, backup/delete server safety, password-protected Store Delete, Worker gemini-3.5-flash-lite + x-goog-api-key + untrusted data turn, UTF-8 KB bundle sizing, weak-network save timeout, and Native Share/Filesystem hooks."
 }

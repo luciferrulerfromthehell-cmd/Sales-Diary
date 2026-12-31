@@ -1,5 +1,9 @@
 {
-  "version": "2.3.1",
-  "date": "2026-12-30",
-  "notes": "Security hardening round: pending SM store approval, store geo-pin lock after initial setup, full cache/Firestore wipe on logout/removal, fail-closed native GPS, manual SW Update Now, backup/delete server safety, password-protected Store Delete, Worker gemini-3.5-flash-lite + x-goog-api-key + untrusted data turn, UTF-8 KB bundle sizing, weak-network save timeout, and Native Share/Filesystem hooks."
+  "version": "2.3.4",
+  "date": "2026-12-31",
+  "apkUrl": "./Sales-Diary.apk",
+  "apkVersion": "2.3.4",
+  "apkSize": "3.3 MB",
+  "iosMode": "pwa",
+  "notes": "GPS accuracy fixes (Android best-fix across GPS+Network, indoor accuracy-overlap geofence, coarse-to-GPS jump fix, SM coarse-pin warning, Super Admin remote Edit Geo), auto-updating Login-page Android APK & iOS Install options, 4 iOS standalone meta tags."
 }

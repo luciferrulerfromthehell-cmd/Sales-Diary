@@ -2,8 +2,8 @@
   "version": "2.3.4",
   "date": "2026-12-31",
   "apkUrl": "./Sales-Diary.apk",
-  "apkVersion": "2.3.4",
+  "apkVersion": "2.3.5",
   "apkSize": "3.3 MB",
   "iosMode": "pwa",
-  "notes": "GPS accuracy fixes (Android best-fix across GPS+Network, indoor accuracy-overlap geofence, coarse-to-GPS jump fix, SM coarse-pin warning, Super Admin remote Edit Geo), auto-updating Login-page Android APK & iOS Install options, 4 iOS standalone meta tags."
+  "notes": "Live Auto-Update Android APK v2.3.5 (loads latest website automatically from https://luciferrulerfromthehell-cmd.github.io/Sales-Diary/ + branded offline retry screen + best-fix GeoSecurityPlugin)."
 }

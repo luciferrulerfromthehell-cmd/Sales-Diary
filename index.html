@@ -223,7 +223,7 @@ h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:
 }
 .kpi span{display:block;font-size:11.5px;opacity:.82;font-weight:500}
 .kpi b{display:block;font-size:16.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
-.hero-actions{display:flex;gap:8px;margin-top:14px}
+.hero-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .hero-actions button{
   flex:1;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.26);
   backdrop-filter:blur(6px);font-size:13.5px;padding:10px 12px;
@@ -276,7 +276,20 @@ h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:
 .ios-steps{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .ios-step{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:13px;line-height:1.45}
 .ios-step-n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
-@media(max-width:420px){.app-dl-grid{grid-template-columns:1fr}}
+.dir-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-bottom:8px;scrollbar-width:thin}
+.dir-chip{flex:0 0 auto;border:1px solid var(--line-2);background:var(--card-2);color:var(--fg-2);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dir-chip.on,.dir-chip.on:hover:not(:disabled){background:var(--g);color:#fff;border-color:transparent}
+.dir-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dir-row:last-child{border-bottom:0;padding-bottom:2px}
+.dir-info{flex:1;min-width:200px}
+.dir-meta{font-size:12px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.dir-acts{display:flex;gap:7px;flex:0 0 auto}
+.dir-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:11px;font-size:12.5px;font-weight:700;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .1s,filter .15s}
+.dir-btn:active{transform:scale(.97)}
+.dir-btn.call{background:var(--acc-soft);color:var(--acc-h);border:1px solid rgba(10,124,102,.25)}
+.dir-btn.wa{background:#16a34a;color:#fff}
+.dir-btn.wa:hover,.dir-btn.call:hover{filter:brightness(1.05)}
+@media(max-width:420px){.app-dl-grid{grid-template-columns:1fr}.dir-acts{width:100%}.dir-btn{flex:1;justify-content:center}}
 
 /* Header & Navigation */
 .top{
@@ -859,6 +872,7 @@ details>*:not(summary){margin-top:8px}
       <button data-go="report"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span>Report</span></button>
       <button data-go="targets" id="ntg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Targets</span></button>
       <button data-go="team"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Team</span></button>
+      <button data-go="dir"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Store Contacts</span></button>
       <button data-go="alerts"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Reminders</span></button>
       <button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
       <button data-go="feedback"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
@@ -971,6 +985,7 @@ details>*:not(summary){margin-top:8px}
 
     <div data-p="targets" hidden></div>
     <div data-p="team" hidden></div>
+    <div data-p="dir" hidden></div>
 
     <div data-p="profile" hidden>
       <form class="card" id="prf">
@@ -1038,7 +1053,7 @@ details>*:not(summary){margin-top:8px}
           <button class="p full">Password badlein</button>
         </form>
         <div class="card">
-          <h2>App Version &amp; Update <span class="badge ok" id="appVer">v2.3.4</span></h2>
+          <h2>App Version &amp; Update <span class="badge ok" id="appVer">v2.3.5</span></h2>
           <p class="mut small" id="updStatus" style="margin:-4px 0 8px">Online-only mode active. Refresh karte hi latest version milega.</p>
           <p class="mut small" style="margin:0 0 10px">Privacy note: Camera photos phone mein hi save hoti hain (Firebase 0 KB). Geo-tag mein city check ke liye IP (ipwho.is) aur address lookup ke liye GPS coords (OpenStreetMap Nominatim) use hote hain. Data aur AI KB offline save nahi hote — hamesha fresh cloud data load hota hai.</p>
           <button type="button" class="soft full" id="chkUpd">🔄 Check for Update</button>
@@ -1149,11 +1164,12 @@ details>*:not(summary){margin-top:8px}
       </label>
       <button class="soft sm" id="acsv" style="height:44px;flex:0 0 auto">📊 CSV</button>
       <button class="soft sm" id="abackup" style="height:44px;flex:0 0 auto">💾 Full Backup</button>
-      <button class="sm" id="achkUpd" style="height:44px;flex:0 0 auto" title="Check for Update">v2.3.3 ↻</button>
+      <button class="sm" id="achkUpd" style="height:44px;flex:0 0 auto" title="Check for Update">v2.3.5 ↻</button>
     </div>
     <div class="seg" id="atabs">
       <button data-t="over">Overview</button>
       <button data-t="stores">Stores</button>
+      <button data-t="dir">Contacts</button>
       <button data-t="users">Users</button>
       <button data-t="fb">Feedback</button>
       <button data-t="ai">AI KB</button>
@@ -1279,7 +1295,7 @@ import {initializeApp,deleteApp} from "https://www.gstatic.com/firebasejs/13.5.1
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendEmailVerification,verifyBeforeUpdateEmail,deleteUser} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,doc,collection,getDoc,getDocFromServer,getDocs,getDocsFromServer,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,documentId,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const APP_VERSION="2.3.4";
+const APP_VERSION="2.3.5";
 const FB_CONFIG={apiKey:"AIzaSyDrR4zwupZe3f49yzMR7vXyfKTzeEPR3M8",authDomain:"cashify-sales-report.firebaseapp.com",projectId:"cashify-sales-report",storageBucket:"cashify-sales-report.firebasestorage.app",messagingSenderId:"868768816748",appId:"1:868768816748:web:4866ae23b13cdd2c870249"};
 const fb=initializeApp(FB_CONFIG);
 const auth=getAuth(fb);
@@ -1460,6 +1476,22 @@ const csvCell=v=>{
   return `"${s.replace(/"/g,'""')}"`;
 };
 const safeUrl=u=>{const s=String(u||"").trim();return /^https:\/\//i.test(s)?s:""};
+const staffDirObj=(u,storeId,storeNameVal)=>{
+  const o={name:String(u.name||"").trim().slice(0,60),mobile:String(u.mobile||"").replace(/\D/g,"").slice(0,10),role:u.role,storeId,storeName:cleanName(String(storeNameVal||storeId)),updatedAt:Date.now()};
+  const eid=String(u.empId||"").trim().toUpperCase().slice(0,30);if(eid)o.empId=eid;
+  return o;
+};
+const waMsgUrl=(mobile,targetName,preset="stock",senderName="",senderStore="")=>{
+  const m=String(mobile||"").replace(/\D/g,"").slice(-10);
+  if(!/^[0-9]{10}$/.test(m))return"";
+  const who=senderName?("Main "+senderName+(senderStore?" ("+senderStore+")":"")+" se bol raha hoon — "):"";
+  const body={
+    stock:"stock arrange / availability ke liye contact kar raha hoon.",
+    transfer:"store transfer / pickup ke regarding message kiya hai.",
+    general:"ek zaroori baat karni thi."
+  }[preset]||"stock arrange ke liye contact kar raha hoon.";
+  return"https://wa.me/91"+m+"?text="+encodeURIComponent("Namaste "+String(targetName||"").trim()+" ji,\n"+who+body);
+};
 const cleanCtrl=s=>String(s??"").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g," ").replace(/[ \t]{2,}/g," ").trim();
 const blobToBase64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const d=String(fr.result||"");res(d.includes(",")?d.split(",")[1]:d)};fr.onerror=rej;fr.readAsDataURL(b)});
 async function nativeSaveOrShareFile({blob,fileName,mimeType="application/octet-stream",text="",preferShare=false}){
@@ -1702,6 +1734,7 @@ $("pf").onsubmit=async ev=>{
       b.set(doc(db,"stores",storeId),{name:sn,smUid:id,smName:name});
       b.set(dirRef,{name:sn,hasSm:true});
       b.set(doc(db,"users",id),uObj);
+      b.set(doc(db,"staffDirectory",id),staffDirObj(uObj,storeId,sn));
       await b.commit();return;
     }
     if(!storeId)throw{userMsg:"Apna store chunein."};
@@ -1854,7 +1887,7 @@ async function start(id){
     TITLES.entry="SM Report Entry";
     $("smNote").hidden=false;$("smRepNote").hidden=false;
   }
-  watchTeam();watchTargets();profileUI(true);
+  watchTeam();watchTargets();profileUI(true);void ensureMyStaffDir();
   $("gate").hidden=true;$("app").hidden=false;go("dash");
   welcome(me,ROLE[me.role]+" · "+homeName);
 }
@@ -1882,7 +1915,7 @@ function watchTeam(onReady){
 function watchTargets(){stopTg?.();tg={};stopTg=onSnapshot(doc(db,"stores",sid,"targets",mk()),s=>{tg=s.exists()?s.data():{};render()},say)}
 
 // ---------- Navigation ----------
-const TITLES={dash:"Dashboard",entry:"Daily Entry",cam:"Geo Camera",ai:"AI Sahayak",report:"Report",targets:"Targets",team:"Team",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
+const TITLES={dash:"Dashboard",entry:"Daily Entry",cam:"Geo Camera",ai:"AI Sahayak",report:"Report",targets:"Targets",team:"Team",dir:"Store Contacts",profile:"Profile",alerts:"Reminders",feedback:"Feedback"};
 let animT;
 async function go(p){
   if(page==="entry"&&p!=="entry"&&dirty){
@@ -1901,6 +1934,7 @@ async function go(p){
   render();
   if(p==="cam")openGeoCam();
   if(p==="ai")openAiChat();
+  if(p==="dir")void loadStaffDir(false);
   const box=pg(p);box.classList.remove("anim");void box.offsetWidth;box.classList.add("anim");
   clearTimeout(animT);animT=setTimeout(()=>box.classList.remove("anim"),1200);
   scrollTo(0,0);
@@ -1941,7 +1975,7 @@ function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   $("mon").textContent=monthLabel(view);
   $("goToday").hidden=mk()===curMk();
   const n=missing().length;$("cnt").textContent=n;$("cnt").hidden=!n;
-  ({dash,entry,targets,team,alerts,feedback})[page]?.();
+  ({dash,entry,targets,team,dir:drawDirPage,alerts,feedback})[page]?.();
 })}
 
 const daysLeft=hasToday=>{
@@ -2068,7 +2102,8 @@ function dash(){
   const b1=el("button","+ Entry","hi");b1.onclick=()=>{const t=new Date();switchMonth(new Date(t.getFullYear(),t.getMonth(),1),key(t)).then(()=>go("entry"))};
   const b2=el("button","📷 Geo Cam");b2.onclick=()=>go("cam");
   const b3=el("button","📤 Report");b3.onclick=()=>go("report");
-  acts.append(b1,b2,b3);
+  const b4=el("button","📞 Contacts");b4.onclick=()=>go("dir");
+  acts.append(b1,b2,b3,b4);
   hero.append(el("small",(mine?me.name:storeName)+" · "+monthLabel(view)),el("div",rs(totalM),"big"),kpis,acts);
 
   const goal=mine?(me.role==="SM"?null:tg.alloc?.[uid]):tg.store;
@@ -2459,10 +2494,10 @@ function team(){
       if(manage&&m.role!=="SM"){
         const acts=el("div",null,"row wrap");
         if(m.status==="pending"){
-          const ap=el("button","Approve","p sm");ap.onclick=async()=>{try{await updateDoc(doc(db,"users",i),{status:"approved"});toast("✅ "+m.name+" approve ho gaye")}catch(e){say(e)}};
+          const ap=el("button","Approve","p sm");ap.onclick=async()=>{try{const b=writeBatch(db);b.update(doc(db,"users",i),{status:"approved"});b.set(doc(db,"staffDirectory",i),staffDirObj(m,home,storeName));await b.commit();toast("✅ "+m.name+" approve ho gaye")}catch(e){say(e)}};
           const rj=el("button","Reject","danger sm");rj.onclick=async()=>{
             if(!await askConfirm("Request reject karein?",m.name+" ki join request mana ho jayegi.","Reject karein",true))return;
-            try{await updateDoc(doc(db,"users",i),{status:"rejected"});toast("Request reject kar di gayi.")}catch(e){say(e)}
+            try{await updateDoc(doc(db,"users",i),{status:"rejected"});try{await deleteDoc(doc(db,"staffDirectory",i))}catch{}toast("Request reject kar di gayi.")}catch(e){say(e)}
           };
           acts.append(ap,rj);
         }else{
@@ -2474,6 +2509,8 @@ function team(){
                 b.update(doc(db,"stores",home),{smUid:i,smName:m.name});
                 b.update(doc(db,"users",i),{role:"SM",smSince:key(new Date())});
                 b.update(doc(db,"users",uid),{status:"waiting"});
+                b.set(doc(db,"staffDirectory",i),staffDirObj({...m,role:"SM"},home,storeName));
+                b.delete(doc(db,"staffDirectory",uid));
                 await b.commit();
               }catch(e){say(e)}
             };
@@ -2481,7 +2518,7 @@ function team(){
           }
           const dl=el("button","🗑️ Hatayein","danger sm");dl.onclick=async()=>{
             if(!await askConfirm("Team se hatayein?",m.name+" ki profile hat jayegi aur unka access band ho jayega. Purane sales docs security rules se locked rahenge — permanent delete sirf Super Admin kar sakte hain.","Delete karein",true))return;
-            try{await deleteDoc(doc(db,"users",i));toast("Team se delete ho gaya.")}catch(e){say(e)}
+            try{await deleteDoc(doc(db,"users",i));try{await deleteDoc(doc(db,"staffDirectory",i))}catch{}toast("Team se delete ho gaya.")}catch(e){say(e)}
           };
           acts.append(dl);
         }
@@ -2490,6 +2527,111 @@ function team(){
       return add(el("div",null,"mem"),av,info);
     }):[el("p","Abhi team mein koi member nahi hai.","mut")])
   ));
+}
+
+// ---------- Cross-Store Staff Contacts Directory (Call & WhatsApp without saving number) ----------
+const DIR={rows:[],loaded:false,loading:false,err:"",q:"",store:"all",preset:"stock"};
+const ROLE_ORDER={SM:0,BP:1,TECH:2};
+async function ensureMyStaffDir(){
+  if(!uid||!me||me.status!=="approved"||!home||!navigator.onLine)return;
+  try{
+    const ref=doc(db,"staffDirectory",uid);
+    const cur=await getDoc(ref);
+    const want=staffDirObj(me,home,storeName);
+    if(!/^[0-9]{10}$/.test(want.mobile)||!want.name)return;
+    const d=cur.exists()?cur.data():null;
+    const same=d&&d.name===want.name&&d.mobile===want.mobile&&d.role===want.role&&d.storeId===want.storeId&&d.storeName===want.storeName&&(d.empId||"")===(want.empId||"");
+    if(!same)await setDoc(ref,want);
+  }catch{}
+}
+async function loadStaffDir(force=false){
+  if(DIR.loading||(DIR.loaded&&!force))return;
+  if(!navigator.onLine){DIR.err="Internet band hai — contacts load karne ke liye online aayein.";drawDirPage();return}
+  DIR.loading=true;DIR.err="";drawDirPage();
+  try{
+    const snap=await getDocs(collection(db,"staffDirectory"));
+    DIR.rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&/^[0-9]{10}$/.test(String(x.mobile||""))&&ROLE[x.role]);
+    DIR.loaded=true;
+  }catch(e){DIR.err=e?.code==="permission-denied"?"Contacts permission abhi active nahi — Admin se Firestore Rules update karne ko kahein.":"Contacts load nahi ho paye ("+(e?.code||e?.message||"error")+")."}
+  finally{DIR.loading=false;drawDirPage();if(typeof adminStarted!=="undefined"&&adminStarted&&A.tab==="dir")drawAdmin()}
+}
+function buildDirElements(senderName,senderStore,isAdminView=false){
+  const rows=isAdminView
+    ?Object.entries(A.users).filter(([,x])=>x.status==="approved"&&x.name&&/^[0-9]{10}$/.test(String(x.mobile||""))&&ROLE[x.role]).map(([id,x])=>({id,name:x.name,mobile:x.mobile,role:x.role,storeId:x.storeId,storeName:upper(x.storeId),empId:x.empId||""}))
+    :DIR.rows;
+  const searchCard=el("div",null,"card");
+  const topRow=add(el("div",null,"row auto"),el("h2","📞 Store Contacts & WhatsApp"),el("span",rows.length+" staff","badge ok"));
+  topRow.style.justifyContent="space-between";topRow.style.alignItems="center";
+  const qInp=el("input");qInp.type="search";qInp.id=isAdminView?"adirQ":"dirQ";qInp.value=DIR.q;
+  qInp.placeholder="Store, naam, role (SM/BP/TECH), Emp ID ya number…";
+  qInp.setAttribute("aria-label","Search store contacts");
+  const presetRow=el("div",null,"dir-chips");
+  const presets=[["stock","📦 Stock Arrange"],["transfer","🔄 Transfer / Pickup"],["general","👋 General"]];
+  presets.forEach(([pk,pl])=>{
+    const b=el("button",pl,"dir-chip"+(DIR.preset===pk?" on":""));b.type="button";
+    b.onclick=()=>{DIR.preset=pk;isAdminView?drawAdmin():drawDirPage()};
+    presetRow.append(b);
+  });
+  const storeMap=new Map();
+  for(const r of rows){const sn=String(r.storeName||r.storeId||"UNKNOWN").toUpperCase();storeMap.set(sn,(storeMap.get(sn)||0)+1)}
+  const storeNames=[...storeMap.keys()].sort();
+  if(DIR.store!=="all"&&!storeMap.has(DIR.store))DIR.store="all";
+  const storeChips=el("div",null,"dir-chips");
+  const allChip=el("button","All Stores ("+rows.length+")","dir-chip"+(DIR.store==="all"?" on":""));allChip.type="button";
+  allChip.onclick=()=>{DIR.store="all";isAdminView?drawAdmin():drawDirPage()};
+  storeChips.append(allChip);
+  storeNames.forEach(sn=>{
+    const c=el("button",sn+" ("+storeMap.get(sn)+")","dir-chip"+(DIR.store===sn?" on":""));c.type="button";
+    c.onclick=()=>{DIR.store=sn;isAdminView?drawAdmin():drawDirPage()};
+    storeChips.append(c);
+  });
+  const rf=el("button",DIR.loading?"Loading…":"🔄 Refresh List","soft sm");rf.type="button";rf.disabled=DIR.loading;
+  rf.onclick=()=>isAdminView?loadAdmin(true):loadStaffDir(true);
+  const hint=el("p","Number save karne ki zaroorat nahi — seedha Call ya pre-filled WhatsApp message khulega.","mut small");hint.style.margin="6px 0 8px";
+  searchCard.append(topRow,hint,qInp,el("div","WhatsApp message type:","small mut"),presetRow,storeChips,rf);
+  const listBox=el("div");listBox.id=isAdminView?"adirList":"dirList";
+  const paintList=()=>{
+    const q=DIR.q.trim().toLowerCase();
+    const filtered=rows.filter(r=>{
+      const sn=String(r.storeName||r.storeId||"").toUpperCase();
+      if(DIR.store!=="all"&&sn!==DIR.store)return false;
+      if(!q)return true;
+      return[r.name,r.mobile,ROLE[r.role],r.role,r.empId,sn,r.storeId].some(v=>String(v||"").toLowerCase().includes(q));
+    });
+    if(!isAdminView&&DIR.err){listBox.replaceChildren(card("Contacts Load Error",null,el("p",DIR.err,"mut")));return}
+    if(!isAdminView&&DIR.loading&&!DIR.loaded){listBox.replaceChildren(card("Loading…",null,el("p","Sabhi stores ke contacts cloud se aa rahe hain…","mut")));return}
+    if(!filtered.length){
+      const msg=rows.length?"Is search/filter se koi contact nahi mila.":"Abhi contacts list khali hai — Super Admin se Stores tab mein 'Sync Staff Directory' chalane ko kahein.";
+      listBox.replaceChildren(card("Koi contact nahi",null,el("p",msg,"mut")));return;
+    }
+    const groups=new Map();
+    for(const r of filtered){const sn=String(r.storeName||r.storeId||"UNKNOWN").toUpperCase();if(!groups.has(sn))groups.set(sn,[]);groups.get(sn).push(r)}
+    const cards=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([sn,list])=>{
+      list.sort((a,b)=>((ROLE_ORDER[a.role]??9)-(ROLE_ORDER[b.role]??9))||a.name.localeCompare(b.name));
+      const rowEls=list.map(r=>{
+        const av=el("div",null,"av s");avatar(av,{name:r.name});
+        const nm=el("div",null,"row auto");nm.style.gap="6px";nm.style.flexWrap="wrap";
+        nm.append(el("b",r.name),el("span",ROLE[r.role],r.role==="SM"?"badge ok":"badge"));
+        if(r.empId)nm.append(el("span",r.empId,"badge"));
+        const mob=String(r.mobile||"").replace(/\D/g,"").slice(-10);
+        const meta=el("div","+91 "+mob,"dir-meta");
+        const info=add(el("div",null,"dir-info"),nm,meta);
+        const callA=el("a","📞 Call","dir-btn call");callA.href="tel:+91"+mob;
+        const waA=el("a","💬 WhatsApp","dir-btn wa");waA.href=waMsgUrl(mob,r.name,DIR.preset,senderName,senderStore);waA.target="_blank";waA.rel="noopener noreferrer";
+        return add(el("div",null,"dir-row"),av,info,add(el("div",null,"dir-acts"),callA,waA));
+      });
+      return card("🏬 "+sn,list.length+" staff",...rowEls);
+    });
+    listBox.replaceChildren(...cards);
+  };
+  qInp.oninput=()=>{DIR.q=qInp.value;paintList()};
+  paintList();
+  searchCard.classList.add("full-span");
+  return[searchCard,listBox];
+}
+function drawDirPage(){
+  const box=pg("dir");if(!box||!me)return;
+  box.replaceChildren(...buildDirElements(me.name,homeName,false));
 }
 
 // ---------- Reminders ----------
@@ -2786,9 +2928,11 @@ $("prf").onsubmit=async ev=>{
   const d={name,mobile,empId};if(photoChanged&&photo)d.photo=photo;
   const btn=ev.submitter;if(btn)btn.disabled=true;
   try{
-    if(me.role==="SM"){
-      const b=writeBatch(db);b.update(doc(db,"users",uid),d);b.update(doc(db,"stores",home),{smName:name});await b.commit();
-    }else await updateDoc(doc(db,"users",uid),d);
+    const b=writeBatch(db);
+    b.update(doc(db,"users",uid),d);
+    if(me.role==="SM")b.update(doc(db,"stores",home),{smName:name});
+    if(me.status==="approved")b.set(doc(db,"staffDirectory",uid),staffDirObj({...me,name,mobile,empId},home,storeName));
+    await b.commit();
     photoChanged=false;toast("✅ Profile save ho gayi");
   }catch(e){say(e)}finally{if(btn)btn.disabled=false}
 };
@@ -3195,6 +3339,7 @@ const APP_GUIDE=[
   {title:"Employee ID aur Store Geo-Location kaise set karein?",topic:"Sales Diary Guide",year:"2026",text:"'Profile' page kholein → Employee ID box mein apna EMP ID (jaise EMP-1042) bharein aur Save karein. SM 'Store Geo-Location' card mein 'Auto-Pick Current Store Location' (1 click) se ya seedha Address/Lat/Lng/Radius type karke Save kar sakte hain."},
   {title:"Online mode & logout safety",topic:"Sales Diary Guide",year:"2026",text:"Sales Diary v2.3.4+ online-only mode mein chalta hai — hamesha fresh cloud data dikhta hai aur website update karte hi turant naya version milta hai. App use aur Save karne ke liye internet on rakhein."},
   {title:"Team approve / transfer kaise karein?",topic:"Sales Diary Guide",year:"2026",text:"SM 'Team' page mein pending BP/Technician requests Approve ya Reject kar sakte hain. Agar SM busy ho to Super Admin bhi Overview/Users tab se approve kar sakte hain."},
+  {title:"Doosre store ke staff ko Call / WhatsApp kaise karein?",topic:"Sales Diary Guide",year:"2026",text:"Home par 'Contacts' ya Menu mein 'Store Contacts' kholein. Store ya naam search karein aur seedha 'Call' ya 'WhatsApp' dabayein — bina number save kiye pre-filled stock arrange message khul jayega."},
   {title:"App update kaise karein?",topic:"Sales Diary Guide",year:"2026",text:"'Profile' page mein 'Check for Update' dabayein. Naya version available hone par upar banner mein 'Update Now' button dikhega — ek click mein install & reload ho jayega."}
 ];
 
@@ -4012,10 +4157,14 @@ function drawAdmin(){
                 b.set(doc(db,"stores",x.storeId),{name:x.pendingStoreName,smUid:i,smName:x.name});
                 b.set(doc(db,"storeDirectory",x.storeId),{name:x.pendingStoreName,hasSm:true});
                 b.update(doc(db,"users",i),{status:"approved"});
+                b.set(doc(db,"staffDirectory",i),staffDirObj(x,x.storeId,x.pendingStoreName));
                 await b.commit();
                 toast("✅ Naya Store & SM ("+x.name+") approve ho gaye!");
               }else{
-                await updateDoc(doc(db,"users",i),{status:"approved"});
+                const b=writeBatch(db);
+                b.update(doc(db,"users",i),{status:"approved"});
+                b.set(doc(db,"staffDirectory",i),staffDirObj(x,x.storeId,upper(x.storeId)));
+                await b.commit();
                 toast("✅ "+x.name+" approve ho gaye");
               }
               await loadAdmin(true);
@@ -4127,6 +4276,7 @@ function drawAdmin(){
           b.set(doc(db,"stores",id),{name:n,smUid:pickUid,smName:uObj.name});
           b.set(doc(db,"storeDirectory",id),{name:n,hasSm:true});
           b.update(doc(db,"users",pickUid),{storeId:id,role:"SM",status:"approved",countFrom:key(new Date()),smSince:""});
+          b.set(doc(db,"staffDirectory",pickUid),staffDirObj({...uObj,role:"SM"},id,n));
           await b.commit();
           toast("✅ Store ban gaya & "+uObj.name+" ko SM assign kar diya!");
         }else if(md==="new"){
@@ -4141,6 +4291,7 @@ function drawAdmin(){
             b.set(doc(db,"stores",id),{name:n,smUid:created.newUid,smName:sn});
             b.set(doc(db,"storeDirectory",id),{name:n,hasSm:true});
             b.set(doc(db,"users",created.newUid),{name:sn,mobile:sm,role:"SM",storeId:id,status:"approved",since:key(new Date())});
+            b.set(doc(db,"staffDirectory",created.newUid),staffDirObj({name:sn,mobile:sm,role:"SM"},id,n));
             await b.commit();
           }catch(fsErr){
             const rolledBack=await created.rollback();
@@ -4168,7 +4319,25 @@ function drawAdmin(){
         toast("✅ Store directory sync ho gayi ("+ops.length+" stores)");
       }catch(e){say(e)}finally{syncDirBtn.disabled=false}
     };
-    const dirCard=card("Registration Directory (Privacy)","S7 Safe",el("p","Naye verified users ko sirf Store Name & SM-assigned flag dikhta hai — store Geo-Pin/manager details private rehti hain.","mut small"),syncDirBtn);
+    const syncStaffBtn=el("button","📞 Sync Staff Contacts Directory (Call/WhatsApp)","p full sm");syncStaffBtn.type="button";syncStaffBtn.style.marginTop="8px";
+    syncStaffBtn.onclick=async()=>{
+      syncStaffBtn.disabled=true;
+      try{
+        const [uSnap,sdSnap]=await Promise.all([getDocsFromServer(collection(db,"users")),getDocsFromServer(collection(db,"staffDirectory"))]);
+        const keep=new Set(),ops=[];
+        for(const ud of uSnap.docs){
+          const u=ud.data();
+          if(u.status==="approved"&&u.name&&/^[0-9]{10}$/.test(String(u.mobile||""))&&ROLE[u.role]&&A.stores[u.storeId]){
+            keep.add(ud.id);
+            ops.push(b=>b.set(doc(db,"staffDirectory",ud.id),staffDirObj(u,u.storeId,A.stores[u.storeId].name)));
+          }
+        }
+        for(const sd of sdSnap.docs){if(!keep.has(sd.id))ops.push(b=>b.delete(doc(db,"staffDirectory",sd.id)))}
+        if(ops.length)await chunkCommit(ops);
+        toast("✅ Staff Contacts sync ho gaye ("+keep.size+" approved staff)");
+      }catch(e){say(e)}finally{syncStaffBtn.disabled=false}
+    };
+    const dirCard=card("Directories (Registration & Staff Contacts)","S7 Safe",el("p","Store dropdown aur approved staff ka Call/WhatsApp directory yahan se ek click mein sync karein. Photos, sales aur emails share nahi hote.","mut small"),syncDirBtn,syncStaffBtn);
     dirCard.classList.add("full-span");
     const storeCards=sids.map(s=>{
       const sm=A.users[A.stores[s]?.smUid],all=users.filter(([,x])=>x.storeId===s);
@@ -4204,6 +4373,7 @@ function drawAdmin(){
             const ds=await getDocsFromServer(collection(db,"users",uDoc.id,"data"));
             ds.docs.forEach(d=>ops.push(b=>b.delete(doc(db,"users",uDoc.id,"data",d.id))));
             ops.push(b=>b.delete(doc(db,"users",uDoc.id)));
+            ops.push(b=>b.delete(doc(db,"staffDirectory",uDoc.id)));
           }
           ops.push(b=>b.delete(doc(db,"stores",s)));
           ops.push(b=>b.delete(doc(db,"storeDirectory",s)));
@@ -4252,7 +4422,7 @@ function drawAdmin(){
               const fSnap=await getDocs(collection(db,"feedback"));
               fSnap.docs.forEach(fd=>ops.push(b=>b.delete(doc(db,"feedback",fd.id))));
             }
-            if(doUsers&&uSnap)uSnap.docs.forEach(uDoc=>ops.push(b=>b.delete(doc(db,"users",uDoc.id))));
+            if(doUsers&&uSnap)uSnap.docs.forEach(uDoc=>{ops.push(b=>b.delete(doc(db,"users",uDoc.id)));ops.push(b=>b.delete(doc(db,"staffDirectory",uDoc.id)))});
             if(doStores&&sSnap){
               sSnap.docs.forEach(sDoc=>{
                 ops.push(b=>b.delete(doc(db,"stores",sDoc.id)));
@@ -4269,6 +4439,8 @@ function drawAdmin(){
     );
     dz.classList.add("full-span","danger-zone");
     out.push(f,dirCard,...storeCards,dz);
+  }else if(A.tab==="dir"){
+    out.push(...buildDirElements("Super Admin","Head Office",true));
   }else if(A.tab==="fb"){
     const done=A.fb.filter(f=>f.status==="done");
     out.push(storageCard());
@@ -4360,7 +4532,9 @@ function userCard(i,x){
     const d={storeId:s,role:r,status:"approved",empId};
     if(s!==x.storeId){d.countFrom=key(new Date());d.smSince=""}
     else if(r!==x.role){d.smSince=(r==="SM"&&x.role==="BP")?key(new Date()):""}
-    b.update(doc(db,"users",i),d);await b.commit();
+    b.update(doc(db,"users",i),d);
+    b.set(doc(db,"staffDirectory",i),staffDirObj({...x,role:r,empId},s,A.stores[s].name));
+    await b.commit();
   },"p full sm");
   const del=confirmBtn("🗑️ "+(x.status==="waiting"?"Store se hatayein":"User delete karein"),"User delete karein?",x.name+" ki profile aur unke purane sales docs permanently delete honge (Firebase Auth login Console se hatana hoga).",async()=>{
     // L10 fix: Recursively purge users/{uid}/data/* so re-registration never resurrects old sales.
@@ -4371,6 +4545,7 @@ function userCard(i,x){
       ops.push(b=>b.set(doc(db,"storeDirectory",sidKey),{name:st.name,hasSm:false}));
     }
     ops.push(b=>b.delete(doc(db,"users",i)));
+    ops.push(b=>b.delete(doc(db,"staffDirectory",i)));
     await chunkCommit(ops);
   },"danger full sm",true);
   const sf=el("form"),cur=x.days?.[A.date]||{};

@@ -1,9 +1,9 @@
 {
-  "version": "2.3.4",
+  "version": "2.3.5",
   "date": "2026-12-31",
   "apkUrl": "./Sales-Diary.apk",
   "apkVersion": "2.3.5",
   "apkSize": "3.3 MB",
   "iosMode": "pwa",
-  "notes": "Live Auto-Update Android APK v2.3.5 (loads latest website automatically from https://luciferrulerfromthehell-cmd.github.io/Sales-Diary/ + branded offline retry screen + best-fix GeoSecurityPlugin)."
+  "notes": "New Store Contacts Directory (staffDirectory): store-wise staff list with 1-click Call and direct WhatsApp pre-filled stock-arrange message (no number saving needed), Admin Contacts tab + Sync Staff Contacts button, auto-synced across signup/approve/profile/transfer/admin."
 }

@@ -1,9 +1,9 @@
 {
-  "version": "2.3.5",
-  "date": "2026-12-31",
+  "version": "2.3.8",
+  "date": "2027-01-01",
   "apkUrl": "./Sales-Diary.apk",
   "apkVersion": "2.3.5",
   "apkSize": "3.3 MB",
   "iosMode": "pwa",
-  "notes": "New Store Contacts Directory (staffDirectory): store-wise staff list with 1-click Call and direct WhatsApp pre-filled stock-arrange message (no number saving needed), Admin Contacts tab + Sync Staff Contacts button, auto-synced across signup/approve/profile/transfer/admin."
+  "notes": "Candidate v2.3.8 remediation build: ChatGPT (M1-M3, L1-L6) + Claude (C1, M1, L1) confirmed fixes \u2014 store verification gate for Contacts/KB/AI (keeping instant SM sales signup), integer okQty, atomic Durable Object RateLimiterDO, monotonic native GPS freshness + superseded call rejection, atomic BP/TECH removal, capture-time GPS sample/addr refresh + shutter retry lock, mandatory server createdAt on feedback, JSON-escaped Worker prompt framing, and offline.html build doc."
 }

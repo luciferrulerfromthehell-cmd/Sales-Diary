@@ -1,4 +1,4 @@
-// Sales Diary v2.3.5 — Online-Only Cleanup Service Worker
+// Sales Diary v2.3.8 — Online-Only Cleanup Service Worker
 // Removes old sales-diary-* offline caches and unregisters itself so browsers always load fresh online code.
 self.addEventListener("install", () => {
   self.skipWaiting();
